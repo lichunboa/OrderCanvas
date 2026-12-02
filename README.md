@@ -24,40 +24,58 @@ Plan chart-based orders using draggable Entry, Stop Loss (SL) and Take Profit (T
 
 </div>
 
-![OrderCanvas 1.16.0: Bento Settings with instant live preview, fixed-risk sizing and chart order lines](images/1.15.3/workbench-bento-dark.png)
+![OrderCanvas 2.1.8: Bento Settings with instant live preview, EMA & Step-R trailing, fixed-risk sizing and chart order lines](images/2.1.8/workbench-bento-dark.png)
+
+## Version 2.1.8 (Focused Obsidian Popovers, Per-Position Shield, 1:1 Compact Ticket, 10x Faster Switching & Share Poster)
+
+- **Focused Obsidian popovers, per-position Shield (`🛡`) & vector Crosshair (`⊕`) OHLC snap**: clicking SL, TP, position size or a pending order opens a dedicated rounded card with an anti-aliased `⊕` crosshair icon and gentle OHLC candle snap (`Shift` for free placement), holding steady without bouncing across async broker confirmations; every position line includes a `🛡` shield (`Global Rules | This Trade`) with inline global rule editing, closed-bar EMA trailing and `Step-R` profit locks.
+- **1:1 Compact ticket symmetry, cross-source Magic safety & exact Tick Size alignment**: Collapsed and Expanded tickets share 1:1 quote boxes, font sizes and state logic across all 12 UI languages (including Traditional Chinese); external EA pending orders are shielded from Magic replacement during resize/reverse, all prices align to the symbol's exact `Tick Size`, and continuous self-healing keeps every visible right-side order capsule paired with its full-chart horizontal line.
+- **`10x` faster chart switching, `< 10ms` hotkey lines, Replay `✂` bar cutter & Analysis Share Poster**: timeframe and multi-chart switches complete in `< 400ms`; `B / S` hotkeys project solid true-color order lines in `< 10ms`; Replay adds an interactive `✂` bar cutter and `< 1s` in-place date jumps; History and Analysis track Planned `R` discipline with built-in `Hide $ / Copy / Save report` (PNG poster + HTML/CSV debrief). Full details in the [changelog](CHANGELOG.md).
+
+### See it work (v2.1.8)
+
+**Nothing is sent until you press the button** — pick a side, adjust the R:R draft lines and `🕒` time-in-force on the line, then send:
+
+![Pick Buy Limit, adjust take-profit and stop-loss drafts and expiry, then submit](images/2.1.8/draft-adjust-send.gif)
+
+**Size from the stop & 1:1 Compact toggle** — keep risk fixed at 40 USD as the stop distance changes, and fold into the 1:1 Compact ticket anytime:
+
+![Fixed-risk lot sizing across stop distances and 1:1 Compact ticket toggle](images/2.1.8/risk-sizing-drag-stop.gif)
+
+**Per-position Shield (`🛡`) & Break-even with costs (`🔒`)** — customize or edit global protection inline, or lock in break-even covering commission and swap in one click:
+
+![Per-position Protection shield and one-click break-even lock](images/2.1.8/break-even-with-costs.gif)
+
+**Reference TP / SL & focused `⊕` crosshair snap** — keep a gray reference stop for sizing, seed or promote it in one click, and snap precisely to candle O/H/L/C:
+
+![Gray reference brackets and focused Stop Loss card with crosshair OHLC snap](images/2.1.8/gray-ref-enable.gif)
+
+**Instant live preview & Analysis Share Poster** — preview Light / Dark themes, `2×2` Automation Bento cards, Planned `R` history and privacy-masked (`Hide $`) performance reports:
+
+![Settings live preview tour, clean Light Mode and Analysis Share Poster](images/2.1.8/settings-tour-live-preview.gif)
+
+<details><summary>2.1.8 screenshots · MT5 & MT4, per-position Shield, Crosshair OHLC snap, clean Light Mode & R-discipline Analysis</summary>
+
+![Active R:R draft zones, margin readout, split Auto-Protection pills and All-sources dock](images/2.1.8/overview-workspace.png)
+
+![Per-position Protection shield: Global Rules | This Trade with EMA20 & Step-R trailing](images/2.1.8/chip-protection.png)
+
+![Focused Stop Loss card with vector crosshair Pick on chart and ATR presets](images/2.1.8/line-editor.png)
+
+![Clean Light Mode with 1:1 Compact ticket and blended Price Action gap zones](images/2.1.8/workbench-live-light.png)
+
+![Replay player bar and History tab with Planned R discipline badges](images/2.1.8/history-source-sltp.png)
+
+![Analysis tab with rising equity curve, win/loss ratio and Hide $ / Save report controls](images/2.1.8/analysis.png)
+
+![OrderCanvas 2.1.8 running natively on MetaTrader 4 with active R:R zones and order lines](images/2.1.8/mt4-workspace.png)
+
+</details>
 
 ## Version 1.16.0 (MT5 & MT4 Unified Release)
 
 - **MetaTrader 4 & MetaTrader 5 in one package**: `OrderCanvas-Installer.exe` and `OrderCanvas.zip` now ship both `OrderCanvas.ex5` and `OrderCanvas.ex4` on Windows and macOS, sharing the same online activation and 2-account license seats.
 - **Smooth wheel zoom, symbol-switch stability & 100-trade speed**: Settings wheel scrolling, K-line horizontal wheel zoom and bottom time-scale vertical wheel zoom work smoothly across Windows and Mac / Wine; rapid symbol switches no longer stall the chart, ~100-trade redraws take just `13–17 ms`, and gray reference TP / SL lines persist across timeframe/symbol switches and restarts. Full details in the [changelog](CHANGELOG.md).
-
-![OrderCanvas 1.16.0 running natively on MetaTrader 4 with Stop draft, gray reference TP/SL and session markers](images/1.16.0/mt4-workspace.png)
-
-## Version 1.15.4 – 1.15.6
-
-Non-blocking Close all, automatic break-even and trailing stop; canvas size guards with many open orders; gray reference TP / SL surviving late broker receipts. Details in the [changelog](CHANGELOG.md).
-
-### See it work
-
-**Nothing is sent until you press the button** — pick a side, adjust the draft lines, then send:
-
-![Pick Buy, drag the take profit and stop loss drafts, then press the order button](images/1.15.3/draft-adjust-send.gif)
-
-**Size from the stop** — set the risk in money, drag the stop line, the lot size follows (risk stays 20 USD):
-
-![Drag the stop-loss line and the lot size follows the fixed risk](images/1.15.3/risk-sizing-drag-stop.gif)
-
-**Break-even that counts the costs** — the lock moves the stop to entry plus commission and swap (+0.08 USD here); fills can still slip:
-
-![The lock moves the stop to entry plus commission](images/1.15.3/break-even-with-costs.gif)
-
-**Reference TP / SL** — keep a gray stop for sizing and send it to the broker later with Enable:
-
-![A gray reference stop becomes a real broker stop loss with Enable](images/1.15.3/gray-ref-enable.gif)
-
-**Settings preview live** — every group, theme and colour shows on the chart at once; OK keeps it, Cancel puts it back:
-
-![Settings tour with live Light / Dark preview across Interface, Automation, Studies and Events](images/1.15.3/settings-tour-live-preview.gif)
 
 ## Version 1.15.2
 

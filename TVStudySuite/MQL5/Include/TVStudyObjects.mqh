@@ -6,7 +6,7 @@
 // is waiting for iCustom/ChartIndicatorAdd. Own a bounded local object registry.
 string studyKeys[];datetime studyTimes[];
 // One owned presentation record per registry slot; no synchronous chart reads.
-struct TVStudyPaintState{bool created;uint pointMask,intMask,sweepEpoch;bool sweepHidden;datetime time[2];double price[2];long integers[6];string text;bool textKnown;};
+struct TVStudyPaintState{bool created;uint pointMask,intMask,sweepEpoch;bool sweepHidden;datetime time[2];double price[2];long integers[6];string text;bool textKnown;color blendInk;double blendOpacity;};
 TVStudyPaintState studyPaint[];ulong studyCacheCommands=0,studyCacheSkips=0;
 bool studyForceReset=false,studyInSweep=false;uint studySweepEpoch=0;
 void StudyTouch(const int index){if(index>=0){studyPaint[index].sweepEpoch=studySweepEpoch;studyPaint[index].sweepHidden=false;}}
@@ -23,7 +23,6 @@ void StudySetInt(const int index,const string key,const ENUM_OBJECT_PROPERTY_INT
  int slot=StudyIntSlot(property);uint bit=slot>=0?(uint)(1<<slot):0;
  if(slot>=0 && (studyPaint[index].intMask&bit)!=0 && studyPaint[index].integers[slot]==value){studyCacheSkips++;return;}
  studyCacheCommands++;if(ObjectSetInteger(0,key,property,value) && slot>=0){studyPaint[index].integers[slot]=value;studyPaint[index].intMask|=bit;}
- if(property==OBJPROP_TIMEFRAMES && value!=OBJ_NO_PERIODS)studyRaisePending=true;
 }
 void StudyMoveCached(const int index,const string key,const int point,const datetime time,const double price)
 {
@@ -232,5 +231,17 @@ color StudyBlend(const color ink,const double opacity)
 {
  const int br=(int)studyChartBg&255,bgr=((int)studyChartBg>>8)&255,bb=((int)studyChartBg>>16)&255;
  return (color)((int)(((int)ink&255)*opacity+br*(1-opacity))|((int)((((int)ink>>8)&255)*opacity+bgr*(1-opacity))<<8)|((int)((((int)ink>>16)&255)*opacity+bb*(1-opacity))<<16));
+}
+void StudyBoxBlend(const string key,const datetime a,const datetime b,const double top,const double bottom,const color rawInk,const double opacity)
+{
+ const int i=StudyEnsure(key,a,OBJ_RECTANGLE,top,b,bottom);if(i<0)return;StudyTouch(i);
+ studyPaint[i].blendInk=rawInk;studyPaint[i].blendOpacity=opacity;
+ StudyMoveCached(i,key,0,a,top);StudyMoveCached(i,key,1,b,bottom);StudySetInt(i,key,OBJPROP_COLOR,StudyBlend(rawInk,opacity));StudySetInt(i,key,OBJPROP_TIMEFRAMES,OBJ_ALL_PERIODS);
+}
+void StudyRecolorBlendedBoxes()
+{
+ for(int i=0;i<ArraySize(studyKeys);i++)
+  if(studyPaint[i].created && studyPaint[i].blendOpacity>0.0)
+   StudySetInt(i,studyKeys[i],OBJPROP_COLOR,StudyBlend(studyPaint[i].blendInk,studyPaint[i].blendOpacity));
 }
 #endif

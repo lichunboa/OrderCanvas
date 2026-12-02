@@ -127,14 +127,14 @@ int PA_Calculate(const int n,const int prev,const datetime &time[],const double 
    PA_IOLabel("PA_OO",s.oo,s.ooText,time,high,low,first);PA_IOLabel("PA_II",s.ii,s.iiText,time,high,low,first);PA_IOLabel("PA_IOI",s.ioi,s.ioiText,time,high,low,first);
    string roles[]={"OPEN","WICK","BODY","PA_OO","PA_II"};for(int k=0;k<5;k++)StudyHide(StudyKey(PA_prefix,roles[k],time[i]));StudyHide(StudyKey(PA_prefix,"PA_IOI",time[i-1]));
    bool up=low[i]>high[i-1],down=high[i]<low[i-1],prevUp=i>=2 && low[i-1]>high[i-2],prevDown=i>=2 && high[i-1]<low[i-2];
-   if(PA_OpenGaps && (up||down))StudyBox(StudyKey(PA_prefix,"OPEN",time[i]),time[i-1],time[i],up?low[i]:low[i-1],up?high[i-1]:high[i],StudyBlend(up?PA_OpenUpColor:PA_OpenDownColor,0.60));
+   if(PA_OpenGaps && (up||down))StudyBoxBlend(StudyKey(PA_prefix,"OPEN",time[i]),time[i-1],time[i],up?low[i]:low[i-1],up?high[i-1]:high[i],up?PA_OpenUpColor:PA_OpenDownColor,0.60);
    bool wickUp=i>=2 && low[i]>high[i-2],wickDown=i>=2 && high[i]<low[i-2];
-   if(PA_WickGaps && ((wickUp && (!PA_WickExceptOpen || (!up && !prevUp))) || (wickDown && (!PA_WickExceptOpen || (!down && !prevDown)))))StudyBox(StudyKey(PA_prefix,"WICK",time[i]),time[i-2],time[i],wickUp?low[i]:low[i-2],wickUp?high[i-2]:high[i],StudyBlend(wickUp?PA_WickUpColor:PA_WickDownColor,0.40));
+   if(PA_WickGaps && ((wickUp && (!PA_WickExceptOpen || (!up && !prevUp))) || (wickDown && (!PA_WickExceptOpen || (!down && !prevDown)))))StudyBoxBlend(StudyKey(PA_prefix,"WICK",time[i]),time[i-2],time[i],wickUp?low[i]:low[i-2],wickUp?high[i-2]:high[i],wickUp?PA_WickUpColor:PA_WickDownColor,0.40);
    if(i>=2 && PA_BodyGaps)
    {
     double hi=MathMax(open[i],close[i]),lo=MathMin(open[i],close[i]),pHi=MathMax(open[i-2],close[i-2]),pLo=MathMin(open[i-2],close[i-2]);bool bodyUp=lo>pHi,bodyDown=hi<pLo;
     // Preserve original asymmetric bearish exclusions verbatim in semantics.
-    if((bodyUp && (!PA_BodyExceptOpen || (!up && !prevUp)) && (!PA_BodyExceptWick || !wickUp)) || (bodyDown && (!PA_BodyExceptOpen || (!wickDown && !down)) && (!PA_BodyExceptWick || !prevDown)))StudyBox(StudyKey(PA_prefix,"BODY",time[i]),time[i-2],time[i],bodyUp?lo:pLo,bodyUp?pHi:hi,StudyBlend(bodyUp?PA_BodyUpColor:PA_BodyDownColor,0.20));
+    if((bodyUp && (!PA_BodyExceptOpen || (!up && !prevUp)) && (!PA_BodyExceptWick || !wickUp)) || (bodyDown && (!PA_BodyExceptOpen || (!wickDown && !down)) && (!PA_BodyExceptWick || !prevDown)))StudyBoxBlend(StudyKey(PA_prefix,"BODY",time[i]),time[i-2],time[i],bodyUp?lo:pLo,bodyUp?pHi:hi,bodyUp?PA_BodyUpColor:PA_BodyDownColor,0.20);
    }
    if(time[i]/86400!=time[i-1]/86400)
    {

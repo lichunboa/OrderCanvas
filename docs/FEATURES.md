@@ -1,8 +1,18 @@
-# OrderCanvas feature list (1.16.0)
+# OrderCanvas feature list (2.1.8)
 
 **English** · [中文](FEATURES.zh-CN.md) · [User Guide](USER_GUIDE.md)
 
 OrderCanvas is a chart-trading panel (an EA, "Utilities" category) for MetaTrader 5 (MT5) and MetaTrader 4 (MT4): order entry, order lines, position management and trade analytics in the style of modern trading platforms, right on the chart. Pure native MQL — no DLL — on Windows and macOS.
+
+## What's new in 2.1 (covering 1.17 – 2.1.8)
+
+| Area | Changes |
+|---|---|
+| Focused popovers & `⊕` OHLC snap | Clicking SL, TP, position size or a pending order opens a dedicated rounded card; dragging SL/TP lines or clicking the `⊕` crosshair gently snaps near candle Open, High, Low or Close (`Shift` for free price) with zero-bounce async hold |
+| Per-position Shield (`🛡`) & EMA / Step-R | Every position line carries a `🛡` shield (`Global Rules \| This Trade`) with inline global rule editing; added closed-bar EMA trailing and `Step-R` profit locks while strictly protecting external EA positions and pending-order Magic numbers |
+| 1:1 Compact ticket, Cluster Pills & line guard | Collapsed and Expanded tickets share 1:1 sizing and state across 12 UI languages; dense overlapping trades fold into expandable Cluster Pills; `< 10ms` true-color optimistic lines and continuous horizontal-line self-healing |
+| `10x` faster chart switches & Replay `✂` | Timeframe and multi-chart switches complete in `< 400ms` with native `▽` margin sync and persistent `»` locator; Replay adds `✂` interactive bar cutting, `< 1s` in-place date jumps and rolling real-tick streaming |
+| Planned `R` discipline & Share Poster | Tracks initial `1R` risk with 6 discipline tags (`Plan`, `Run`, `Early`, `BE`, `SL`, `Over`), `Source` filtering (`All / Panel / Manual·Mobile / External EA`), and 1-click `Hide $ / Copy / Save report` (PNG poster + HTML/CSV debrief) in `Analysis` |
 
 ## What's new in 1.16
 
