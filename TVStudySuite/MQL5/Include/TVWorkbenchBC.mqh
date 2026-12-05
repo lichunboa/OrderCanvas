@@ -28,9 +28,14 @@ int BC_Calculate(const int n,const int prev,const datetime &time[],const double 
  for(int i=start;i<n;i++)
  {
   bool active=i>0?BC_counting[i-1]:false;double value=i>0?BC_count[i-1]:1;
-  // Pine dayofweek uses the exchange trading day; IC's chart day is server day.
-  if(i==0 || (time[i]/86400)%7!=(time[i-1]/86400)%7){active=false;value=1;}
-  bool inside=!BC_SessionFilter || StudyInSession(StudyServerUTC(time[i],BC_BrokerWinterUTCMinutes,BC_BrokerUsesUSDST),BC_FuturesSession);
+  // Anchor RTH bar count (09:30-16:00 ET cash / 08:30-15:15 CT futures) to US Eastern day so 23/5 overnight bars & non-ET server midnights never disrupt Bar 1..81.
+  const datetime utc=StudyServerUTC(time[i],BC_BrokerWinterUTCMinutes,BC_BrokerUsesUSDST);
+  const datetime prevUtc=i>0?StudyServerUTC(time[i-1],BC_BrokerWinterUTCMinutes,BC_BrokerUsesUSDST):0;
+  const bool dayChanged=(utc>=TV_US_23X5_CUTOVER_UTC)
+   ?(i==0 || (BC_SessionFilter?StudyRthDayKey(utc,BC_FuturesSession)!=StudyRthDayKey(prevUtc,BC_FuturesSession):StudyExchangeTradingDayKey(utc,BC_FuturesSession)!=StudyExchangeTradingDayKey(prevUtc,BC_FuturesSession)))
+   :(i==0 || (time[i]/86400)%7!=(time[i-1]/86400)%7);
+  if(dayChanged){active=false;value=1;}
+  bool inside=!BC_SessionFilter || StudyInSession(utc,BC_FuturesSession);
   if(inside){value=active?value+1:1;active=true;}else active=false;
   BC_count[i]=value;BC_counting[i]=active;if(i<first)continue;string key=StudyKey(BC_prefix,"N",time[i]);int number=(int)value;
   if(active && (number==1 || number%BC_EveryXBars==0))StudyText(key,time[i],low[i]-MathMax((high[i]-low[i])*0.25,15*_Point),IntegerToString(number),BC_EnableSpecialNumbers && (number==BC_SpecialNumber1 || number==BC_SpecialNumber2)?BC_SpecialColor:(number%BC_SpecialMultiple==0?BC_MultipleColor:BC_TextColor),BC_LabelFontSize,ANCHOR_UPPER);else StudyHide(key);
