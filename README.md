@@ -20,11 +20,29 @@ Plan chart-based orders using draggable Entry, Stop Loss (SL) and Take Profit (T
 
 **English** · [中文](README.zh-CN.md)
 
-[Official website](https://getordercanvas.com/oc/shop?lang=en) · [MQL5 Market](https://www.mql5.com/en/market/product/201771) · [Download](https://github.com/lichunboa/OrderCanvas/releases/latest) · [**User guide**](docs/USER_GUIDE.md) · [Install guide](docs/INSTALL.md) · [All features](docs/FEATURES.md) · [Changelog](CHANGELOG.md) · [Telegram](https://t.me/OrderCanvasbot)
+[Official website](https://getordercanvas.com/oc/shop?lang=en) · [YouTube Full Guide](https://youtu.be/rU0l1XlXNdo) · [MQL5 Market](https://www.mql5.com/en/market/product/201771) · [Download](https://github.com/lichunboa/OrderCanvas/releases/latest) · [**User guide**](docs/USER_GUIDE.md) · [Install guide](docs/INSTALL.md) · [All features](docs/FEATURES.md) · [Changelog](CHANGELOG.md) · [Telegram](https://t.me/OrderCanvasbot)
 
 </div>
 
-![OrderCanvas 2.1.8: Bento Settings with instant live preview, EMA & Step-R trailing, fixed-risk sizing and chart order lines](images/2.1.8/workbench-bento-dark.png)
+![OrderCanvas 2.1.9: On-line ⊕ SL/TP capsule candle magnet, US 23/5 RTH B1–B81 schedule, Bento Settings & chart order lines](images/2.1.9/capsule-pick-left.png)
+
+## Version 2.1.9 (On-Line `⊕` SL/TP Capsule Candle Magnet, US `23/5` & RTH `B1–B81` Lock, Ultra-Low-Latency Retina Engine)
+
+- **Direct on-line `⊕` OHLC candle magnet on SL / TP capsules & unified `Candle magnet` toggle**: draft, pending, and live SL/TP capsules now include an anti-aliased `⊕` crosshair button right beside `×` (`[ 0.02 | -25.00 USD | ⊕ | × ]`) so you can snap to candle High/Low (left half) or Open/Close (right half) in 1 click without opening a modal (`Shift` for free placement); passive drag-snap and explicit `⊕` snapping are cleanly unified under `Settings -> Order lines -> Candle magnet`.
+- **US `23/5` all-session trading schedule & `09:30 ET` RTH `B1–B81` lock**: upgraded sessions and Price Action bar counting for US `23/5` extended-hours trading (`21:00 ET` Sunday open, Mon–Thu `20:00–21:00 ET` clearing break) with RTH Bar Count (`B1–B78` cash / `B1–B81` futures) anchored strictly to the `09:30 ET` opening bell and selectable `Auto / FX 08-17 / US RTH / US 23/5` modes.
+- **Ultra-low-latency macOS Retina engine (`< 600ms` init), deterministic Z-order & MT4 template**: eliminated macOS Wine Retina `OnTimer` freezes, unified visual Z-order layers across ticket, Settings, `LOTS` input labels, and order lines, added busy-state toast guards, and included a dedicated `OrderCanvas-MT4.tpl` template alongside `OrderCanvas.tpl`. Full details in the [changelog](CHANGELOG.md).
+
+<details><summary>2.1.9 new screenshots · On-line ⊕ SL/TP capsule snap, Candle magnet Settings & US 23/5 RTH B1–B81</summary>
+
+![On-line ⊕ crosshair on SL/TP capsules: candle left half snaps High/Low, right half Open/Close](images/2.1.9/capsule-pick-left.png)
+
+![Settings — Order lines: unified Candle magnet toggle with clear examples](images/2.1.9/settings-candle-magnet.png)
+
+![US 23/5 extended session & 09:30 ET RTH B1–B81 Bar Count lock](images/2.1.9/us235-rth-bc.png)
+
+![Focused Stop Loss card synced 1:1 with on-line ⊕ candle snap](images/2.1.9/line-editor.png)
+
+</details>
 
 ## Version 2.1.8 (Focused Obsidian Popovers, Per-Position Shield, 1:1 Compact Ticket, 10x Faster Switching & Share Poster)
 

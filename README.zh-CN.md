@@ -20,11 +20,29 @@
 
 [English](README.md) · **中文**
 
-[正式官网](https://getordercanvas.com/oc/shop?lang=zh) · [MQL5 Market](https://www.mql5.com/en/market/product/201771) · [下载](https://github.com/lichunboa/OrderCanvas/releases/latest) · [**使用说明书**](docs/USER_GUIDE.zh-CN.md) · [安装教程](docs/INSTALL.md) · [全部功能](docs/FEATURES.zh-CN.md) · [更新日志](CHANGELOG.zh-CN.md) · [Telegram](https://t.me/OrderCanvasbot)
+[正式官网](https://getordercanvas.com/oc/shop?lang=zh) · [YouTube 完整视频教程](https://youtu.be/ljxu4b76pi4) · [MQL5 Market](https://www.mql5.com/en/market/product/201771) · [下载](https://github.com/lichunboa/OrderCanvas/releases/latest) · [**使用说明书**](docs/USER_GUIDE.zh-CN.md) · [安装教程](docs/INSTALL.md) · [全部功能](docs/FEATURES.zh-CN.md) · [更新日志](CHANGELOG.zh-CN.md) · [Telegram](https://t.me/OrderCanvasbot)
 
 </div>
 
-![OrderCanvas 2.1.8：曜石工作台设置、自动保本/EMA/阶梯R追踪、以损定仓与图表订单线](images/2.1.8/workbench-bento-dark.png)
+![OrderCanvas 2.1.9：订单线胶囊直挂 ⊕ K线轻磁取价、美盘 23/5 正盘 B1–B81 锁定与曜石设置工作台](images/2.1.9/capsule-pick-left.png)
+
+## 2.1.9 更新（止损/止盈胶囊直挂 `⊕` 轻磁取价、美盘 `23/5` 正盘 `B1–B81` 锁定、Mac Retina 丝滑加速）
+
+- **图表止损 / 止盈胶囊直挂 `⊕` 轻磁取价与「K线磁吸取价」统一开关**：草稿、挂单及持仓的止损（SL）与止盈（TP）胶囊紧邻 `×` 左侧新增抗锯齿 `⊕` 准星（`[ 0.02 | -25.00 USD | ⊕ | × ]`），免弹窗一键点选 K 线左半侧磁吸高低价、右半侧磁吸开收价（按住 `Shift` 自由落点）；「设置 -> 订单线」统一收口 **「K 线磁吸取价（Candle magnet）」** 开关。
+- **适配美股 / 美盘 `23/5` 全天候交易制与 `09:30 ET` 正盘 `B1–B81` 报数锁定**：原生支持美东周日 `21:00` 开盘的 `23/5` 连续交易制，价格行为常规盘 K 线报数（现货 `B1–B78` / 期货 `B1–B81`）严格锚定 `09:30 ET` 开盘铃零漂移，并在「设置 -> 事件」新增 `自动 / 外汇 08-17 / 美股 RTH / 美盘 23/5` 切换。
+- **Mac Retina 极低延迟引擎（`< 600ms` 冷启动）、确定性层级与 MT4 独立模板**：彻底消除 macOS Wine Retina 高分屏定时器卡顿，统一面板、设置页、`LOTS` 手数标签与订单线视觉层级，修复在途繁忙态误弹绿条提示，并附带 MT4 独立专属模板 `OrderCanvas-MT4.tpl`。详见[更新日志](CHANGELOG.zh-CN.md)。
+
+<details><summary>2.1.9 新增实机截图 · 订单线胶囊 ⊕ 左右半侧取价、K线磁吸开关与美盘 23/5 正盘 B1–B81</summary>
+
+![止损/止盈胶囊直挂 ⊕ 准星：K线左半侧磁吸高低点、右半侧磁吸开收盘](images/2.1.9/capsule-pick-left.png)
+
+![设置 -> 订单线：统一「K线磁吸取价」开关与图例说明](images/2.1.9/settings-candle-magnet.png)
+
+![美盘 23/5 全天候交易时段与 09:30 ET 正盘 B1–B81 精准报数](images/2.1.9/us235-rth-bc.png)
+
+![止损设置纯粹单卡与行内胶囊 ⊕ 100% 同步联动](images/2.1.9/line-editor.png)
+
+</details>
 
 ## 2.1.8 更新（纯粹单卡改单、单笔保护盾牌、1:1 收起态、10x 切图提速与 R 纪律战报）
 

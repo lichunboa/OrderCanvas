@@ -1,14 +1,16 @@
-# OrderCanvas feature list (2.1.8)
+# OrderCanvas feature list (2.1.9)
 
 **English** · [中文](FEATURES.zh-CN.md) · [User Guide](USER_GUIDE.md)
 
 OrderCanvas is a chart-trading panel (an EA, "Utilities" category) for MetaTrader 5 (MT5) and MetaTrader 4 (MT4): order entry, order lines, position management and trade analytics in the style of modern trading platforms, right on the chart. Pure native MQL — no DLL — on Windows and macOS.
 
-## What's new in 2.1 (covering 1.17 – 2.1.8)
+## What's new in 2.1 (covering 1.17 – 2.1.9)
 
 | Area | Changes |
 |---|---|
-| Focused popovers & `⊕` OHLC snap | Clicking SL, TP, position size or a pending order opens a dedicated rounded card; dragging SL/TP lines or clicking the `⊕` crosshair gently snaps near candle Open, High, Low or Close (`Shift` for free price) with zero-bounce async hold |
+| On-line `⊕` capsule snap & `Candle magnet` | Direct `⊕` crosshair button on draft, pending and live SL/TP order-line capsules (`[ 0.02 \| -25.00 USD \| ⊕ \| × ]`) snaps left-half High/Low and right-half Open/Close in 1 click (`Shift` free price); unified **`Candle magnet`** toggle under `Settings -> Order lines` |
+| US `23/5` schedule & RTH `B1–B81` lock | Full US `23/5` extended-hours support (`21:00 ET` Sun open, `20:00–21:00 ET` clearing break) with Price Action RTH Bar Count (`B1–B78` cash / `B1–B81` futures) locked strictly to `09:30 ET` and selectable **`US session schedule`** (`Auto / FX 08-17 / US RTH / US 23/5`) |
+| Ultra-low-latency Retina & focused popovers | `< 600ms` `OnInit` startup, zero macOS Wine Retina `OnTimer` freeze, deterministic Z-order tiers, dedicated `OrderCanvas-MT4.tpl`, and focused rounded cards (`Stop Loss`, `Take Profit`, `Position Size`, `Modify Order`) |
 | Per-position Shield (`🛡`) & EMA / Step-R | Every position line carries a `🛡` shield (`Global Rules \| This Trade`) with inline global rule editing; added closed-bar EMA trailing and `Step-R` profit locks while strictly protecting external EA positions and pending-order Magic numbers |
 | 1:1 Compact ticket, Cluster Pills & line guard | Collapsed and Expanded tickets share 1:1 sizing and state across 12 UI languages; dense overlapping trades fold into expandable Cluster Pills; `< 10ms` true-color optimistic lines and continuous horizontal-line self-healing |
 | `10x` faster chart switches & Replay `✂` | Timeframe and multi-chart switches complete in `< 400ms` with native `▽` margin sync and persistent `»` locator; Replay adds `✂` interactive bar cutting, `< 1s` in-place date jumps and rolling real-tick streaming |
