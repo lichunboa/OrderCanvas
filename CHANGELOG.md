@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0 — 2026-12-07
+- **Fixed duplicate `OrderCanvasPanel` indicator subwindow loop on closed-market / syncing `M1` charts & added automatic duplicate-pane self-healing**:
+  - Matched both `"OrderCanvas Panel"` and pre-`OnInit` `"OrderCanvasPanel"` in `DockPanelAt` / `DockDeleteFromPane`, bound `g_dockWindow` immediately to `targetPane` on `ChartIndicatorAdd` before asynchronous `IndicatorSetString(INDICATOR_SHORTNAME, ...)` completes on closed-market or history-syncing `M1` charts, suppressed self-triggered `CHARTEVENT_CHART_CHANGE` rescans with a `5s` creation cooldown, and added automatic in-place cleanup of any pre-existing duplicate `OrderCanvasPanel` subwindows on upgrade.
+
 ## 2.1.9 — 2026-12-07
 - **Direct `⊕` candle-magnet crosshair on SL / TP order-line capsules & Settings `Candle magnet` toggle**:
   - Added a compact anti-aliased `⊕` crosshair button segment immediately to the left of `×` (`[ 0.02 | -25.00 USD | ⊕ | × ]`) on open-position SL/TP, pending-order SL/TP, and draft SL/TP order-line capsules so you can pick candle O/H/L/C prices in 1 click on the chart without opening a secondary modal (left half of any candle snaps High/Low, right half snaps Open/Close, hold `Shift` for free price, `Esc` or right-click cancels; the `⊕` inside `Stop Loss / Take Profit` popovers remains 100% synced).
