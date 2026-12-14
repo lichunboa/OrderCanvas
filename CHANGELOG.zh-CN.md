@@ -1,5 +1,14 @@
 # 更新日志
 
+## 2.2.4 — 2026-12-14
+- **根除 10 万根满缓冲区品种新 K 线诞生时视口偶发跳回历史最左端（`CHART_BEGIN`）问题，并新增回读自愈卫士**：
+  - 在 `FollowNewBars`（`TVWorkbenchViewport`）中彻底移除 `ChartNavigate(0, CHART_CURRENT_POS, +diff)` 相对位移调用，全面改为基于 `CHART_END` 的绝对锚定（`|g_followFirst - endFirst| <= 2` 或 `<= endFirst` 时精确对齐 `0`，轻微左拖回看且 `Bar 0` 仍在屏内时以 `-(int)(g_followFirst - endFirst)` 锚定），杜绝 `MaxBars=100000` 满环形缓冲区异步裁剪最旧历史 K 线时把视口误推至历史起点。
+  - 在 `FollowNewBars`、`SetWorkbenchChartSpace`、`ApplyChartPointerZoom`、`YieldPointerToNativeDrawing`、`PointerPanRelease` 与 `ShiftWheelPan` 全链路接入 `TVSafeNavigateKeepNearBar` 事后回读自愈保护（含下一拍 `OnTimer` 二次复核及 MT4 `TVSafeNavigateKeepNearBarMt4Raw` 对等防护），一旦检测到异常跨历史跳变立即毫秒级原位恢复。
+- **订单线「简洁模式（Minimal mode）」、逐按钮悬停微交互与手动单清爽标签**：
+  - 「设置 -> 订单线」新增 **「简洁模式」** 开关（默认保持完整展开胶囊），独立拆分纯图标段宽度与 `50%` 文本段宽度；为订单线与成本线胶囊上的 `⊕`、`🛡`、`50%`、`BE`、`⇌`、`×` 等操作格补齐独立悬停高亮微交互与单行简明提示，并移除手动单（`Magic=0`）多余的 `手·` / `M·` 前缀。
+- **多订单并发与 Mac Wine 4K Retina 高分屏流畅度优化 & Desktop Hub 防降级保护**：
+  - 自适应降低低配 CPU / GDI 与 `CCanvas` 光栅化重绘开销，合并高分屏（HiDPI）展开底部面板时的浮动盈亏刷新节拍，按屏幕 DPI 动态缩放视口漂移容差，并在 Windows / macOS Desktop Hub 与安装包内置严格的语义化版本（SemVer）防降级保护。
+
 ## 2.2.0 — 2026-12-07
 - **修复休市 / `M1` 历史同步场景下重复弹出 `OrderCanvasPanel` 指标副窗口问题，并内置重复副窗自动清理自愈**：
   - 在 `DockPanelAt` 与 `DockDeleteFromPane` 中同时识别 `"OrderCanvas Panel"` 与尚未执行完异步 `OnInit` 的 `"OrderCanvasPanel"`；`ChartIndicatorAdd` 成功后立即锁定 `targetPane` 防止休市无 Tick 或 `M1` 历史同步期间 `16ms` 定时器误判未创建，增加自触发 `CHARTEVENT_CHART_CHANGE` 屏蔽与 `5s` 创建冷却锁，并在升级加载时自动原位清除图表已残留的多余 `OrderCanvasPanel` 副窗。

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.4 — 2026-12-14
+- **Eliminated 100,000-bar ring-buffer viewport jumps to `CHART_BEGIN` on new-bar birth & added readback self-healing guard**:
+  - Replaced `ChartNavigate(0, CHART_CURRENT_POS, +diff)` relative shifts in `FollowNewBars` (`TVWorkbenchViewport`) with deterministic `CHART_END` anchoring (`0` when `|g_followFirst - endFirst| <= 2` or `<= endFirst`, and `-(int)(g_followFirst - endFirst)` when slightly left-panned with Bar 0 in view), preventing `MaxBars=100000` asynchronous history trimming from teleporting the chart back to the oldest historical bar.
+  - Added global readback self-healing (`TVSafeNavigateKeepNearBar`, next-`OnTimer` secondary verification, and MT4 `TVSafeNavigateKeepNearBarMt4Raw` parity) across `FollowNewBars`, `SetWorkbenchChartSpace`, `ApplyChartPointerZoom`, `YieldPointerToNativeDrawing`, `PointerPanRelease`, and `ShiftWheelPan` to automatically snap back any abnormal terminal viewport jump in milliseconds.
+- **Order-line `Minimal mode`, per-icon hover micro-interactions & clean manual trade labels**:
+  - Added a **`Minimal mode`** toggle under `Settings -> Order lines` (defaulting to full uncollapsed capsules), separated pure icon cell widths from `"50%"` text widths across order and cost lines, added per-cell hover highlights and concise 1-line tooltips for `⊕`, `🛡`, `50%`, `BE`, `⇌`, and `×`, and removed redundant `M·` / `手·` prefixes on manual (`Magic=0`) trades.
+- **Multi-order & Mac Wine 4K Retina fluency + Desktop Hub SemVer anti-downgrade guard**:
+  - Reduced low-spec CPU / GDI and `CCanvas` rasterization overhead, coalesced HiDPI open-Dock floating P&L tick repaints, scaled viewport drift tolerance by `TERMINAL_SCREEN_DPI`, and enforced strict SemVer anti-downgrade protection across Windows and macOS Desktop Hub installers.
+
 ## 2.2.0 — 2026-12-07
 - **Fixed duplicate `OrderCanvasPanel` indicator subwindow loop on closed-market / syncing `M1` charts & added automatic duplicate-pane self-healing**:
   - Matched both `"OrderCanvas Panel"` and pre-`OnInit` `"OrderCanvasPanel"` in `DockPanelAt` / `DockDeleteFromPane`, bound `g_dockWindow` immediately to `targetPane` on `ChartIndicatorAdd` before asynchronous `IndicatorSetString(INDICATOR_SHORTNAME, ...)` completes on closed-market or history-syncing `M1` charts, suppressed self-triggered `CHARTEVENT_CHART_CHANGE` rescans with a `5s` creation cooldown, and added automatic in-place cleanup of any pre-existing duplicate `OrderCanvasPanel` subwindows on upgrade.

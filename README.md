@@ -26,6 +26,12 @@ Plan chart-based orders using draggable Entry, Stop Loss (SL) and Take Profit (T
 
 ![OrderCanvas 2.1.9: On-line ⊕ SL/TP capsule candle magnet, US 23/5 RTH B1–B81 schedule, Bento Settings & chart order lines](images/2.1.9/capsule-pick-left.png)
 
+## Version 2.2.4 (100k-Bar Ring-Buffer Viewport Anti-Jump Guard, Order-Line Minimal Mode & Multi-Order 4K Retina Fluency)
+
+- **100,000-bar ring-buffer viewport anti-jump fix & readback self-healing guard**: `FollowNewBars` now anchors exclusively to `CHART_END` instead of relative `CHART_CURRENT_POS` shifts, paired with `TVSafeNavigateKeepNearBar` post-navigation readback self-healing across zoom, pan release, native drawing yield, and wheel pan on both MT5 and MT4 so full 100k-bar charts never jump back to `CHART_BEGIN`.
+- **Order-line `Minimal mode` & per-icon hover micro-interactions**: uncollapsed order-line capsules stay clean by default (no `M·` prefix on manual `Magic=0` trades) with an optional `Settings -> Order lines -> Minimal mode` toggle, dedicated icon/text cell widths, and crisp per-action hover highlights + 1-line tooltips.
+- **Multi-order & Mac Wine 4K Retina fluency**: adaptive `CCanvas` / GDI rasterization coalescing for smooth multi-order updates on 4K Retina & low-spec systems, plus strict SemVer anti-downgrade guards in Desktop Hub. Full details in the [changelog](CHANGELOG.md).
+
 ## Version 2.1.9 (On-Line `⊕` SL/TP Capsule Candle Magnet, US `23/5` & RTH `B1–B81` Lock, Ultra-Low-Latency Retina Engine)
 
 - **Direct on-line `⊕` OHLC candle magnet on SL / TP capsules & unified `Candle magnet` toggle**: draft, pending, and live SL/TP capsules now include an anti-aliased `⊕` crosshair button right beside `×` (`[ 0.02 | -25.00 USD | ⊕ | × ]`) so you can snap to candle High/Low (left half) or Open/Close (right half) in 1 click without opening a modal (`Shift` for free placement); passive drag-snap and explicit `⊕` snapping are cleanly unified under `Settings -> Order lines -> Candle magnet`.
