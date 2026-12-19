@@ -13,8 +13,27 @@ void StudyTouch(const int index){if(index>=0){studyPaint[index].sweepEpoch=study
 // MT5 draws objects in the order they became visible: a bar count or H1 / L1 badge shown after the
 // OrderCanvas ticket covered it (Owner round 26 #6). When this suite shows objects it bumps a chart
 // global; the panel then lifts its own objects back on top (TVLiftOwnedObjects).
-bool studyRaisePending=false;
-void StudyPublishRaise(){if(!studyRaisePending)return;studyRaisePending=false;GlobalVariableSet("TVST.Raise."+IntegerToString(ChartID()),(double)GetTickCount64());}
+bool studyRaisePending=false;int studyRaiseCount=0;datetime studyRaiseTime=0;double studyRaisePrice=0.0;int studyLastPublishedCount=-1;int studyToastActiveObjects=0;
+void StudyNoteForegroundCreate(const datetime t,const double p){studyRaisePending=true;studyRaiseCount++;studyRaiseTime=t;studyRaisePrice=p;}
+void StudyPublishObjectCount()
+{
+ const int cur=ArraySize(studyKeys)+studyToastActiveObjects;
+ if(cur==studyLastPublishedCount)return;
+ studyLastPublishedCount=cur;
+ GlobalVariableSet("TVST.ObjCount."+IntegerToString(ChartID()),(double)cur);
+}
+void StudyPublishRaise()
+{
+ StudyPublishObjectCount();
+ if(!studyRaisePending)return;
+ const string cid=IntegerToString(ChartID());
+ const int cnt=studyRaiseCount;const datetime rt=studyRaiseTime;const double rp=studyRaisePrice;
+ studyRaisePending=false;studyRaiseCount=0;studyRaiseTime=0;studyRaisePrice=0.0;
+ GlobalVariableSet("TVST.RaiseCnt."+cid,(double)cnt);
+ GlobalVariableSet("TVST.RaiseTime."+cid,(double)rt);
+ GlobalVariableSet("TVST.RaisePrice."+cid,rp);
+ GlobalVariableSet("TVST.Raise."+cid,(double)GetTickCount64());
+}
 int StudyIntSlot(const ENUM_OBJECT_PROPERTY_INTEGER property)
 {return property==OBJPROP_COLOR?0:(property==OBJPROP_FONTSIZE?1:(property==OBJPROP_ANCHOR?2:(property==OBJPROP_STYLE?3:(property==OBJPROP_TIMEFRAMES?4:(property==OBJPROP_WIDTH?5:-1)))));}
 void StudySetInt(const int index,const string key,const ENUM_OBJECT_PROPERTY_INTEGER property,const long value)
@@ -97,7 +116,7 @@ int StudyEnsure(const string key,const datetime a,const ENUM_OBJECT type,const d
 {
  StudyNew(key,a);int index=StudyIndex(key);if(index<0)return -1;if(studyPaint[index].created)return index;
  studyCacheCommands++;bool created=type==OBJ_TEXT?ObjectCreate(0,key,type,0,a,p0):ObjectCreate(0,key,type,0,a,p0,b,p1);if(!created)return -1;
- if(type==OBJ_TEXT)studyRaisePending=true;   // zones and lines are drawn behind the candles
+ if(type==OBJ_TEXT)StudyNoteForegroundCreate(a,p0);   // zones and lines are drawn behind the candles
  studyPaint[index].created=true;studyPaint[index].time[0]=a;studyPaint[index].price[0]=p0;studyPaint[index].pointMask=1;
  if(type!=OBJ_TEXT){studyPaint[index].time[1]=b;studyPaint[index].price[1]=p1;studyPaint[index].pointMask=3;}
  // Labels (bar counts) in front of the grid; zones and lines stay behind the candles.
@@ -207,6 +226,9 @@ void StudyToastPaint()
   ObjectSetString(0,n,OBJPROP_TEXT,"   "+studyToastText[i]);ObjectSetString(0,n,OBJPROP_TOOLTIP,studyToastText[i]);
   ObjectSetInteger(0,nb,OBJPROP_YDISTANCE,y+(int)MathRound(6*k));ObjectSetInteger(0,nb,OBJPROP_BGCOLOR,accent);ObjectSetInteger(0,nb,OBJPROP_COLOR,accent);
  }
+ int toastObjs=0;for(int ti=0;ti<STUDY_TOAST_MAX;ti++)if(studyToastMade[ti])toastObjs+=2;
+ studyToastActiveObjects=toastObjs;
+ StudyPublishObjectCount();
  ChartRedraw();
 }
 void StudyToast(const string message)
@@ -222,7 +244,7 @@ void StudyToastTick()
  {for(int j=i;j<STUDY_TOAST_MAX-1;j++){studyToastText[j]=studyToastText[j+1];studyToastUntil[j]=studyToastUntil[j+1];}studyToastText[STUDY_TOAST_MAX-1]="";changed=true;}
  if(changed)StudyToastPaint();
 }
-void StudyToastClear(){for(int i=0;i<STUDY_TOAST_MAX;i++){studyToastText[i]="";if(studyToastMade[i]){ObjectDelete(0,StudyToastName(i));ObjectDelete(0,StudyToastName(i)+"_BAR");}studyToastMade[i]=false;}}
+void StudyToastClear(){for(int i=0;i<STUDY_TOAST_MAX;i++){studyToastText[i]="";if(studyToastMade[i]){ObjectDelete(0,StudyToastName(i));ObjectDelete(0,StudyToastName(i)+"_BAR");}studyToastMade[i]=false;}studyToastActiveObjects=0;}
 #endif
 // Zone fills are opaque: blend them toward the chart background (dark or light theme), not a
 // fixed dark grey - on a white chart the old blend drew near-black boxes (Owner 2026-10-16).

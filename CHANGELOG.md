@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.5 — 2026-12-19
+- **Staged percentage TP / SL order-line capsules, live right-axis markers & directional half-candle `⊕` OHLC magnet**:
+  - Upgraded draft and in-trade staged partial-exit lines to `PaintChipSkin` capsules with live right-axis price tags, inline `⊕` directional half-candle OHLC snapping (left half snaps strictly to candle High/Low, right half to Open/Close, hold `Shift` for free placement), and a focused `25% / 40% / 50% / 75%` + target-cash price-solver editor.
+- **Actuarial millisecond-tick & scale-in volume MAE engine, Equity MAE risk needles & flat History / Analysis workbench**:
+  - Replaced full-minute wick MAE approximations in `OrderCanvasWorker` with millisecond `CopyTicksRange` integration weighted by exact in-flight scale-in/scale-out volume segments (with boundary-clipped interior M1 fallback for older deals beyond local tick retention).
+  - Added toggleable **Equity MAE risk needles** with flicker-free dual-canvas crosshair hover cards, a flat date-range bar with a native single-layer calendar picker, a single-layer symbol filter showing per-symbol trade counts and net P&L, spatio-temporal & streak analytics, and 1-click **Hide $** privacy mode (`%` and `R` multiples only).
+- **Instant in-chart 2x HD Trade Report Share Poster (`TVSharePoster`)**:
+  - Built a pure-MQL ISO/IEC 18004 QR matrix generator and lossless 24-bit RGB PNG encoder to render, preview, copy to system clipboard (`2x` HD PNG), or save localized trade report cards directly inside the chart with zero external dependencies.
+- **Top `▼` chart-shift rail (`10%..50%`), zero-overshoot `FollowNewBars` settle & Unified Desktop Hub `v4.6.1`**:
+  - Restored the draggable top chart-shift margin rail without overwriting `CHART_SHIFT_SIZE`, eliminated `TempPanShift` viewport overshoot via `150ms` multi-beat settling, optimized incremental object z-order lifts (`t.lift < 1ms`), added zero-network local manual-trade journal spooling, and upgraded Unified Desktop Hub `v4.6.1` (minimalist 3-tab UX, per-item Uninstall, many-to-many Account × Strategy binding, and 1-QR LAN MCP server).
+
 ## 2.2.4 — 2026-12-14
 - **Eliminated 100,000-bar ring-buffer viewport jumps to `CHART_BEGIN` on new-bar birth & added readback self-healing guard**:
   - Replaced `ChartNavigate(0, CHART_CURRENT_POS, +diff)` relative shifts in `FollowNewBars` (`TVWorkbenchViewport`) with deterministic `CHART_END` anchoring (`0` when `|g_followFirst - endFirst| <= 2` or `<= endFirst`, and `-(int)(g_followFirst - endFirst)` when slightly left-panned with Bar 0 in view), preventing `MaxBars=100000` asynchronous history trimming from teleporting the chart back to the oldest historical bar.

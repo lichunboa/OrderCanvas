@@ -26,6 +26,12 @@ Plan chart-based orders using draggable Entry, Stop Loss (SL) and Take Profit (T
 
 ![OrderCanvas 2.1.9: On-line ⊕ SL/TP capsule candle magnet, US 23/5 RTH B1–B81 schedule, Bento Settings & chart order lines](images/2.1.9/capsule-pick-left.png)
 
+## Version 2.2.5 (Staged Exit Capsules & Half-Candle `⊕` Magnet, Millisecond Tick MAE & Equity Risk Needles, Native 2x PNG Share Poster & Hub v4.6.1)
+
+- **Staged percentage TP / SL capsules & directional half-candle `⊕` OHLC magnet**: staged partial exits render as full `PaintChipSkin` capsules with live right-axis markers, 1-click left-half High/Low vs. right-half Open/Close candle snapping (`Shift` bypass), and `25% / 40% / 50% / 75%` + target-cash price solving.
+- **Millisecond-tick & scale-in volume MAE + flat History / Analysis controls**: true in-trade adverse excursion integrated across millisecond ticks and in-flight volume segments, toggleable Equity MAE risk needles, single-layer calendar & symbol filters, and 1-click **Hide $** (`%` and `R` multiples).
+- **Instant in-chart 2x HD PNG Share Poster & Desktop Hub `v4.6.1`**: pure-MQL lossless PNG + QR report poster copied straight to your clipboard, smooth top `▼` chart-shift rail (`10%..50%`), and Desktop Hub `v4.6.1` with per-item Uninstall and 1-QR LAN MCP. Full details in the [changelog](CHANGELOG.md).
+
 ## Version 2.2.4 (100k-Bar Ring-Buffer Viewport Anti-Jump Guard, Order-Line Minimal Mode & Multi-Order 4K Retina Fluency)
 
 - **100,000-bar ring-buffer viewport anti-jump fix & readback self-healing guard**: `FollowNewBars` now anchors exclusively to `CHART_END` instead of relative `CHART_CURRENT_POS` shifts, paired with `TVSafeNavigateKeepNearBar` post-navigation readback self-healing across zoom, pan release, native drawing yield, and wheel pan on both MT5 and MT4 so full 100k-bar charts never jump back to `CHART_BEGIN`.

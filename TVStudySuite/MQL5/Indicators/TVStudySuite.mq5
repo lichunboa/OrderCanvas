@@ -2,7 +2,7 @@
 // Unified native workbench. Original module attribution: Indicators/THIRD_PARTY.md.
 #property strict
 #property copyright "Price Action Workbench; MPL-2.0 source acknowledgements in THIRD_PARTY.md"
-#property version "2.24" // = OrderCanvas OC_VERSION 2.2.4
+#property version "2.25" // = OrderCanvas OC_VERSION 2.2.5
 #property indicator_chart_window
 #property indicator_buffers 6
 #property indicator_plots 5
@@ -69,6 +69,7 @@ bool StudyBackgroundChanged()
 {const string key="TVST.Bg."+IntegerToString(ChartID());if(!GlobalVariableCheck(key))return false;const color bg=(color)(long)GlobalVariableGet(key);if(bg==studyChartBg)return false;studyChartBg=bg;return true;}
 void PublishStudyLayers()
 {
+ StudyPublishObjectCount();
  if(!studyRaisePending)return;
  StudyPublishRaise();
  if(OCIsReplaySeriesName(_Symbol))
