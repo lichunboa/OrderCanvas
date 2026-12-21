@@ -24,13 +24,35 @@ Plan chart-based orders using draggable Entry, Stop Loss (SL) and Take Profit (T
 
 </div>
 
-![OrderCanvas 2.1.9: On-line ⊕ SL/TP capsule candle magnet, US 23/5 RTH B1–B81 schedule, Bento Settings & chart order lines](images/2.1.9/capsule-pick-left.png)
+![OrderCanvas 2.2.5: Drag-Line Auto Risk Sizing, Net Break-Even, Historical Bar Replay, Click-to-Locate Trade History & Price Action Studies](images/2.2.5/mql5-en/01-risk-sizing-drag-stop.gif)
 
 ## Version 2.2.5 (Staged Exit Capsules & Half-Candle `⊕` Magnet, Millisecond Tick MAE & Equity Risk Needles, Native 2x PNG Share Poster & Hub v4.6.1)
 
 - **Staged percentage TP / SL capsules & directional half-candle `⊕` OHLC magnet**: staged partial exits render as full `PaintChipSkin` capsules with live right-axis markers, 1-click left-half High/Low vs. right-half Open/Close candle snapping (`Shift` bypass), and `25% / 40% / 50% / 75%` + target-cash price solving.
 - **Millisecond-tick & scale-in volume MAE + flat History / Analysis controls**: true in-trade adverse excursion integrated across millisecond ticks and in-flight volume segments, toggleable Equity MAE risk needles, single-layer calendar & symbol filters, and 1-click **Hide $** (`%` and `R` multiples).
 - **Instant in-chart 2x HD PNG Share Poster & Desktop Hub `v4.6.1`**: pure-MQL lossless PNG + QR report poster copied straight to your clipboard, smooth top `▼` chart-shift rail (`10%..50%`), and Desktop Hub `v4.6.1` with per-item Uninstall and 1-QR LAN MCP. Full details in the [changelog](CHANGELOG.md).
+
+### See it work (v2.2.5)
+
+**Drag-line fixed-risk lot sizing & 4 order types** — drag Stop Loss to auto-size lots across Market, Limit, Stop, and Stop Limit drafts:
+
+![Drag-Line Auto Risk Sizing & 4 Order Types](images/2.2.5/mql5-en/01-risk-sizing-drag-stop.gif)
+
+**True net break-even (commission + swap) & multi-order protection** — consolidated purple net break-even line and 1-click BE lock across stacked entries:
+
+![True Net Break-Even & Multi-Order Protection](images/2.2.5/mql5-en/02-break-even-staged-exits.gif)
+
+**Single-chart historical bar replay & virtual execution** — jump to any historical date in place, step bars across 9 speeds, and trade with virtual risk sizing:
+
+![Single-Chart Historical Bar Replay & Virtual Execution](images/2.2.5/mql5-en/04-in-chart-replay-mae.gif)
+
+**Click-to-locate trade history, MAE risk needles, Hide-$ privacy & 2x HD report card** — click any closed History row to jump directly to its exact K-line on chart, expand Analysis for amber MAE risk needles & Hidden $ privacy mode, and share a 2x HD report card:
+
+![Click-to-Locate Trade History, MAE Risk Needles, Hide-$ Privacy & 2x HD Report Card](images/2.2.5/mql5-en/05-history-locate-analytics-mae.gif)
+
+**1-click Price Action studies, synced 2nd-chart layouts & fast hotkeys** — toggle Clean Candles / EMA20 / H1-L2 / ATR14 in 1 click, launch synchronized multi-timeframe charts, and execute with hotkeys:
+
+![1-Click Chart Templates, Price Action Studies, Multi-Chart Layouts & Hotkeys](images/2.2.5/mql5-en/07-pa-studies-dual-chart.gif)
 
 ## Version 2.2.4 (100k-Bar Ring-Buffer Viewport Anti-Jump Guard, Order-Line Minimal Mode & Multi-Order 4K Retina Fluency)
 
