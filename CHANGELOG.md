@@ -1,15 +1,25 @@
 # Changelog
 
+## 3.0.0 — 2026-12-21
+- **Eliminated intermittent viewport jump-and-snap-back on live auto-refresh and chart reflow**:
+  - Fixed `ReflowLatestViewportOnWidthChange` mixing chart pixel width with bar count when preserving right-side whitespace (which previously snapped the chart to `▼` and bounced back on any 1 px reflow).
+  - Removed synchronous post-async-`ChartNavigate` double-navigation in `NavigateToComfortableLatest` and layout settle, and calmed verification retry pacing (`2×180ms`) to eliminate 1–3 bar quantization bounce.
+- **Built-in Dock AI Price Action Review Workbench (v3.0.0 Phase 1)**:
+  - Integrated in-chart AI Price Action review summaries with pluggable local Skills, BYO API Token support, RAM-cached M5 context, and 1-click UTF-8 Markdown review export.
+  - Added built-in `TVTradeJournalSpool` journal spooling with strict manual-vs-EA trade isolation for Desktop Hub sync.
+- **Desktop Hub `v4.6.2` Dark UX & Gateway Reliability**:
+  - Fixed Windows WinHTTP `Expect: 100-continue` `HTTP 502` login errors, added Select-All / Clear-All controls and native dark scrollbars for multi-terminal machines, and accelerated mobile cellular storefront loading.
+
 ## 2.2.5 — 2026-12-19
-- **Staged percentage TP / SL order-line capsules, live right-axis markers & directional half-candle `⊕` OHLC magnet**:
-  - Upgraded draft and in-trade staged partial-exit lines to `PaintChipSkin` capsules with live right-axis price tags, inline `⊕` directional half-candle OHLC snapping (left half snaps strictly to candle High/Low, right half to Open/Close, hold `Shift` for free placement), and a focused `25% / 40% / 50% / 75%` + target-cash price-solver editor.
-- **Actuarial millisecond-tick & scale-in volume MAE engine, Equity MAE risk needles & flat History / Analysis workbench**:
-  - Replaced full-minute wick MAE approximations in `OrderCanvasWorker` with millisecond `CopyTicksRange` integration weighted by exact in-flight scale-in/scale-out volume segments (with boundary-clipped interior M1 fallback for older deals beyond local tick retention).
-  - Added toggleable **Equity MAE risk needles** with flicker-free dual-canvas crosshair hover cards, a flat date-range bar with a native single-layer calendar picker, a single-layer symbol filter showing per-symbol trade counts and net P&L, spatio-temporal & streak analytics, and 1-click **Hide $** privacy mode (`%` and `R` multiples only).
-- **Instant in-chart 2x HD Trade Report Share Poster (`TVSharePoster`)**:
-  - Built a pure-MQL ISO/IEC 18004 QR matrix generator and lossless 24-bit RGB PNG encoder to render, preview, copy to system clipboard (`2x` HD PNG), or save localized trade report cards directly inside the chart with zero external dependencies.
-- **Top `▼` chart-shift rail (`10%..50%`), zero-overshoot `FollowNewBars` settle & Unified Desktop Hub `v4.6.1`**:
-  - Restored the draggable top chart-shift margin rail without overwriting `CHART_SHIFT_SIZE`, eliminated `TempPanShift` viewport overshoot via `150ms` multi-beat settling, optimized incremental object z-order lifts (`t.lift < 1ms`), added zero-network local manual-trade journal spooling, and upgraded Unified Desktop Hub `v4.6.1` (minimalist 3-tab UX, per-item Uninstall, many-to-many Account × Strategy binding, and 1-QR LAN MCP server).
+- **Staged partial-exit lines & directional candle magnet**:
+  - Upgraded draft and open-trade partial TP/SL lines with live right-axis price tags, inline `⊕` candle snapping (hover the left half of a candle to snap High/Low, or the right half to snap Open/Close; hold `Shift` to place freely), and quick `25% / 40% / 50% / 75%` ratios or target-profit price calculation.
+- **True in-trade Max Drawdown (MAE), Equity risk needles & Privacy mode**:
+  - Accurately tracks the maximum unrealized drawdown experienced during each trade (including partial scale-ins and scale-outs) without false spikes from pre-entry or post-exit candle wicks.
+  - Added toggleable **Equity MAE risk needles** on the equity curve, a clean single-layer calendar picker, symbol filters with trade counts and net P&L, and 1-click **Hide $** privacy mode (showing `%` and `R` multiples only).
+- **1-click HD Trade Report Card in the chart**:
+  - Click **Share Report** in the Analysis tab to preview your trade summary card right on the chart, copy a crisp 2x HD image to your clipboard, or save it locally.
+- **Top right-margin slider (`10%–50%`) & Desktop Hub `v4.6.1`**:
+  - Restored the draggable top right-margin slider with smooth, bounce-free new-candle tracking on 4K displays; upgraded the Windows & macOS Desktop Hub `v4.6.1` with 1-click install, update, and clean uninstall for the trade panel and automated strategies, plus automatic manual-trade sync for daily and weekly AI trade reviews.
 
 ## 2.2.4 — 2026-12-14
 - **Eliminated 100,000-bar ring-buffer viewport jumps to `CHART_BEGIN` on new-bar birth & added readback self-healing guard**:

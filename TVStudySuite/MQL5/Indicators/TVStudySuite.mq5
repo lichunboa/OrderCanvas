@@ -2,7 +2,7 @@
 // Unified native workbench. Original module attribution: Indicators/THIRD_PARTY.md.
 #property strict
 #property copyright "Price Action Workbench; MPL-2.0 source acknowledgements in THIRD_PARTY.md"
-#property version "2.25" // = OrderCanvas OC_VERSION 2.2.5
+#property version "3.00" // = OrderCanvas OC_VERSION 3.0.0
 #property indicator_chart_window
 #property indicator_buffers 6
 #property indicator_plots 5
