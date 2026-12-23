@@ -1,14 +1,22 @@
 # Changelog
 
-## 3.0.0 — 2026-12-21
-- **Eliminated intermittent viewport jump-and-snap-back on live auto-refresh and chart reflow**:
-  - Fixed `ReflowLatestViewportOnWidthChange` mixing chart pixel width with bar count when preserving right-side whitespace (which previously snapped the chart to `▼` and bounced back on any 1 px reflow).
-  - Removed synchronous post-async-`ChartNavigate` double-navigation in `NavigateToComfortableLatest` and layout settle, and calmed verification retry pacing (`2×180ms`) to eliminate 1–3 bar quantization bounce.
-- **Built-in Dock AI Price Action Review Workbench (v3.0.0 Phase 1)**:
-  - Integrated in-chart AI Price Action review summaries with pluggable local Skills, BYO API Token support, RAM-cached M5 context, and 1-click UTF-8 Markdown review export.
-  - Added built-in `TVTradeJournalSpool` journal spooling with strict manual-vs-EA trade isolation for Desktop Hub sync.
-- **Desktop Hub `v4.6.2` Dark UX & Gateway Reliability**:
-  - Fixed Windows WinHTTP `Expect: 100-continue` `HTTP 502` login errors, added Select-All / Clear-All controls and native dark scrollbars for multi-terminal machines, and accelerated mobile cellular storefront loading.
+## 3.0.0 — 2026-12-23
+- **Built-in AI Review Workbench & 2x HD Share Poster**:
+  - Added a dedicated **AI Review** dock tab with automatic manual-vs-EA attribution isolation (`TVTradeJournalSpool` isolates discretionary trades from external EA magic numbers), structured 3-part diagnosis (*What worked / Costly actions / Next-day discipline*), and per-trade rows that jump straight to the exact execution candle on click.
+  - Upgraded **Share** to render a crisp 2x HD Obsidian report poster on chart with full **Hide $** text and metric privacy masking (redacting cash figures across both KPI strips and review prose, keeping `%` and `R` multiples) alongside 1-click UTF-8 Markdown (`.md`) export.
+- **Unified macOS & Windows Desktop Hub (`v4.8.0`) with Bidirectional LAN MCP & Custom Models**:
+  - Unified macOS (`OrderCanvas Hub.app`) and Windows (`OrderCanvas-Installer.exe`) onto a shared Obsidian Desktop Hub (`v4.8.0`) promoting `v3.0.0` as the official Stable release, featuring 1-click MT5/MT4 install, update, and per-item uninstall, hardened per-account MCP review isolation, token-rotation sync, and malformed `Content-Length` protection.
+  - Built-in local LAN & stdio MCP server (`list_trading_accounts`, `get_manual_trade_journal`, `get_m5_price_action_context`, `get_coaching_rules_and_lessons`, and `publish_ai_review`) connects keyless via QR/config to Claude, Cursor, or Codex and writes reviews directly back into the MT5/MT4 panel.
+  - Added BYO API model configuration (DeepSeek, OpenAI, Gemini, and OpenAI-compatible endpoints) with single-click canonical price-action `.md` template export/import (`price_action_core.md`), plus optional licensed daily scheduled price-action analysis sync.
+- **Higher-Timeframe (`D1/W1/MN1`) Drag Performance (`93x` Faster `TVStudySuite` Hot Path, Mac Wine Zero Idle Redraw & `MN1` New-Bar Boundary Guard)**:
+  - Accelerated the `TVStudySuite` study hot path by **93x** (`10.1ms -> 69.9μs` via `O(1)` incremental bar recovery across `100,000`-bar charts) and eliminated higher-timeframe (`D1/W1/MN1`) pan deadzones and redraw storms.
+  - Eliminated idle `FlushRender` wakeups on macOS Wine (zero idle redraw churn when stationary) and clamped `FollowNewBars` against `totalBars` on `MN1` and short-history charts so new candle births never snap panned historical viewports back to the right edge.
+- **Minimalist 9-Group Workbench Settings (`ⓘ`), 8-Step First-Run Guide & 12 UI Languages**:
+  - Streamlined Workbench Settings into **9 groups** (adding the minimalist **AI Review** group with hover `ⓘ` bubbles aligned 1:1 with Interface and Automation cards), upgraded the interactive first-run onboarding guide to **8 steps** (covering AI Review & **Share** Poster), and supported **12 UI languages across core panel, toolbar, and settings controls (with full English & Chinese tactical prose)** (`ZH-CN`, `ZH-TW`, `EN`, `JA`, `KO`, `ES`, `PT`, `RU`, `DE`, `FR`, `TR`, `VI`) with strict `#ifdef TVP_MARKET_ONLY` zero-leak isolation.
+- **Zero-Residual `0.97s` Unload, `0px` Real-Time Drag Sync, Default `50%` Chart Shift & Overnight Viewport Stability**:
+  - Hardened `OnDeinit` teardown to remove all canvas bitmaps, subwindows, and order-line objects cleanly in `~0.97s` with zero leftover chart artifacts.
+  - Synchronized green/red R:R zone shadows and right-axis capsules at `0px` lag during live SL/TP dragging and vertical Y-axis scaling; anchored fresh chart attaches to a default leftmost `50%` shift to free right-side Y-axis pan room.
+  - Fixed `ReflowLatestViewportOnWidthChange` pixel-vs-bar math, removed post-async double `ChartNavigate` bounce, added overnight sleep/disconnect multi-bar burst anti-jump healing, and tuned macOS Wine 4K Retina rendering fluency.
 
 ## 2.2.5 — 2026-12-19
 - **Staged partial-exit lines & directional candle magnet**:

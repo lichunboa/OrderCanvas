@@ -1,6 +1,6 @@
 # OrderCanvas for MetaTrader 5 — 使用说明书（v1.15.2）
 
-**中文** · [English](USER_GUIDE.md) · [返回首页](../README.zh-CN.md) · [功能清单](FEATURES.zh-CN.md) · [安装指南](INSTALL.md)
+**中文** · [English](USER_GUIDE.md) · [返回首页](../README.zh-CN.md) · [功能清单](FEATURES.zh-CN.md) · [AI 复盘与自定义技能](AI_REVIEW_SKILLS.zh-CN.md) · [安装指南](INSTALL.md)
 
 OrderCanvas 是专为 **MetaTrader 5（MT5）** 打造的原画布交易工作台（纯 MQL5 编写，零 DLL，支持 Windows 与 macOS）。它将**发单前虚线预演、以损定仓、图表订单线直控、含成本自动防守、当前图表就地历史回测、价格行为研究与净值复盘**整合在同一块 MT5 图表画布内。
 

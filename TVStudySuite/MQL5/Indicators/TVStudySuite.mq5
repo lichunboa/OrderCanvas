@@ -46,8 +46,162 @@ void WorkbenchLoadExtension()
  SE_AlertNotifications=v[17]!=0;
 }
 bool StudyBackgroundChanged();
+ulong g_workbenchStartedTick=0,g_workbenchLastHousekeepMs=0,g_workbenchLastOrphanCheckMs=0;
+bool  g_workbenchEmbedded=false;
+bool  g_workbenchSelfDetaching=false;
+
+// W53-4 O(1) Incremental Series Checkpoint & Shadow-Buffer Resume:
+// MT5 passes prevCalculated == 0 whenever background .hc history chunks merge on _Symbol (e.g. every 2.5..3.3s after
+// visiting MN1/W1/D1 or ServeMae CopyRates), even when all closed bars [0 .. savedN-2] on this chart are 100% unchanged.
+// Verifying 8 OHLC+time checkpoints across [0 .. savedN-2] (and restoring plot buffers via memcpy if MT5 cleared them)
+// promotes spurious prevCalculated == 0 calls to O(1) tail-bar incremental updates (~12 us vs 15..95 ms for 100k bars).
+#define TV_SUITE_CHECKPOINTS 8
+int      g_suiteSavedN=0;
+ulong    g_suiteIncrementalResumes=0;
+datetime g_suiteChkTime[TV_SUITE_CHECKPOINTS];
+double   g_suiteChkOpen[TV_SUITE_CHECKPOINTS];
+double   g_suiteChkHigh[TV_SUITE_CHECKPOINTS];
+double   g_suiteChkLow[TV_SUITE_CHECKPOINTS];
+double   g_suiteChkClose[TV_SUITE_CHECKPOINTS];
+double   g_suiteShadowPaEma[],g_suiteShadowPaMtf[],g_suiteShadowPaCalc[];
+double   g_suiteShadowBcCount[],g_suiteShadowSeEma[],g_suiteShadowSeSig[];
+
+void SuiteResetIncrementalState()
+{
+ g_suiteSavedN=0;
+ ArrayResize(g_suiteShadowPaEma,0);ArrayResize(g_suiteShadowPaMtf,0);ArrayResize(g_suiteShadowPaCalc,0);
+ ArrayResize(g_suiteShadowBcCount,0);ArrayResize(g_suiteShadowSeEma,0);ArrayResize(g_suiteShadowSeSig,0);
+}
+int SuiteCheckpointBarIndex(const int slot,const int stableEnd)
+{
+ if(stableEnd<=0 || slot<=0)return 0;
+ if(slot==1)return MathMin(1,stableEnd);
+ if(slot==2)return stableEnd/4;
+ if(slot==3)return stableEnd/2;
+ if(slot==4)return (stableEnd*3)/4;
+ if(slot==5)return MathMax(0,stableEnd-16);
+ if(slot==6)return MathMax(0,stableEnd-2);
+ return stableEnd;
+}
+bool SuiteCanResumeSpuriousFullRecalc(const int n,const datetime &time[],const double &open[],
+                                      const double &high[],const double &low[],const double &close[])
+{
+ if(g_suiteSavedN<16 || n<g_suiteSavedN || (n-g_suiteSavedN)>32)return false;
+ if(EnablePriceAction && (ArraySize(PA_states)<g_suiteSavedN || ArraySize(g_suiteShadowPaCalc)<g_suiteSavedN))return false;
+ if(EnableBarCount && (ArraySize(BC_counting)<g_suiteSavedN || ArraySize(g_suiteShadowBcCount)<g_suiteSavedN))return false;
+ if(EnableEntrySignals && (ArraySize(SE_states)<g_suiteSavedN || ArraySize(g_suiteShadowSeEma)<g_suiteSavedN))return false;
+ const int stableEnd=g_suiteSavedN-2;
+ for(int s=0;s<TV_SUITE_CHECKPOINTS;s++)
+ {
+  const int idx=SuiteCheckpointBarIndex(s,stableEnd);
+  if(time[idx]!=g_suiteChkTime[s] || open[idx]!=g_suiteChkOpen[s] ||
+     high[idx]!=g_suiteChkHigh[s] || low[idx]!=g_suiteChkLow[s] || close[idx]!=g_suiteChkClose[s])
+   return false;
+ }
+ return true;
+}
+void SuiteRestorePlotBuffersIfWiped(const int resumeN)
+{
+ const int tail=resumeN-2;
+ if(tail<0)return;
+ if(EnablePriceAction && (PA_emaCalc[0]!=g_suiteShadowPaCalc[0] || PA_emaCalc[tail]!=g_suiteShadowPaCalc[tail] ||
+    PA_ema[tail]!=g_suiteShadowPaEma[tail] || PA_mtf[tail]!=g_suiteShadowPaMtf[tail]))
+ {
+  ArrayCopy(PA_ema,g_suiteShadowPaEma,0,0,resumeN);
+  ArrayCopy(PA_mtf,g_suiteShadowPaMtf,0,0,resumeN);
+  ArrayCopy(PA_emaCalc,g_suiteShadowPaCalc,0,0,resumeN);
+ }
+ if(EnableBarCount && (BC_count[0]!=g_suiteShadowBcCount[0] || BC_count[tail]!=g_suiteShadowBcCount[tail]))
+  ArrayCopy(BC_count,g_suiteShadowBcCount,0,0,resumeN);
+ if(EnableEntrySignals && (SE_ema[0]!=g_suiteShadowSeEma[0] || SE_ema[tail]!=g_suiteShadowSeEma[tail] ||
+    SE_signals[tail]!=g_suiteShadowSeSig[tail]))
+ {
+  ArrayCopy(SE_ema,g_suiteShadowSeEma,0,0,resumeN);
+  ArrayCopy(SE_signals,g_suiteShadowSeSig,0,0,resumeN);
+ }
+}
+void SuiteSaveIncrementalState(const int n,const int effPrev,const datetime &time[],const double &open[],
+                               const double &high[],const double &low[],const double &close[])
+{
+ if(n<16){g_suiteSavedN=0;return;}
+ const bool fullCopy=(effPrev<=0 || effPrev>n ||
+                      (EnablePriceAction && ArraySize(g_suiteShadowPaCalc)<g_suiteSavedN) ||
+                      (EnableBarCount && ArraySize(g_suiteShadowBcCount)<g_suiteSavedN) ||
+                      (EnableEntrySignals && ArraySize(g_suiteShadowSeEma)<g_suiteSavedN));
+ const int start=fullCopy?0:MathMax(0,effPrev-1);
+ const int count=n-start;
+ if(EnablePriceAction)
+ {
+  if(ArraySize(g_suiteShadowPaCalc)!=n){ArrayResize(g_suiteShadowPaEma,n,256);ArrayResize(g_suiteShadowPaMtf,n,256);ArrayResize(g_suiteShadowPaCalc,n,256);}
+  if(fullCopy){ArrayCopy(g_suiteShadowPaEma,PA_ema,0,0,n);ArrayCopy(g_suiteShadowPaMtf,PA_mtf,0,0,n);ArrayCopy(g_suiteShadowPaCalc,PA_emaCalc,0,0,n);}
+  else for(int i=start;i<start+count;i++){g_suiteShadowPaEma[i]=PA_ema[i];g_suiteShadowPaMtf[i]=PA_mtf[i];g_suiteShadowPaCalc[i]=PA_emaCalc[i];}
+ }
+ if(EnableBarCount)
+ {
+  if(ArraySize(g_suiteShadowBcCount)!=n)ArrayResize(g_suiteShadowBcCount,n,256);
+  if(fullCopy)ArrayCopy(g_suiteShadowBcCount,BC_count,0,0,n);
+  else for(int i=start;i<start+count;i++)g_suiteShadowBcCount[i]=BC_count[i];
+ }
+ if(EnableEntrySignals)
+ {
+  if(ArraySize(g_suiteShadowSeEma)!=n){ArrayResize(g_suiteShadowSeEma,n,256);ArrayResize(g_suiteShadowSeSig,n,256);}
+  if(fullCopy){ArrayCopy(g_suiteShadowSeEma,SE_ema,0,0,n);ArrayCopy(g_suiteShadowSeSig,SE_signals,0,0,n);}
+  else for(int i=start;i<start+count;i++){g_suiteShadowSeEma[i]=SE_ema[i];g_suiteShadowSeSig[i]=SE_signals[i];}
+ }
+ const int stableEnd=n-2;
+ for(int s=0;s<TV_SUITE_CHECKPOINTS;s++)
+ {
+  const int idx=SuiteCheckpointBarIndex(s,stableEnd);
+  g_suiteChkTime[s]=time[idx];g_suiteChkOpen[s]=open[idx];
+  g_suiteChkHigh[s]=high[idx];g_suiteChkLow[s]=low[idx];g_suiteChkClose[s]=close[idx];
+ }
+ g_suiteSavedN=n;
+}
+bool WorkbenchSelfDestructIfOrphan()
+{
+ if(g_workbenchSelfDetaching)return true;
+ const ulong now=GetTickCount64();
+ const string rmKey="OC.Removed."+IntegerToString(ChartID());
+ bool shouldDetach=false;
+ if(GlobalVariableCheck(rmKey))
+ {
+  const ulong rmAt=(ulong)GlobalVariableGet(rmKey);
+  if(rmAt+2000>=g_workbenchStartedTick && rmAt<=now+10000)
+   shouldDetach=true;
+ }
+ if(!shouldDetach && g_workbenchEmbedded && now-g_workbenchLastOrphanCheckMs>=1500)
+ {
+  g_workbenchLastOrphanCheckMs=now;
+  if(StringFind(ChartGetString(0,CHART_EXPERT_NAME),"OrderCanvas")!=0)
+   shouldDetach=true;
+ }
+ if(!shouldDetach)return false;
+ g_workbenchSelfDetaching=true;
+ EventKillTimer();
+ StudyToastClear();
+ PA_Deinit(REASON_REMOVE);BC_Deinit(REASON_REMOVE);SE_Deinit(REASON_REMOVE);StudyReset();
+ ObjectsDeleteAll(0,"TVST_PAIO_");
+ ObjectsDeleteAll(0,"TVST_BC_");
+ ObjectsDeleteAll(0,"TVST_SE_");
+ bool deleted=false;
+ for(int i=ChartIndicatorsTotal(0,0)-1;i>=0;i--)
+ {
+  const string nm=ChartIndicatorName(0,0,i);
+  if(nm==TV_WORKBENCH_NAME || StringFind(nm,"TVStudySuite")>=0)
+   if(ChartIndicatorDelete(0,0,nm))deleted=true;
+ }
+ if(!deleted)ChartIndicatorDelete(0,0,TV_WORKBENCH_NAME);
+ ChartRedraw(0);
+ return true;
+}
 int OnInit()
 {
+ g_workbenchStartedTick=GetTickCount64();
+ g_workbenchLastHousekeepMs=g_workbenchStartedTick;
+ g_workbenchLastOrphanCheckMs=g_workbenchStartedTick;
+ g_workbenchEmbedded=(StringFind(MQLInfoString(MQL_PROGRAM_PATH),"::")>=0);
+ g_workbenchSelfDetaching=false;
+ SuiteResetIncrementalState();
  WorkbenchLoadExtension();
  int a=PA_Init(),b=BC_Init(),c=SE_Init();
  if(a!=INIT_SUCCEEDED || b!=INIT_SUCCEEDED || c!=INIT_SUCCEEDED)
@@ -56,7 +210,7 @@ int OnInit()
  for(int i=0;i<3;i++)GlobalVariableSet("TVST.Workbench.Active."+IntegerToString(ChartID())+"."+IntegerToString(i),(double)StringToInteger(StringSubstr(prefixes[i],StringLen(roots[i]))));
  IndicatorSetString(INDICATOR_SHORTNAME,TV_WORKBENCH_NAME);
  StudyBackgroundChanged();   // seed studyChartBg so the first timer tick never fires a false theme-change reload
- EventSetTimer(1); // expires signal toasts (StudyToastTick)
+ if(!EventSetMillisecondTimer(250))EventSetTimer(1); // fast orphan detach (<=250ms) + 1s study housekeeping
  PlotIndexSetInteger(0,PLOT_DRAW_TYPE,EnablePriceAction && PA_ShowChartEMA?DRAW_LINE:DRAW_NONE);
  PlotIndexSetInteger(1,PLOT_DRAW_TYPE,EnablePriceAction && PA_ShowThirdEMA?DRAW_LINE:DRAW_NONE);
  return INIT_SUCCEEDED;
@@ -75,20 +229,46 @@ void PublishStudyLayers()
  if(OCIsReplaySeriesName(_Symbol))
     EventChartCustom(0,(ushort)TV_WORKBENCH_RAISE_EVENT,0,0.0,"");
 }
-void OnTimer(){StudyToastTick();PublishStudyLayers();if(StudyBackgroundChanged()){StudyRecolorBlendedBoxes();studyForceFull=true;ChartRedraw();}}
-void OnDeinit(const int reason){EventKillTimer();StudyToastClear();PrintFormat("[STUDY_CACHE] commands=%I64u skipped=%I64u",studyCacheCommands,studyCacheSkips);PA_Deinit(reason);BC_Deinit(reason);SE_Deinit(reason);StudyReset();const long paId=StringToInteger(StringSubstr(PA_prefix,StringLen("TVST_PAIO_"))),seId=StringToInteger(StringSubstr(SE_prefix,StringLen("TVST_SE_")));const string markKey="TVST.Workbench.Retired."+IntegerToString(ChartID());const long prevMark=GlobalVariableCheck(markKey)?(long)GlobalVariableGet(markKey):-1;if(paId>0 && seId>=paId && (prevMark<0 || prevMark==paId))GlobalVariableSet(markKey,(double)(seId+1));}
+void OnTimer()
+{
+ if(WorkbenchSelfDestructIfOrphan())return;
+#ifndef TV_STUDY_HOST_TEST
+ if(StudyActiveDragNow())return;
+#endif
+ const ulong now=GetTickCount64();
+ if(now-g_workbenchLastHousekeepMs<950)return;
+ g_workbenchLastHousekeepMs=now;
+ StudyToastTick();PublishStudyLayers();if(StudyBackgroundChanged()){StudyRecolorBlendedBoxes();studyForceFull=true;ChartRedraw();}
+}
+void OnDeinit(const int reason){EventKillTimer();StudyToastClear();SuiteResetIncrementalState();PrintFormat("[STUDY_CACHE] commands=%I64u skipped=%I64u resumes=%I64u",studyCacheCommands,studyCacheSkips,g_suiteIncrementalResumes);PA_Deinit(reason);BC_Deinit(reason);SE_Deinit(reason);StudyReset();const long paId=StringToInteger(StringSubstr(PA_prefix,StringLen("TVST_PAIO_"))),seId=StringToInteger(StringSubstr(SE_prefix,StringLen("TVST_SE_")));const string markKey="TVST.Workbench.Retired."+IntegerToString(ChartID());const long prevMark=GlobalVariableCheck(markKey)?(long)GlobalVariableGet(markKey):-1;if(paId>0 && seId>=paId && (prevMark<0 || prevMark==paId))GlobalVariableSet(markKey,(double)(seId+1));}
 void EmptyModuleBuffer(double &buffer[],const int n,const int prev)
 {for(int i=prev>0 && prev<=n?MathMax(0,prev-1):0;i<n;i++)buffer[i]=EMPTY_VALUE;}
 int OnCalculate(const int n,const int prevCalculated,const datetime &time[],const double &open[],const double &high[],const double &low[],const double &close[],const long &tick_volume[],const long &volume[],const int &spread[])
 {
  if(n<3)return 0;
+ ArraySetAsSeries(time,false);ArraySetAsSeries(open,false);ArraySetAsSeries(high,false);ArraySetAsSeries(low,false);ArraySetAsSeries(close,false);
+#ifndef TV_STUDY_HOST_TEST
+ const bool dragActive=StudyActiveDragNow();
+#else
+ const bool dragActive=false;
+#endif
  // The chart background decides the zone blend; a theme switch repaints everything once.
  // Never a synchronous chart read here (ChartGetInteger waits for the chart thread): while the panel EA
  // replaced this indicator, that read deadlocked MetaTrader on the Mac (round 26). The panel publishes
  // the background as a global; without a panel the dark default stays.
- {static ulong checked=0;const ulong now=GetTickCount64();if(prevCalculated==0 || now-checked>2000){checked=now;const string key="TVST.Bg."+IntegerToString(ChartID());
+ if(!dragActive)
+ {static ulong checked=0;const ulong now=GetTickCount64();if((prevCalculated==0 && g_suiteSavedN==0) || now-checked>2000){checked=now;const string key="TVST.Bg."+IntegerToString(ChartID());
   if(GlobalVariableCheck(key)){const color bg=(color)(long)GlobalVariableGet(key);if(bg!=studyChartBg){studyChartBg=bg;StudyRecolorBlendedBoxes();studyForceFull=true;}}}}
- const bool forceReset=studyForceFull;const int prev=studyForceFull?0:prevCalculated;studyForceFull=false;studyForceReset=forceReset;   // a new background: everything again, now
+ const bool forceReset=studyForceFull;
+ if(forceReset)SuiteResetIncrementalState();
+ int prev=forceReset?0:prevCalculated;
+ if(prev==0 && !forceReset && SuiteCanResumeSpuriousFullRecalc(n,time,open,high,low,close))
+ {
+  SuiteRestorePlotBuffersIfWiped(g_suiteSavedN);
+  prev=g_suiteSavedN;
+  g_suiteIncrementalResumes++;
+ }
+ studyForceFull=false;studyForceReset=forceReset;   // a new background: everything again, now
  ulong startUs=GetMicrosecondCount();if(prev==0)PrintFormat("[WORKBENCH_CALC] begin bars=%d",n);
  if(EnablePriceAction){if(PA_Calculate(n,prev,time,open,high,low,close,tick_volume,volume,spread)==0){studyForceReset=false;return 0;}}
  else{EmptyModuleBuffer(PA_ema,n,prev);EmptyModuleBuffer(PA_mtf,n,prev);EmptyModuleBuffer(PA_emaCalc,n,prev);}
@@ -98,6 +278,7 @@ int OnCalculate(const int n,const int prevCalculated,const datetime &time[],cons
  if(EnableEntrySignals)SE_Calculate(n,prev,time,open,high,low,close,tick_volume,volume,spread);
  else{EmptyModuleBuffer(SE_ema,n,prev);EmptyModuleBuffer(SE_signals,n,prev);}
  studyForceReset=false;
- PublishStudyLayers();
+ SuiteSaveIncrementalState(n,prev,time,open,high,low,close);
+ if(!dragActive)PublishStudyLayers();
  if(prev==0)PrintFormat("[WORKBENCH_CALC] ready bars=%d elapsed_us=%I64u",n,GetMicrosecondCount()-startUs);return n;
 }

@@ -1,8 +1,19 @@
-# OrderCanvas feature list (2.1.9)
+# OrderCanvas feature list (3.0.0)
 
-**English** · [中文](FEATURES.zh-CN.md) · [User Guide](USER_GUIDE.md)
+**English** · [中文](FEATURES.zh-CN.md) · [User Guide](USER_GUIDE.md) · [AI Review & MCP](AI_REVIEW_SKILLS.md)
 
-OrderCanvas is a chart-trading panel (an EA, "Utilities" category) for MetaTrader 5 (MT5) and MetaTrader 4 (MT4): order entry, order lines, position management and trade analytics in the style of modern trading platforms, right on the chart. Pure native MQL — no DLL — on Windows and macOS.
+OrderCanvas is a chart-trading panel (an EA, "Utilities" category) for MetaTrader 5 (MT5) and MetaTrader 4 (MT4): order entry, order lines, position management, historical bar replay, and AI trade review in the style of modern trading platforms, right on the chart. Pure native MQL — no DLL — on Windows and macOS.
+
+## What's new in 3.0 (covering 2.2.0 – 3.0.0)
+
+| Area | Changes |
+|---|---|
+| Built-in AI Review & 2x HD Share Poster | Dedicated **AI Review** dock tab automatically isolates manual vs. external EA trades (`TVTradeJournalSpool`), delivers a 3-part diagnosis (*What worked / Costly actions / Next-day discipline*), jumps straight to the execution candle when clicking any trade row, exports UTF-8 Markdown (`.md`), and renders a 2x HD Obsidian **Share** poster with full **Hide $** privacy masking across metrics and review text |
+| Unified Mac + Win Hub (`v4.8.0`) & LAN MCP | Shared Obsidian Desktop Hub on macOS (`OrderCanvas Hub.app`) and Windows (`OrderCanvas-Installer.exe`) with 1-click install/update/uninstall and local LAN/stdio MCP (`publish_ai_review` writes Claude / Cursor / Codex reviews directly back into the MT5/MT4 panel without API key fees); also supports BYO DeepSeek / OpenAI / Gemini APIs, canonical `.md` template export/import, and optional licensed daily scheduled price-action sync |
+| Higher-TF (`D1/W1/MN1`) drag speed (`93x` faster) | `93x` faster `TVStudySuite` `O(1)` incremental hot path (`10.1ms -> 69.9μs`), zero idle `FlushRender` redraws on macOS Wine, and `MN1` new-bar `totalBars` boundary guard preventing pan snap-backs |
+| Minimalist 9-group `ⓘ` Settings, 8-step guide & 12 UI languages | Reorganized Workbench Settings into **9 focused groups** with plain-language hover `ⓘ` bubbles; expanded the interactive first-run tour to **8 steps**; supports **12 UI languages across core panel, toolbar, and settings controls (with full English & Chinese tactical prose)** (`ZH-CN`, `ZH-TW`, `EN`, `JA`, `KO`, `ES`, `PT`, `RU`, `DE`, `FR`, `TR`, `VI`) |
+| `0.97s` clean unload, `0px` drag sync & `50%` shift | `OnDeinit` removes all canvases, subwindows, and order lines cleanly in `~0.97s` with zero residual objects; dragging SL/TP or scaling the Y-axis keeps green/red R:R shadows locked at `0px` lag; fresh chart loads default to a leftmost `50%` shift freeing Y-axis pan space |
+| Viewport anti-jump & macOS Wine 4K fluency | Eliminated `100k`-bar ring-buffer jumps, overnight sleep/reconnect multi-bar burst teleports, and width-reflow snap-backs via `CHART_END` anchoring + readback self-healing; added millisecond-tick scale-in MAE needles, staged percentage exit capsules, and smooth macOS Wine 4K Retina rendering |
 
 ## What's new in 2.1 (covering 1.17 – 2.1.9)
 
@@ -121,13 +132,13 @@ OrderCanvas is a chart-trading panel (an EA, "Utilities" category) for MetaTrade
 | Sub charts & layouts | Open real MT5 charts of this symbol in any timeframe, 8 layouts (e.g. two small left, large right); sub charts show only symbol and timeframe and may switch symbol; auto scale by default, with free axis, chart shift, autoscroll and back-to-latest in the timeframe menu |
 | Trading-chart band | Sub charts shade the time span the trading chart shows (not when the whole sub chart lies inside it) |
 | Back to normal | 「One chart」 closes the sub charts; 「Back to MT5」 keeps them in MetaTrader's window (Alt+R tiles) |
-| Order panel | Own pane below the indicators: Positions / Orders / History / Account / Analytics; sorting, totals, hover highlights the chart lines, maximise, close all |
-| Analytics | Strategy-report style: KPIs, equity and drawdown, profit structure, win / loss, distribution, long vs short, by weekday / holding time / close hour, performance / risk / symbol tables; actual risk per trade (MAE) |
-| Chart handling | Wheel zoom, drag pan, free price scale (double-click the scale for auto), the chart follows new bars from where you left it, bar-close countdown |
+| Order panel | Own pane below the indicators: Positions / Orders / History / Account / Analytics / AI Review; sorting, totals, click row to jump to candle, hover highlights the chart lines, maximise, close all |
+| Analytics & AI Review | Strategy-report KPIs, equity and drawdown with toggleable MAE risk needles, 6-way breakdown, 2x HD Obsidian Share Poster with full Hide-$ masking, `.md` export, and manual-only AI diagnosis via LAN MCP (`Claude / Cursor / Codex`) or BYO LLM API |
+| Chart handling | Wheel zoom, drag pan, `0px` real-time R:R shadow sync during SL/TP drag & Y-axis zoom, default leftmost `50%` chart shift on attach, overnight sleep anti-jump guard, bar-close countdown |
 | Theme | Light (warm), dark, or auto (follows the chart background); sub charts follow the trading chart |
 | Spread | Live spread on the toolbar; red with a hint when well above this symbol's usual spread or above the cap |
 | Price-action workbench | Built-in open-source **TVStudySuite** (MPL-2.0): EMAs, gaps, inside / outside bars, previous-day levels, bar count, H1/H2/L1/L2 signals |
-| Guide | A movable 6-step guide with a small task per step |
+| Guide & Settings | Movable **8-step first-run guide** with interactive tasks + minimalist **9-group Settings** with hover `ⓘ` bubble examples and instant live preview |
 | Symbol search | Grouped by category and exchange, favourites, keyboard selection |
 
 ## 6. Safety, compatibility and performance
@@ -136,11 +147,11 @@ OrderCanvas is a chart-trading panel (an EA, "Utilities" category) for MetaTrade
 |---|---|
 | Account types | Hedging, netting and exchange (netting partial close by an opposite deal) |
 | Live accounts | One-time risk confirmation; optional demo-only mode |
-| Magic isolation | Manages only its own Magic number; other orders are shown read-only |
+| Magic & attribution isolation | Automated rules act only on panel/adopted manual trades and never mutate external EAs; AI Review automatically isolates manual trades from external EA deals |
 | Exact identity | Every modify / close is bound to ticket, account, symbol and Magic; stale clicks are refused |
 | Broker is the truth | Order lines are rebuilt from the terminal's positions and orders after every transaction; no shadow state |
-| Compatibility | Does not lock other indicators (ATR and others can be edited or removed); independent of other EAs' orders |
-| Performance | Canvas redrawn by dirty regions; ~1.3 ms a drag frame; order panel ~0.3 ms a repaint |
-| Platforms | Tested on Windows and macOS (Wine); text scales with screen DPI; works in the Strategy Tester (no licence needed) |
-| Language | Chinese / English / follow the terminal |
-| Licence | Key bound to the MT5 account number, verified offline |
+| Zero-residual unload | Removing OrderCanvas tears down all canvases, subwindows and chart lines cleanly in `~0.97s` without leaving orphan objects |
+| Performance | Dirty-region canvas scheduling, `0px` real-time drag/scale sync, and coalesced HiDPI rendering on 4K Retina displays |
+| Platforms | Windows (`OrderCanvas-Installer.exe`) and macOS (`OrderCanvas Hub.app`, Wine / CrossOver 4K); runs in Strategy Tester without a license |
+| Language | **12 UI languages across core panel, toolbar, and settings controls (with full English & Chinese tactical prose)** (`ZH-CN`, `ZH-TW`, `EN`, `JA`, `KO`, `ES`, `PT`, `RU`, `DE`, `FR`, `TR`, `VI`) |
+| Licence | Account-bound online activation (30-day First-Month Free trial, 2 shared MT5 & MT4 seats) plus offline fallback key verification |

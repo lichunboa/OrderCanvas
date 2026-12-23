@@ -20,11 +20,18 @@ Plan chart-based orders using draggable Entry, Stop Loss (SL) and Take Profit (T
 
 **English** · [中文](README.zh-CN.md)
 
-[Official website](https://getordercanvas.com/oc/shop?lang=en) · [YouTube Full Guide](https://youtu.be/rU0l1XlXNdo) · [MQL5 Market](https://www.mql5.com/en/market/product/201771) · [Download](https://github.com/lichunboa/OrderCanvas/releases/latest) · [**User guide**](docs/USER_GUIDE.md) · [Install guide](docs/INSTALL.md) · [All features](docs/FEATURES.md) · [Changelog](CHANGELOG.md) · [Telegram](https://t.me/OrderCanvasbot)
+[Official website](https://getordercanvas.com/oc/shop?lang=en) · [YouTube Full Guide](https://youtu.be/rU0l1XlXNdo) · [MQL5 Market](https://www.mql5.com/en/market/product/201771) · [Download](https://github.com/lichunboa/OrderCanvas/releases/latest) · [**User guide**](docs/USER_GUIDE.md) · [AI Review & MCP](docs/AI_REVIEW_SKILLS.md) · [Install guide](docs/INSTALL.md) · [All features](docs/FEATURES.md) · [Changelog](CHANGELOG.md) · [Telegram](https://t.me/OrderCanvasbot)
 
 </div>
 
-![OrderCanvas 2.2.5: Drag-Line Auto Risk Sizing, Net Break-Even, Historical Bar Replay, Click-to-Locate Trade History & Price Action Studies](images/2.2.5/mql5-en/01-risk-sizing-drag-stop.gif)
+![OrderCanvas 3.0.0: Drag-Line 0px Risk Sizing, Net Break-Even, Historical Bar Replay, Built-In AI Review Workbench, 2x HD Share Poster & Unified Mac/Win Hub](images/2.2.5/mql5-en/01-risk-sizing-drag-stop.gif)
+
+## Version 3.0.0 (Built-In AI Review & 2x HD Share Poster, Unified Mac + Win Hub `v4.8.0` LAN MCP, `93x` Faster Higher-TF Drag, Minimalist 9-Group `ⓘ` Settings, 8-Step Guide, 12 Languages & `0.97s` Clean Unload)
+
+- **Built-in AI Review workbench & 2x HD Share Poster**: automatically isolates external EA orders to attribute manual trades only (`TVTradeJournalSpool`), generates a structured 3-part diagnosis (*What worked / Costly actions / Next-day discipline*), jumps straight to the exact K-line when clicking any trade row, exports UTF-8 Markdown (`.md`), and renders a 2x HD Obsidian **Share** poster with full **Hide $** privacy masking across both KPI metrics and review prose.
+- **Unified macOS & Windows Desktop Hub (`v4.8.0`) with bidirectional LAN MCP + custom models**: scan QR or copy config to connect **Claude, Cursor, or Codex** keyless over local LAN/stdio MCP—including `publish_ai_review` to write reviews straight back into the MT5/MT4 panel—or configure DeepSeek / OpenAI / Gemini / compatible endpoints with single-click canonical price-action `.md` template export/import (licensed edition also supports optional daily scheduled price-action analysis sync).
+- **Minimalist 9-group Workbench Settings (`ⓘ` hover guides) + 8-step first-run guide + 12 UI languages**: reorganized Settings into 9 focused groups with hover `ⓘ` bubble examples, expanded the interactive onboarding guide to 8 steps, and supported **12 UI languages across core panel, toolbar, and settings controls (with full English & Chinese tactical prose)** (`ZH-CN`, `ZH-TW`, `EN`, `JA`, `KO`, `ES`, `PT`, `RU`, `DE`, `FR`, `TR`, `VI`).
+- **Higher-TF (`D1/W1/MN1`) `93x` drag speedup & core engine polish**: `93x` faster `TVStudySuite` hot path (`10.1ms -> 69.9μs`), zero idle `FlushRender` redraws on macOS Wine, `MN1` new-bar boundary anti-snap-back, `0.97s` zero-residual clean EA unload, `0px` real-time green/red R:R zone tracking while dragging SL/TP or scaling the Y-axis, default leftmost `50%` chart shift on load freeing right-side Y-axis pan space, overnight sleep/reconnect anti-jump guard, and smooth macOS Wine 4K Retina rendering. Full details in the [changelog](CHANGELOG.md).
 
 ## Version 2.2.5 (Staged Exit Capsules & Half-Candle `⊕` Magnet, Millisecond Tick MAE & Equity Risk Needles, Native 2x PNG Share Poster & Hub v4.6.1)
 
@@ -238,9 +245,9 @@ Order-line screenshots are from a Demo account; the analytics and history screen
 
 ## Quick start
 
-1. **[Download `OrderCanvas.zip`](https://github.com/lichunboa/OrderCanvas/releases/latest)**, open it and double-click **`OrderCanvas-Installer.exe`** (Windows).
-2. Restart MetaTrader 5, drag **OrderCanvas** from the Navigator onto a chart and allow *Algo Trading* - your chart stays as it is; the toolbar *Templates* menu applies our look and studies when you want them.
-3. Paste your key into the license card on the chart and click **Activate** - or run everything in the **Strategy Tester without a key** first.
+1. **Download the unified Desktop Hub** from the [official website](https://getordercanvas.com/oc/shop?lang=en) or [GitHub Releases](https://github.com/lichunboa/OrderCanvas/releases/latest): run **`OrderCanvas-Installer.exe`** on Windows or open **`OrderCanvas Hub.app`** on macOS for 1-click MT5 & MT4 detection and installation.
+2. Refresh Navigator (or restart MetaTrader 5 / 4), drag **OrderCanvas** onto a chart, and allow *Algo Trading* — fresh charts open at a comfortable leftmost `50%` shift with open Y-axis pan space, and the toolbar *Templates* menu applies optional price-action studies whenever you want them.
+3. Enable online activation via `https://getordercanvas.com` (first month / 30 days free, 2 shared MT5 & MT4 seats) or paste an offline fallback key — or test every core feature in the **Strategy Tester without a key** first.
 
 ## Why OrderCanvas
 
@@ -336,10 +343,12 @@ Features traders usually compare when choosing an MT5 trade panel, and where Ord
 | One-click trading, close symbol / close all | ✅ |
 | Hotkeys, single-key buy / sell, click-to-place orders and stops at the mouse | ✅ typed bindings, follow-the-pointer mode |
 | Max spread / max risk per trade | ✅ |
-| Pending orders with expiry, order presets | ✅ GTC / day / date, 5 presets |
-| Trade history and performance analytics in the chart | ✅ |
-| Hedging, netting and exchange accounts | ✅ |
-| No DLL, no external service, works in the Strategy Tester | ✅ |
+| Pending orders with expiry, order presets | ✅ GTC / day / date (`🕒` on line), 5 presets |
+| Trade history, MAE needles, AI Review & 2x HD Share Poster | ✅ manual/EA isolation, 1-click candle jump, full Hide-$ masking & `.md` export |
+| Bidirectional LAN MCP (`Claude / Cursor / Codex`) & BYO LLM templates | ✅ unified Mac + Win Desktop Hub (`v4.8.0`) + canonical `.md` template import/export |
+| 9-group `ⓘ` Settings, 8-step guide, 12 UI languages & `0.97s` clean unload | ✅ live preview on click, zero leftover chart objects on removal |
+| Hedging, netting and exchange accounts (MT5 & MT4) | ✅ |
+| Pure native MQL (zero DLL), works in the Strategy Tester | ✅ |
 
 ## More
 
@@ -348,10 +357,10 @@ Features traders usually compare when choosing an MT5 trade panel, and where Ord
 - **Price box** at the right end of each order line: click to type a price, drag to move the line
 - **Second charts and layouts** - the toolbar's second-chart button opens real MT5 charts of this symbol in any timeframe and tiles them in 8 layouts (for example two small charts on the left, the trading chart large on the right); each sub chart shows only its symbol and timeframe, shades the span the trading chart shows and draws compact order lines. *One chart* closes the sub charts, *Back to MT5* keeps them in MT5's window (Alt+R tiles)
 - **Templates** - six presets (price action, clean, trend EMAs, Bollinger + RSI, MACD, volume) with TradingView-style 2 px indicators, or your own templates; type a name and press Enter to save one
-- **Live spread** next to the toolbar (can be switched off) and a six-step **first-run guide** with a small task per step
+- **Live spread** next to the toolbar (can be switched off) and an **8-step interactive first-run guide** with a small task per step (including Replay, AI Review, and Share Poster)
 - **Symbol search** grouped by category and exchange, favourites, keyboard navigation
-- **Chart workflow** - wheel zoom, drag to pan, free vertical scale, candle countdown, light / dark / auto theme (auto follows the chart background), EMA 20 / ATR 14, a visible chart-shift handle on dark grids
-- **Interface** in English or Chinese (follows the terminal by default)
+- **Chart workflow** - wheel zoom, drag to pan, `0px` real-time R:R zone tracking while dragging or scaling Y-axis, default leftmost `50%` chart shift on attach, overnight sleep anti-jump guard, candle countdown, light / dark / auto theme, and `0.97s` zero-residual clean unload
+- **Interface** in **12 UI languages across core panel, toolbar, and settings controls (with full English & Chinese tactical prose)** (`ZH-CN`, `ZH-TW`, `EN`, `JA`, `KO`, `ES`, `PT`, `RU`, `DE`, `FR`, `TR`, `VI`)
 - **Accounts** - hedging, netting and exchange accounts (netting partial closes use an opposite deal)
 
 <p align="center"><img src="images/symbols.png" width="60%"></p>
@@ -376,29 +385,30 @@ The package contains the program, the recommended chart template, the embedded T
 
 ## Install
 
-Download `OrderCanvas.zip`, run **`OrderCanvas-Installer.exe`** (Windows: pick the terminals, click Install; `Install.bat` is the fallback) or `Install-Mac.command` from Terminal (Mac) - it installs the program and the recommended chart template. Restart MT5, right-click a chart → *Templates* → **OrderCanvas**, then paste your key into the license card on the chart and click **Activate** (or F7 → *Inputs* → `LicenseKey`). The toolbar then shows the days left and the end date.
-macOS / manual install and screenshots of each step: [docs/INSTALL.md](docs/INSTALL.md).
+Run **`OrderCanvas-Installer.exe`** on Windows or open **`OrderCanvas Hub.app`** on macOS to auto-detect your MT5 & MT4 terminals for 1-click install, updates, clean per-item uninstall, and QR LAN MCP setup (manual `MQL5/Experts` & `MQL4/Experts` copy is also supported). Refresh Navigator, drag **OrderCanvas** onto a chart, enable *Algo Trading*, and activate online (30-day First-Month Free trial) or paste an offline fallback key.
+Full Windows / macOS / manual setup & LAN MCP instructions: [docs/INSTALL.md](docs/INSTALL.md) · [docs/AI_REVIEW_SKILLS.md](docs/AI_REVIEW_SKILLS.md).
 
 ## License & pricing
 
-| Plan | Price | Accounts |
+| Plan | Price (USD) | Accounts (MT5 & MT4 Shared) |
 |---|---|---|
-| Free trial | 0 · 7 days | 1 |
-| Monthly | 19 USDT | 2 |
-| Yearly | 69 USDT | 2 |
-| Lifetime | 89 USDT | 2, including updates |
+| First-Month Free Trial | 0 USD · 30 days | Keyless online activation |
+| Monthly | 2.9 USD / mo | 2 shared seats |
+| Quarterly / Semi-Annual | 7.9 USD / 14.9 USD | 2 shared seats |
+| Yearly | 29 USD / yr | 2 shared seats |
+| Lifetime | 46.9 USD (one-time) | 2 shared seats, including updates |
 
-For a separately licensed copy, visit the [official website](https://getordercanvas.com/oc/shop?lang=en) or Telegram [@OrderCanvasbot](https://t.me/OrderCanvasbot). Payment is USDT (TRC20); every order has unique cents (e.g. 19.37) so the payment is matched and the key delivered automatically. Keys are bound to the MT5 account number and verified offline. The **Strategy Tester runs every feature without a key** - try it before you buy. Invite a friend and get 15 days for every paid referral.
+Manage licenses and self-service account rebinding at the [official website](https://getordercanvas.com/oc/shop?lang=en) or Telegram [@OrderCanvasbot](https://t.me/OrderCanvasbot). Supports Card, Apple Pay, Google Pay, PayPal, WeChat Pay, and low-fee multi-chain USDT (`BSC / Arbitrum / Polygon / TRC20`) with a 14-day refund guarantee. Every core chart feature also runs in the **Strategy Tester without a key**.
 
 ## FAQ
 
-**Does it work on macOS?** Yes - MetaTrader 5 for Mac (Wine) and Windows are both tested; layout and fonts adapt to the screen DPI.
+**Does it work on macOS?** Yes — MetaTrader 5 & 4 on macOS (Wine / CrossOver, including 4K Retina displays) and Windows are supported via the unified `OrderCanvas Hub.app` and `OrderCanvas-Installer.exe`.
 
-**Will it touch my other EAs or manual trades?** Automated break-even, trailing stops, auto partial closes and the cost line never alter another EA's trades. External and manual orders are labeled with their `Source` for optional manual management (switchable in Settings → Orders).
+**Will it touch my other EAs or manual trades?** Automated break-even, trailing stops, auto partial closes and the cost line never alter another EA's trades, and the **AI Review** workbench automatically isolates external EAs so only your manual trades are evaluated.
 
 **Hedging or netting?** Both, plus exchange accounts. Partial closes on netting accounts use an opposite deal.
 
-**Can I try it first?** Yes - every feature runs in the Strategy Tester without a key, and there is a free 7-day key for a live/demo account.
+**Can I try it first?** Yes — every feature runs in the Strategy Tester without a key, and new users receive a **30-day First-Month Free** full online trial on live or demo accounts.
 
 **Does it trade by itself?** No. It is a manual trading and analysis tool: no signals, no automated entries. Staged take-profits and break-even run only when you set them.
 

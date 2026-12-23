@@ -1,6 +1,6 @@
 # OrderCanvas for MetaTrader 5 — User Guide (v1.15.2)
 
-[中文](USER_GUIDE.zh-CN.md) · **English** · [Back to README](../README.md) · [Feature List](FEATURES.md) · [Install Guide](INSTALL.md)
+[中文](USER_GUIDE.zh-CN.md) · **English** · [Back to README](../README.md) · [Feature List](FEATURES.md) · [AI Review & Skills](AI_REVIEW_SKILLS.md) · [Install Guide](INSTALL.md)
 
 OrderCanvas is a native on-chart trading workbench for **MetaTrader 5 (MT5)** written in pure MQL5 with zero DLLs for Windows and macOS. It unifies **pre-order draft preview, fixed-risk lot sizing, interactive order lines, cost-aware automated protection, in-place historical bar & tick replay, price-action studies, and net P&L / MAE analytics** directly on a single MT5 chart canvas.
 

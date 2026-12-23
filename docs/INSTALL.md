@@ -1,78 +1,92 @@
-# 安装与激活 · Install & activate
+# 安装与激活 · Install & Activate (`v3.0.0` / Desktop Hub `v4.8.0`)
 
-> 完整图文功能导览请参阅 **[使用说明书（USER_GUIDE.zh-CN.md）](USER_GUIDE.zh-CN.md)** · **[User Guide (USER_GUIDE.md)](USER_GUIDE.md)**。
+> 完整图文功能导览请参阅 **[使用说明书（USER_GUIDE.zh-CN.md）](USER_GUIDE.zh-CN.md)** · **[User Guide (USER_GUIDE.md)](USER_GUIDE.md)** · **[AI 复盘与 MCP 接入指南（AI_REVIEW_SKILLS.zh-CN.md）](AI_REVIEW_SKILLS.zh-CN.md)**。
 
-## 1. 获取程序和授权
+## 1. 获取桌面中心与授权
 
-你可以通过 **正式官网 [getordercanvas.com](https://getordercanvas.com/oc/shop?lang=zh)** 或 **Telegram 机器人 [@OrderCanvasbot](https://t.me/OrderCanvasbot)** 获取安装包与授权：
+你可以通过 **正式官网 [getordercanvas.com](https://getordercanvas.com/oc/shop?lang=zh)**、**GitHub Releases** 或 **Telegram 机器人 [@OrderCanvasbot](https://t.me/OrderCanvasbot)** 获取安装包与授权：
 
-1. 在官网页面直接领取 **免费试用** 或选购月付 / 季付 / 半年 / 年付 / 永久方案（支持 Google、Telegram 或邮箱登录管理买家中心），或在 `@OrderCanvasbot` 发送 `/start`；
-2. 输入你的 **MT5 或 MT4 账户号码**（纯数字，在窗口标题栏或「导航器 → 账户」里查看，可添加账户备注方便区分实盘/模拟）；
-3. 付费方案支持 **BSC (BEP20) / Arbitrum / Polygon / TRC20** 多链低手续费 USDT 转账（按订单精确两位小数尾数 1–3 分钟自动识别出码）或网页在线快捷支付；
-4. 付费方案最多可同时绑定 **2 个交易账户（MT5 与 MT4 共享通用）**，换电脑、挂 VPS 或更换账号可随时在官网「买家中心」自助换绑。
+1. **新用户首月 30 天完整版免费体验**：在官网免密登录（支持邮箱、纯数字 QQ 号自动补全 `@qq.com` 6 位验证码、Google 或 Telegram 一键登录），无需预填卡密即可直接下载双端桌面中心并绑定 **MT5 / MT4 交易账户号码**（纯数字，可在终端左上角标题栏或「导航器 → 账户」查看，支持自定义账户备注）；
+2. **透明商业授权方案（MT5 & MT4 双端通用 · 含 2 个共享席位）**：
+   - 首月体验：`0 USD`（30 天完整功能，含图表回放、AI 复盘与双端桌面中心）
+   - 月付：`2.9 USD / 月`（季付 `7.9 USD` · 半年付 `14.9 USD`）
+   - 年付：`29 USD / 年`
+   - 永久买断：`46.9 USD`（一次付清，含后续版本更新）
+3. **支付与换绑**：支持在线快捷收银台（微信支付 / Apple Pay / Google Pay / PayPal / 国际银行卡）及多链低手续费数字货币转账（`BSC BEP20 / Arbitrum / Polygon / TRC20`），首购享 14 天全额退款保障；换电脑、挂云服务器（VPS）或更换交易账号可随时在官网「个人中心」或桌面中心自助换绑。
 
-## 2. 安装
+## 2. 安装（Windows & macOS 统一桌面中心）
 
-**Windows（图形化安装器）**
-1. 下载 `OrderCanvas-1.16.0.zip`（或 `OrderCanvas.zip`），双击运行里面的 **`OrderCanvas-Installer.exe`**；
-2. 安装器自动扫描本机全部 MT5、MT4 与便携版目录（正在运行的加粗；顶部支持一键**全选 / 取消全选**，右上角可一键**复制官网**），勾选目标终端后点 **安装**（自动同步写入 `OrderCanvas.ex5` / `OrderCanvas.ex4` 与模板并逐项校验结果）；
-3. 重启 MT5 或 MT4（或在导航器右键刷新），把 `OrderCanvas` 拖到图表。
+**Windows（`OrderCanvas-Installer.exe` 图形化桌面中心）**
+1. 下载并双击运行单文件 **`OrderCanvas-Installer.exe`**；
+2. 桌面中心自动扫描本机全部 MT5、MT4 与 `/portable` 便携版终端（正在运行的终端高亮标识，支持一键**全选 / 取消全选**、一键升级或逐项干净卸载；未列出的便携目录可点 **添加文件夹…** 手动指定）；
+3. 点击 **一键安装**（自动写入 `OrderCanvas.ex5` / `OrderCanvas.ex4` 与推荐模板并校验 SHA-256 摘要），在 MT5 / MT4 导航器右键「刷新」（或重启终端）后将 `OrderCanvas` 拖入图表。
 
-- 出现「Windows 已保护你的电脑」：点 **更多信息 → 仍要运行**；
-- 便携版终端（单独文件夹、`/portable` 启动）：打开过的会自动列出；没列出时点 **添加文件夹…** 选它的文件夹；
-- 装在需要管理员权限的位置时，安装程序会提示以管理员身份重新安装；
-- 安装程序只复制文件，不关闭终端、不改设置、不碰账户和交易；
-- 安全软件（360、火绒等）拦下安装程序时：把压缩包**全部解压**，双击 `Install.bat`（自动装进所有 MT5 / MT4），或用下面的手动安装。
+- 若出现「Windows 已保护你的电脑」：点击 **更多信息 → 仍要运行**；
+- 桌面中心仅复制已签名的面板组件与模板文件，不注入任何 DLL、不修改终端全局配置、不读取交易密码；
+- 若需手动离线脚本安装，也可解压 `OrderCanvas.zip` 运行 `Install.bat`。
 
-**Mac（MetaTrader 5 / 4 for Mac，也支持券商的 Mac 版和 CrossOver）**
-1. 双击 `OrderCanvas.zip` 解压；
-2. 打开「终端」（启动台 → 其他 → 终端），输入 `bash` 和一个空格，把 `Install-Mac.command` 拖进终端窗口，按回车；
-3. 重启 MT5 或 MT4。
+**macOS（`OrderCanvas Hub.app` 原生图形化桌面中心 · Wine / CrossOver 4K 优化）**
+1. 下载 `OrderCanvas-Hub-macOS.zip`，双击解压出单个 **`OrderCanvas Hub.app`**（可拖入 `/Applications` 应用程序目录）；
+2. 打开 **`OrderCanvas Hub.app`**，自动识别 MetaTrader 5 / 4 for Mac、券商定制版及 CrossOver 容器，点击 **一键安装** 即可完成部署（无需敲终端命令；若首次打开遇 macOS 安全提示，前往「系统设置 → 隐私与安全性」点击「仍要打开」即可）；
+3. 在 MT5 / MT4 导航器右键「刷新」（或重启终端），将 `OrderCanvas` 拖入图表。
 
-直接双击 `Install-Mac.command` 时，macOS 会提示「无法验证开发者」或要求去「系统设置 → 隐私与安全性」批准，这是系统对所有下载脚本的拦截；用终端运行不需要批准。
+**手动复制文件（任何电脑 / 云服务器备选）**
+1. 在 MT5 / MT4 顶部菜单点击 **文件 → 打开数据文件夹**；
+2. **MT5**：将 `OrderCanvas.ex5` 复制到 `MQL5/Experts`，`OrderCanvas.tpl` 复制到 `MQL5/Profiles/Templates`；
+   **MT4**：将 `OrderCanvas.ex4` 复制到 `MQL4/Experts`，`OrderCanvas-MT4.tpl`（或 `OrderCanvas.tpl`）复制到 `templates`；
+3. 重启终端或在导航器右键刷新。
 
-**手动（任何电脑）**
-1. 菜单 **文件 → 打开数据文件夹**；
-2. **MT5**：`OrderCanvas.ex5` 复制到 `MQL5\Experts`，`OrderCanvas.tpl` 复制到 `MQL5\Profiles\Templates`；
-   **MT4**：`OrderCanvas.ex4` 复制到 `MQL4\Experts`，`OrderCanvas.tpl` 复制到 `templates`；
-3. 重启 MT5 或 MT4。
+## 3. 加载、激活与 8 步新手指引
 
-## 3. 加载并激活
+1. 将 `OrderCanvas` 从「导航器 → EA 交易」拖入图表，勾选 **允许算法交易**，并确认终端顶部工具栏「算法交易 / 自动交易」处于绿色开启状态（`v3.0.0` 首次加载默认将最新 K 线置于左侧 `50%` 舒适留白位置，释放右侧纵轴自由平移空间）；
+2. 激活方式（二选一，另外在**策略测试器**中无需授权码即可直接测试全部核心功能）：
+   - **联网免密激活（推荐）**：在 MT5 / MT4 `工具 → 选项 → EA 交易` 勾选「允许 WebRequest 用于所列 URL」并添加 `https://getordercanvas.com`（可在桌面中心或授权卡一键复制），已绑定账号拖上图表即自动激活；
+   - **备用离线激活码**：在无外网或防火墙隔离环境下，将个人中心生成的 `OC1-...` 备用离线码粘贴进图表授权卡片点击 **激活**（或按 `F7 → 输入参数 → LicenseKey` 填入）。
+3. 首次激活后可跟随内置 **8 步交互新手指引** 快速体验拖线算仓、含佣保本、图表回放与第 8 步 AI 复盘及 2x 战报分享；核心面板、工具栏与设置项支持 **12 种界面语言**（提供完整中/英双语实战诊断文案），可在「设置 → 界面与图表」即时切换。
+4. **干净卸载**：从图表移除 `OrderCanvas`（或在桌面中心点击卸载）时，面板会在约 `0.97s` 内完成零残留清理，不在图表上遗留任何画布、副窗或辅助线条。
 
-1. 把 OrderCanvas 从「导航器 → EA 交易」**拖到图表**：只加上交易面板和订单线，你原来的配色、指标和副图都不变。想要 OrderCanvas 的深色样式、EMA 20 / ATR 14 和价格行为工作台，点面板工具栏「模板」→「价格行为」（新手引导里也有说明）；
-2. 勾选 **允许算法交易**，并确认 MT5 工具栏的「算法交易」按钮是绿色；
-3. 图表中间会出现授权卡片，支持两种激活方式：
-   - **联网激活（推荐）**：在 MT5 `工具 → 选项 → EA 交易` 勾选「允许 WebRequest 用于所列 URL」并添加 `https://getordercanvas.com`，点授权卡片上的 **联网激活** 即可一键完成校验；
-   - **离线激活码**：把 `OC1-...` 离线授权码粘贴进输入框（Ctrl+V），点 **激活**（也可按 `F7 → 输入参数 → LicenseKey` 粘贴），无需联网。
+## 4. 连接 AI 复盘（LAN MCP 免 Key 直连 / 自配模型）
 
-安装没反应？安装程序的列表会写明每个 MT5 的结果（✓ 已安装 / ✗ 原因），可以截图发给卖家；用 `Install.bat` 时先把压缩包完整解压。
+在图表工具栏打开 **设置 → AI 复盘**（第 9 组设置，每项均配 `ⓘ` 悬停说明）：
+- **方式 A · 桌面中心局域网 MCP 双向直连（推荐 · 免 API Key）**：打开 `OrderCanvas Hub` 扫码或复制本机 MCP 配置，即可免第三方 API 计费直连本机 **Claude Desktop / Cursor / Codex**，AI 助手读取手操日志（自动隔离其他 EA 订单）后可通过 `publish_ai_review` 直接把三段式诊断与逐笔点评回写至 MT5 / MT4 面板；
+- **方式 B · 自主配置模型与标准模板**：在设置页填入自有 DeepSeek / OpenAI / Gemini 或兼容 API 接口，支持一键 **导出 / 导入标准价格行为复盘模板（`.md`）**；
+- **方式 C · 价格行为每日排程分析同步**（授权版绑定会员账号后可选开启）。
 
-套用的模板只是起点：配色、周期、指标都可以随意改，改完在工具栏「模板」里保存，或右键 → 模板 → 保存模板。ATR 副图可以拖动分隔线调高度，不需要时直接删掉，之后不会再自动加回来。从旧版本升级的电脑保持原来的 OrderCanvas 样式；想完全用自己的配色，把输入参数 `MatchTradingViewChartStyle` 设为 `false`。
+## 5. 经济事件与常见问题排查
 
-激活成功后面板立即出现。同一台电脑上输入一次后会自动记住，其他图表和重启 MT5 都不用再输。
-
-未激活时图表中央会显示授权卡片，上面有你的账户号码和原因（未输入 / 无效 / 属于其他账户 / 已到期）。
-
-## 4. 经济事件与官方发布
-
-图表底部的经济事件来自 MT5 / MetaQuotes 自带经济日历，**不需要 WebRequest**。默认显示「高 + 中等影响」，低影响过滤；也可以改成只显示高影响。
-
-不添加任何新闻网址，也能查看事件名称、实际 / 预期 / 前值、历史公布和来源。只有额外显示央行 / 统计局最近的**官方发布标题**时，才需要 WebRequest；OrderCanvas 会按当前品种列出需要的网址。USD 的 BEA 地址为 `https://apps.bea.gov`。
-
-## 5. 常见问题
-
-- **工具栏的「算法交易」按钮要开着**，否则无法下单。
-- **换了 MT5 账户**：新账户需要自己的授权码（在机器人里用同一订单续期或补绑）。
-- **到期前 7 天**启动时会提醒；到期后面板会关闭，已设置的分批止盈在本次运行中继续执行完。
-- **字体**：默认自动选择（Windows：微软雅黑 UI；Mac：苹方），也可在 `InterfaceFont` 里指定。
-- **卡顿或出错，需要我们排查**：面板设置 → 常规 → 诊断 →「发送」（需要允许联网激活用的 https://getordercanvas.com；严重卡顿时也会自动发送，可在同一处关闭）。也可以 MT5「文件 → 打开数据文件夹」，手动发送 `MQL5\Files\OrderCanvas\diagnostics.log`（电脑配置和慢操作记录，不含账户、持仓或价格）和 `MQL5\Logs` 里当天的日志（例如 `20261022.log`）。
+- **经济事件无需 WebRequest**：图表底部财经日历直接读取终端内置日历（默认显示高 + 中等影响事件）；仅在需要额外拉取央行/统计局官方发布标题时才按提示按需放行对应官方域名（如 `https://apps.bea.gov`）。
+- **诊断与排障**：如遇异常，可在「设置 → 账户 → 发送诊断」一键上传脱敏性能摘要（不含密码、持仓或账户敏感隐私），或在数据文件夹查看 `MQL5/Files/OrderCanvas/diagnostics.log`。
 
 ---
 
-## English
+## English (`v3.0.0` / Desktop Hub `v4.8.0`)
 
-1. Official website [getordercanvas.com](https://getordercanvas.com/oc/shop?lang=en) or Telegram [@OrderCanvasbot](https://t.me/OrderCanvasbot): claim a **7-day free trial** or choose a plan → enter your **MT5 or MT4 account number** → pay via low-gas USDT (`BSC / Arbitrum / Polygon / TRC20`, 2 decimals match your order automatically) or online checkout → your key and `OrderCanvas.zip` arrive automatically. Paid plans cover up to **2 trading accounts shared across MT5 & MT4**.
-2. Windows: run `OrderCanvas-Installer.exe` from the zip, tick your MT5 / MT4 terminals and click Install; if security software blocks it, extract the zip and run `Install.bat`. Mac: extract it and run `Install-Mac.command` from Terminal. Manual: for MT5 copy `OrderCanvas.ex5` to `MQL5\Experts` and `OrderCanvas.tpl` to `MQL5\Profiles\Templates`; for MT4 copy `OrderCanvas.ex4` to `MQL4\Experts` and `OrderCanvas.tpl` to `templates`.
-3. Restart MT5 or MT4, drag OrderCanvas from the Navigator onto a chart (it adds the panel and order lines and keeps your colours and indicators; for our dark look, EMA / ATR and the price-action studies use the toolbar Templates menu → Price action), allow Algo Trading / AutoTrading, and click **Online activation** (after allowing WebRequest to `https://getordercanvas.com`) or paste your offline key into the license card.
-4. Economic events use MetaTrader's built-in calendar and need no WebRequest. High + moderate impact is the default; low impact is filtered. Event name, actual / forecast / previous values, history and source remain available without any news sites. Optional official-release headlines need the matching sites listed by OrderCanvas. For BEA use `https://apps.bea.gov`.
-5. Slow or something failed? Panel settings → General → Diagnostics → Send (uses the online-activation site https://getordercanvas.com; a severe freeze also sends it automatically, switchable there). Or MT5 File → Open Data Folder and send `MQL5\Files\OrderCanvas\diagnostics.log` (machine summary and slow events; no account, positions or prices) and that day's log from `MQL5\Logs` (e.g. `20261022.log`).
+> For full visual walkthroughs see **[User Guide (USER_GUIDE.md)](USER_GUIDE.md)** and **[AI Review & MCP Setup (AI_REVIEW_SKILLS.md)](AI_REVIEW_SKILLS.md)**.
+
+### 1. Get the Desktop Hub & License
+
+1. **First Month Free (30-Day Full Online Trial)**: Sign in at **[getordercanvas.com](https://getordercanvas.com/oc/shop?lang=en)** (Email 6-digit code, Google, or Telegram) or message **[@OrderCanvasbot](https://t.me/OrderCanvasbot)** to download the unified Desktop Hub and bind your numeric **MT5 / MT4 account number**—no license key copy-pasting required.
+2. **Transparent Plans (Shared Across MT5 & MT4 · 2 Trading Account Seats)**:
+   - First-Month Free Trial: `0 USD` (30 days, full features including Bar Replay, AI Review & Desktop Hub)
+   - Monthly: `2.9 USD / mo` (Quarterly `7.9 USD` · Semi-Annual `14.9 USD`)
+   - Yearly: `29 USD / yr`
+   - Lifetime: `46.9 USD` (one-time payment, includes future updates)
+   - Checkout supports Card, Apple Pay, Google Pay, PayPal, WeChat Pay, and low-fee multi-chain USDT (`BSC / Arbitrum / Polygon / TRC20`), backed by a 14-day refund guarantee and self-service seat rebinding across Windows, macOS, and VPS.
+
+### 2. Install (Unified Windows & macOS Desktop Hub)
+
+- **Windows (`OrderCanvas-Installer.exe`)**: Run the single-file installer to auto-detect all local and `/portable` MT5 & MT4 terminals, select your targets (Select All / Clear All supported), and click **Install** (deploys SHA-256 verified `OrderCanvas.ex5` / `OrderCanvas.ex4` and templates; per-terminal clean uninstall included).
+- **macOS (`OrderCanvas Hub.app`)**: Extract `OrderCanvas-Hub-macOS.zip`, open **`OrderCanvas Hub.app`**, auto-detect macOS MT5 / MT4 / CrossOver bottles (optimized for 4K Retina Wine rendering), and click **Install**—no Terminal commands required.
+- **Manual Data Folder Copy (Optional)**: Copy `OrderCanvas.ex5` to `MQL5/Experts` (`OrderCanvas.tpl` to `MQL5/Profiles/Templates`) or `OrderCanvas.ex4` to `MQL4/Experts` (`OrderCanvas-MT4.tpl` to `templates`), then refresh Navigator.
+
+### 3. Activate, 8-Step Tour & Clean `0.97s` Unload
+
+1. Drag **OrderCanvas** from Navigator onto any chart and enable **Algo Trading / AutoTrading** (on attach, `v3.0.0` defaults to a comfortable leftmost `50%` chart shift so right-side vertical Y-axis panning stays unobstructed). Every feature also runs in the **Strategy Tester without a license**.
+2. **Online Activation (Recommended)**: In `Tools → Options → Expert Advisors`, allow WebRequest to `https://getordercanvas.com`; bound accounts activate automatically on chart attach. Offline fallback `OC1-...` keys remain supported for air-gapped terminals.
+3. Follow the interactive **8-step onboarding guide** and switch freely across **12 UI languages across core panel, toolbar, and settings controls (with full English & Chinese tactical prose)** under `Settings → Interface`. Removing OrderCanvas from a chart completes a **zero-residual clean unload in `~0.97s`** with no leftover objects.
+
+### 4. Connect AI Review (Keyless LAN MCP or BYO Model)
+
+Open **Settings → AI Review** (the 9th settings group, complete with hover `ⓘ` guides):
+- **Keyless LAN MCP (Recommended)**: Scan the QR or copy the local MCP config in `OrderCanvas Hub` to connect **Claude Desktop, Cursor, or Codex** with zero API key billing; `publish_ai_review` writes 3-part diagnoses and per-trade reviews (manual trades isolated from EAs) straight back into the MT5/MT4 panel.
+- **BYO Model & Canonical Template**: Configure DeepSeek, OpenAI, Gemini, or any OpenAI-compatible endpoint and export/import the canonical `.md` price-action review template (`price_action_core.md`).

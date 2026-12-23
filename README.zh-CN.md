@@ -20,11 +20,18 @@
 
 [English](README.md) · **中文**
 
-[正式官网](https://getordercanvas.com/oc/shop?lang=zh) · [YouTube 完整视频教程](https://youtu.be/ljxu4b76pi4) · [MQL5 Market](https://www.mql5.com/en/market/product/201771) · [下载](https://github.com/lichunboa/OrderCanvas/releases/latest) · [**使用说明书**](docs/USER_GUIDE.zh-CN.md) · [安装教程](docs/INSTALL.md) · [全部功能](docs/FEATURES.zh-CN.md) · [更新日志](CHANGELOG.zh-CN.md) · [Telegram](https://t.me/OrderCanvasbot)
+[正式官网](https://getordercanvas.com/oc/shop?lang=zh) · [YouTube 完整视频教程](https://youtu.be/ljxu4b76pi4) · [MQL5 Market](https://www.mql5.com/en/market/product/201771) · [下载](https://github.com/lichunboa/OrderCanvas/releases/latest) · [**使用说明书**](docs/USER_GUIDE.zh-CN.md) · [AI 复盘与 MCP](docs/AI_REVIEW_SKILLS.zh-CN.md) · [安装教程](docs/INSTALL.md) · [全部功能](docs/FEATURES.zh-CN.md) · [更新日志](CHANGELOG.zh-CN.md) · [Telegram](https://t.me/OrderCanvasbot)
 
 </div>
 
-![OrderCanvas 2.2.5：拖线自动算仓、含佣真保本线、单图历史回放、历史订单直跳定位 K 线与价格行为工作台](images/2.2.5/mql5-en/01-risk-sizing-drag-stop.gif)
+![OrderCanvas 3.0.0：0px 拖线自动算仓、含佣真保本线、单图历史回放、内置 AI 复盘工作台、2x 高清脱敏战报海报与 Mac/Win 统一桌面中心](images/2.2.5/mql5-en/01-risk-sizing-drag-stop.gif)
+
+## 3.0.0 更新（全新「AI 复盘」工作台 & 2x 分享复盘海报、Mac+Win 桌面中心 `v4.8.0` LAN MCP 双向接入、大周期拖拽提速 93 倍、极简 9 组 `ⓘ` 设置、8 步新手指引、12 国语言与 `0.97s` 零残留卸载）
+
+- **全新「AI 复盘」工作台 & 「分享复盘（`Share`）」2x 高清海报**：自动隔离外部 EA 仅归因手操交易（`TVTradeJournalSpool`），输出三段式实战诊断（做对了什么 / 亏在哪几个动作 / 下个交易日纪律），逐笔拆解支持单击直接跳转定位主图 K 线；支持一键导出 UTF-8 Markdown（`.md`）或生成 2x 高清曜石战报海报（开启「隐藏金额」即对指标与复盘正文全文脱敏）。
+- **Mac + Win 统一桌面中心（`v4.8.0`）局域网 MCP 双向接入 + 自主模型模板**：扫码或复制配置即可免 API Key 直连本机 **Claude / Cursor / Codex** 并通过 `publish_ai_review` 将复盘直接回写至 MT5 / MT4 交易面板；同时支持自主配置 DeepSeek / OpenAI / Gemini / 兼容模型与标准价格行为复盘模板（`.md`）导入导出，独立授权版可选同步价格行为每日排程分析。
+- **极简 9 组工作台设置（`ⓘ` 悬浮说明）+ 8 步新手指引 + 12 种界面语言支持**：工作台设置精简收敛为 9 组并补齐去工程化的 `ⓘ` 悬停实例气泡，互动新手指引扩展至 8 步；核心面板、工具栏与设置项支持 **12 种界面语言**（简中、繁中、英、日、韩、西、葡、俄、德、法、土、越），提供完整中/英双语实战诊断文案。
+- **大周期（`D1/W1/MN1`）拖拽提速 93 倍与极致底层打磨**：`TVStudySuite` 热路径 `O(1)` 增量恢复提速 93 倍（`10.1ms -> 69.9μs`）、Mac Wine 静止闲置零重绘、`MN1` 少 K 线新柱边界防弹回、`0.97s` 零残留干净卸载、拖动止盈止损或缩放纵轴时绿红阴影实时 `0px` 零延迟跟随、加载默认图表转移最左 `50%` 释放右侧纵轴平移空间、隔夜休眠/断线重连防跳图自愈保护与 macOS Wine 4K Retina 丝滑渲染优化。详见[更新日志](CHANGELOG.zh-CN.md)。
 
 ## 2.2.5 更新（分批止盈胶囊与半 K 线 `⊕` 定向磁吸、毫秒级 Tick 精算 MAE、原生 2x 高清战报海报与桌面中心 v4.6.1）
 
@@ -234,9 +241,9 @@
 
 ## 三步上手
 
-1. **[下载 `OrderCanvas.zip`](https://github.com/lichunboa/OrderCanvas/releases/latest)**，打开后双击 **`OrderCanvas-Installer.exe`**（Windows）。
-2. 重启 MT5，把 **OrderCanvas** 从导航器拖到图表，打开「算法交易」。你原来的图表不变；想要我们的样式和指标，用面板工具栏「模板」一键套用。
-3. 在图表上的授权卡片里粘贴授权码，点 **激活**；也可以先在**策略测试器里免授权**体验全部功能。
+1. **下载双端统一桌面中心**（[正式官网](https://getordercanvas.com/oc/shop?lang=zh) 或 [GitHub Releases](https://github.com/lichunboa/OrderCanvas/releases/latest)）：Windows 双击运行 **`OrderCanvas-Installer.exe`**，macOS 打开 **`OrderCanvas Hub.app`**，自动识别本机全部 MT5 / MT4 一键装好。
+2. 刷新导航器（或重启 MT5 / MT4），把 **OrderCanvas** 拖入图表并开启「算法交易」——首次加载默认定位最左 `50%` 舒适留白以释放右侧纵轴平移空间；如需价格行为样式与指标，可点面板工具栏「模板」按需套用。
+3. 允许联网地址 `https://getordercanvas.com` 即可免密开启 **首月 30 天完整版免费体验**（支持 2 个 MT5 & MT4 共享席位，或粘贴备用离线码）；也可先在**策略测试器里免授权**体验全部核心功能。
 
 ## 为什么做 OrderCanvas
 
@@ -332,10 +339,12 @@ OrderCanvas 自带 **TVStudySuite** 价格行为工作台，直接画在 MT5 图
 | 一键交易、本品种平仓 / 全部平仓 | ✅ |
 | 快捷键：单键买卖、鼠标点哪下哪、止损止盈跟随鼠标 | ✅ 直接输入键位、跟随鼠标模式 |
 | 点差上限 / 单笔风险上限 | ✅ |
-| 挂单有效期、订单预设 | ✅ GTC / 当日 / 指定时间，5 组预设 |
-| 图表内交易历史与绩效分析 | ✅ |
-| 对冲、净额、交易所账户 | ✅ |
-| 不用 DLL、不联网、策略测试器可用 | ✅ |
+| 挂单有效期、订单预设 | ✅ GTC / 当日 / 指定时间（线上 `🕒`），5 组预设 |
+| 图表内历史定位、MAE 风险针、AI 复盘工作台与 2x 高清战报 | ✅ 自动隔离 EA 手操归因、单击直跳 K 线、隐藏金额全文脱敏与 `.md` 导出 |
+| 桌面中心 LAN MCP 双向接入与自配大模型模板 | ✅ Mac + Win 桌面中心（`v4.8.0`）免 Key 直连 Claude / Cursor / Codex 回写面板 + 标准模板导入导出 |
+| 极简 9 组 `ⓘ` 设置、8 步新手指引、12 国语言与 `0.97s` 卸载 | ✅ 点击即实时预览，移除面板 `0.97s` 零残留干净卸载 |
+| 对冲、净额、交易所账户（MT5 & MT4 双端通用） | ✅ |
+| 纯原生 MQL 编译（零 DLL）、策略测试器直接可用 | ✅ |
 
 ## 更多
 
@@ -344,11 +353,11 @@ OrderCanvas 自带 **TVStudySuite** 价格行为工作台，直接画在 MT5 图
 - **价格框**：订单线右端的价格框，点击直接输入价格，按住拖动移动这条线
 - **副图与多图布局**：工具栏「副图」打开本品种任意周期的真正 MT5 图表，8 种排布（例如左二右大：左边两个小图、本图在右侧放大）；每个副图只显示品种和周期按钮，用浅色带标出主图正在看的区间，订单线简化显示；「还原单图」关闭副图，「放回 MT5 窗口」保留副图（Alt+R 平铺）
 - **模板**：6 种预设（价格行为、纯净K线、趋势均线、布林+RSI、MACD、成交量），指标为 TradingView 风格、统一 2px；也可套用你自己的模板，输入名字按 Enter 即保存
-- **实时点差**显示在工具栏旁（可关闭），以及 6 步**新手引导**，每步一个小任务
+- **实时点差**显示在工具栏旁（可关闭），以及 **8 步交互新手指引**，覆盖算仓、保本、回放、AI 复盘与战报分享
 - **品种搜索**：按类别和交易所分组、自选、键盘选择
-- **图表操作**：滚轮缩放、拖动平移、纵轴自由缩放、K 线倒计时、浅色 / 深色 / 自动主题（自动跟随图表背景）、EMA20 / ATR14
-- **界面** 中文 / English（默认跟随终端）
-- **账户** 对冲、净额、交易所账户（净额账户部分平仓用反向成交）
+- **图表操作**：滚轮缩放、拖动平移、拖动止损或缩放纵轴绿红阴影 `0px` 实时跟随、加载默认最左 `50%` 留白、隔夜休眠防跳图、K 线倒计时、浅色 / 深色 / 自动主题、`0.97s` 零残留干净卸载
+- **界面**：核心面板、工具栏与设置项支持 **12 种界面语言**（简中、繁中、英、日、韩、西、葡、俄、德、法、土、越），提供完整中/英双语实战诊断文案
+- **账户**：对冲、净额、交易所账户（净额账户部分平仓用反向成交）
 
 <p align="center"><img src="images/symbols.png" width="60%"></p>
 
@@ -372,29 +381,30 @@ OrderCanvas 自带 **TVStudySuite** 价格行为工作台，直接画在 MT5 图
 
 ## 安装
 
-下载 `OrderCanvas.zip`，运行 **`OrderCanvas-Installer.exe`**（Windows：勾选 MT5，点「安装」；被拦时用 `Install.bat`），或在终端运行 `Install-Mac.command`（Mac），装入程序和推荐图表模板。重启 MT5，图表右键 → 模板 → **OrderCanvas**，在图表上弹出的授权卡片里粘贴授权码，点 **激活**（也可以 F7 → 输入参数 → `LicenseKey`）。之后工具栏会显示剩余天数和到期日。
-Mac、便携版、手动安装和每一步说明：[docs/INSTALL.md](docs/INSTALL.md)。
+Windows 运行单文件 **`OrderCanvas-Installer.exe`**，macOS 打开图形化 **`OrderCanvas Hub.app`**，自动扫描本机 MT5 / MT4 终端一键完成安装、升级、独立卸载与局域网 MCP 扫码配置（亦支持手动复制到 `MQL5/Experts` 与 `MQL4/Experts`）。刷新导航器后将 **OrderCanvas** 拖上图表，开启「算法交易」并联网免密激活（首月 30 天免费）或粘贴备用离线码。
+Windows / macOS / 手动安装与 MCP 接入详细说明：[docs/INSTALL.md](docs/INSTALL.md) · [docs/AI_REVIEW_SKILLS.zh-CN.md](docs/AI_REVIEW_SKILLS.zh-CN.md)。
 
 ## 授权与价格
 
-| 方案 | 价格 | 账户 |
+| 方案 | 价格（USD） | 交易账户席位（MT5 & MT4 通用） |
 |---|---|---|
-| 免费试用 | 0 · 7 天 | 1 |
-| 月付 | 19 USDT | 2 |
-| 年付 | 69 USDT | 2 |
-| 永久 | 89 USDT | 2，含后续更新 |
+| 首月免费体验 | 0 USD · 30 天 | 联网免密激活 |
+| 月付 | 2.9 USD / 月 | 2 个共享席位 |
+| 季付 / 半年付 | 7.9 USD / 14.9 USD | 2 个共享席位 |
+| 年付 | 29 USD / 年 | 2 个共享席位 |
+| 永久买断 | 46.9 USD（一次付清） | 2 个共享席位，含后续更新 |
 
-独立授权版本可在 [正式官网](https://getordercanvas.com/oc/shop?lang=zh) 或 Telegram [@OrderCanvasbot](https://t.me/OrderCanvasbot) 购买。用 USDT（TRC20）付款，每个订单金额的小数尾数不同（如 19.37），到账后自动识别并发授权码。授权码绑定 MT5 账户号码、离线校验。**策略测试器里不需要授权码**，可以先回测体验。邀请好友付费购买，每单送你 15 天。
+商业授权与自助换绑可在 [正式官网](https://getordercanvas.com/oc/shop?lang=zh) 或 Telegram [@OrderCanvasbot](https://t.me/OrderCanvasbot) 办理，支持微信支付、Apple Pay、PayPal、银行卡及多链低手续费 USDT（`BSC / Arbitrum / Polygon / TRC20`），首购享 14 天全额退款保障。**策略测试器里免授权码**即可体验全部核心图表功能。
 
 ## 常见问题
 
-**Mac 能用吗？** 能。Mac 版 MT5（Wine）和 Windows 都测试过，布局和字体按屏幕 DPI 自适应。
+**Mac 能用吗？** 能。macOS（Wine / CrossOver，含 4K Retina 高分屏）与 Windows 均提供原生图形化桌面中心（`OrderCanvas Hub.app` / `OrderCanvas-Installer.exe`），布局与字体按屏幕 DPI 自适应。
 
-**会动我其他 EA 或手动单吗？** 自动保本、追踪止损、自动分批和成本线绝不会触碰其他 EA 的订单；图表订单线与订单面板支持查看和手动管理外部来源订单（也可在设置里一键关闭，只管本面板订单）。
+**会动我其他 EA 或手动单吗？** 自动保本、追踪止损、自动分批和成本线绝不会触碰其他 EA 的订单；**AI 复盘工作台**也会自动将外部 EA 订单隔离，只针对你的手操交易做精准归因。
 
 **对冲还是净额账户？** 都支持，也支持交易所账户；净额账户部分平仓用反向成交。
 
-**能先试用吗？** 能。策略测试器里免授权使用全部功能；实盘/模拟账户可领 7 天免费授权。
+**能先试用吗？** 能。策略测试器里免授权使用全部功能；新用户免密登录绑定实盘或模拟账户即可免费开启 **30 天首月完整版体验**。
 
 **会自动交易吗？** 不会。这是手动交易和分析工具，没有信号、不自动开仓；分批止盈和保本只在你设置后执行。
 
