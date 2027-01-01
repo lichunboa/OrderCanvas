@@ -51,14 +51,14 @@
 ### 1. 红绿盈亏比 `0px` 拖线自动算仓与紧凑右上角报单卡
 点击卖价或买价先在图上投射**入场、止损（SL）、止盈（TP）虚线草稿与红绿盈亏比色块** —— **在你按下确认按钮前绝不向券商发出一张误触单**（亦可随时开启顶部「一键交易」瞬时成交）。上下拖动止损线时，红绿阴影以 **`0px` 零延迟紧贴跟随**，手数按你设定的 `风险 %` 或 `固定风险金额` 在 **市价、限价、止损、停损限价** 四种统一生命周期模式下实时自动重算。
 
-![红绿盈亏比拖线自动算手数与四单型统一报单卡](images/3.0.0/risk-sizing-drag-stop-zh.gif)
+![红绿盈亏比拖线自动算手数与四单型统一报单卡](images/3.0.1/mql5-en/01-risk-sizing-drag-stop.gif)
 
 ### 2. 半 K 线 `⊕` 定向磁吸、分批止盈胶囊与含成本真实净保本线
 每条止损 / 止盈胶囊紧邻 `×` 旁均自带抗锯齿 **`⊕` 磁吸准星**：鼠标贴近 K 线**左半侧自动吸附最高/最低价**，贴近**右半侧自动吸附开盘/收盘价**（按住 `Shift` 任意自由落点）。同方向多笔加仓自动合成**紫色含成本净保本线**（精确计入双边手续费与隔夜息），一键点击绿色锁头锁定 `+0.00` 真净保本，或直接从持仓胶囊拖出最多 3 档 **`25% / 40% / 50% / 75%` 分批平仓胶囊（附右侧价格轴实时标尺）**。
 
 <p align="center">
   <img src="images/3.0.1/02-candle-magnet-staged-be.png" alt="半 K 线 ⊕ OHLC 磁吸、分批止盈胶囊与含成本净保本线" width="49%">
-  <img src="images/3.0.0/break-even-with-costs-zh.gif" alt="真实净保本与分批平仓动态闭环" width="49%">
+  <img src="images/3.0.1/mql5-en/02-break-even-staged-exits.gif" alt="真实净保本与分批平仓动态闭环" width="49%">
 </p>
 
 ### 3. `120ms` 紧凑底部实时交易栏（消除 7 字符空白 · `0px` 零跳动 · `< 0.5ms/tick`）
@@ -71,15 +71,20 @@
 
 <p align="center">
   <img src="images/3.0.1/04-in-chart-bar-replay.png" alt="单图原地历史 K 线回放与剪刀截断" width="49%">
-  <img src="images/3.0.0/in-chart-replay-mae-zh.gif" alt="单图历史 K 线回放虚拟下单动态演示" width="49%">
+  <img src="images/3.0.1/mql5-en/03-in-chart-replay-virtual-trade.gif" alt="单图历史 K 线回放虚拟下单动态演示" width="49%">
 </p>
 
 ### 5. 内置「AI 复盘」工作台（期望值 `E` 四卡 + 7 列品种表）、免 Key MCP 与 `2x` 高清曜石海报
 底部 **「AI 复盘」** 页签自动剔除外部 EA 成交，仅针对你的**手操交易**输出三段式实战诊断（**做对了什么 / 亏在哪几个动作 / 下个交易日纪律**）；`v3.0.1` 全新升级 **第 4 张 Bento 核心卡片（期望值 `E` 数学公式拆解）** 与 **7 列对齐分品种盈亏拆解表**，单击右侧任意交易记录主图立即跳至对应成交 K 线；支持通过桌面中心扫码**免 API Key 直连本机 Claude / Cursor / Codex（LAN / stdio MCP 双向回写面板）**，或一键导出 **`2x` 高清曜石战报海报（支持「隐藏金额」全文隐私脱敏，仅显 `%` 与 `R` 倍数）** 及 UTF-8 `.md` 复盘报告。
 
 <p align="center">
-  <img src="images/3.0.1/05-ai-review-poster-v301.png" alt="AI 复盘期望值 E 四卡、7 列品种表与 2x 高清曜石隐藏金额海报" width="49%">
-  <img src="images/3.0.0/ai-trade-review-zh.gif" alt="AI 复盘单击跳 K 线与隐藏金额 2x 分享复盘海报动态演示" width="49%">
+  <img src="images/3.0.1/analysis.png" alt="OrderCanvas v3.0.1 收益与实际风险（MAE）曲线、期望值 E 与分时段盈亏分析" width="49%">
+  <img src="images/3.0.1/05-ai-review-poster-v301.png" alt="OrderCanvas v3.0.1 内置 AI 价格行为复盘与逐笔单击跳 K 线" width="49%">
+</p>
+
+<p align="center">
+  <img src="images/3.0.1/mql5-en/04-history-locate-analytics-mae.gif" alt="历史战绩定位、实际风险 MAE 曲线与隐藏金额隐私模式动态演示" width="49%">
+  <img src="images/3.0.1/mql5-en/06-ai-review-locate-share-poster.gif" alt="AI 价格行为复盘与绩效分析动态演示" width="49%">
 </p>
 
 ### 6. 开源 `MPL-2.0` 价格行为工作台与 `O(log N)` 零 IPC 多图画线同步
@@ -87,13 +92,13 @@
 
 <p align="center">
   <img src="images/3.0.1/06-pa-workbench-multichart.png" alt="MPL-2.0 价格行为工作台与 O(log N) 多图零 IPC 画线同步" width="49%">
-  <img src="images/3.0.0/settings-tour-live-preview-zh.gif" alt="一键价格行为模板、9 组实时预览设置中心与极速快捷键动态演示" width="49%">
+  <img src="images/3.0.1/mql5-en/05-pa-studies-templates-workbench.gif" alt="一键价格行为模板、9 组实时预览设置中心与极速快捷键动态演示" width="49%">
 </p>
 
 ### 7. macOS & Windows 双端统一桌面中心 `v4.8.1`（独立插件热更 & 扫码直连 MCP）
 Windows 运行 **`OrderCanvas-Installer.exe`**、macOS 打开 **`OrderCanvas Hub.app`**（`v4.8.1`），自动识别本机全部 MT5 / MT4（含 Mac Wine 与 CrossOver 终端）一键安装、升级或独立干净卸载；支持 **独立插件热更（Plugin-Only OTA）**、三站纯 UTC 会员席位同步与一码直连 Claude / Cursor / Codex MCP。
 
-![macOS & Windows 双端统一桌面中心 OrderCanvas Hub v4.8.1](images/3.0.1/07-desktop-hub-v481.png)
+![OrderCanvas v3.0.1 内置 9 组实时预览 Bento 设置中心与价格行为指标工作台](images/3.0.1/07-desktop-hub-v481.png)
 
 ## `v3.0.1` + 桌面中心 `v4.8.1` 正式版更新亮点（2027-01-01）
 

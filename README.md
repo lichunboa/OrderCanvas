@@ -78,8 +78,13 @@ Practice price action on `XAUUSD`, `NAS100`, `US500`, `EURUSD`, or `BTCUSD` righ
 The **AI Review** dock tab automatically isolates external EA deals so only your **manual discretionary trades** are evaluated. Upgraded in `v3.0.1` with a **4th Bento KPI card (`Expectancy E` mathematical equation)** and a **7-column per-symbol breakdown table**, it delivers a 3-part tactical diagnosis (*What Worked Well / Core Losing Actions / Next-Session Discipline*), jumps straight to any trade's exact K-line on click, connects **keyless via LAN/stdio MCP** to **Claude, Cursor, or Codex** (`publish_ai_review` writes straight back to the panel), and exports a **`2x` HD Obsidian Share Poster** with full-text **`Hide $`** privacy redaction (`%` and `R` multiples only) or UTF-8 `.md`.
 
 <p align="center">
-  <img src="images/3.0.1/05-ai-review-poster-v301.png" alt="AI Review Expectancy E, 7-Col Symbol Table & 2x Obsidian Share Poster" width="49%">
-  <img src="images/3.0.1/mql5-en/06-ai-review-locate-share-poster.gif" alt="AI Review Click-to-Locate & Hide-$ 2x Share Poster GIF" width="49%">
+  <img src="images/3.0.1/analysis.png" alt="OrderCanvas v3.0.1 Return & Actual Risk (MAE) Curve, Expectancy E & Session Performance" width="49%">
+  <img src="images/3.0.1/05-ai-review-poster-v301.png" alt="OrderCanvas v3.0.1 Built-In AI Price Action Review & Per-Trade K-Line Locate" width="49%">
+</p>
+
+<p align="center">
+  <img src="images/3.0.1/mql5-en/04-history-locate-analytics-mae.gif" alt="Trade History, Actual Risk MAE Curve & Hide-$ Privacy Mode Animated Loop" width="49%">
+  <img src="images/3.0.1/mql5-en/06-ai-review-locate-share-poster.gif" alt="AI Price Action Review & Performance Analytics Animated Loop" width="49%">
 </p>
 
 ### 6. Open-Source `MPL-2.0` Price Action Workbench & `O(log N)` Zero-IPC Multi-Chart Sync
@@ -93,7 +98,7 @@ Apply the built-in **TVStudySuite** (`MPL-2.0`) Price Action template in one cli
 ### 7. Unified macOS & Windows Desktop Hub `v4.8.1` (Plugin-Only OTA & QR LAN MCP)
 Install, update, or cleanly uninstall OrderCanvas across every MT5 & MT4 terminal on Windows (`OrderCanvas-Installer.exe`) and macOS Wine/CrossOver (`OrderCanvas Hub.app`) in one click — featuring **Plugin-Only OTA** hot-updates, pure UTC membership seat sync, and 1-scan QR MCP setup for Claude, Cursor, and Codex.
 
-![Unified macOS & Windows OrderCanvas Desktop Hub v4.8.1](images/3.0.1/07-desktop-hub-v481.png)
+![OrderCanvas v3.0.1 9-Group Live-Preview Bento Settings & Price Action Studies Inside MT5](images/3.0.1/07-desktop-hub-v481.png)
 
 ## What's New in `v3.0.1` + Desktop Hub `v4.8.1` (2027-01-01)
 
