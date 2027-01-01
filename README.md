@@ -100,6 +100,24 @@ Install, update, or cleanly uninstall OrderCanvas across every MT5 & MT4 termina
 
 ![OrderCanvas v3.0.1 9-Group Live-Preview Bento Settings & Price Action Studies Inside MT5](images/3.0.1/07-desktop-hub-v481.png)
 
+### 8. Full-Feature Animated Gallery (`v3.0.1` Multi-Chart Drawing Sync, Pending Drag, Bento Guardrails, 22-Metric Account Dock & Measured Move)
+
+| Multi-Chart Same-Symbol Drawing Sync (`M5 <-> H1`) | Pending Order Drag-Line, Expiry & Compact P&L Bar |
+|---|---|
+| ![Zero-IPC Multi-Chart Drawing Sync](images/3.0.1/mql5-en/07-multichart-drawing-sync.gif) | ![Pending Order Drag-Line & Compact Floating Bar](images/3.0.1/mql5-en/08-pending-order-drag-and-compact-bar.gif) |
+| **34 native drawing types** sync bidirectionally in `< 1 ms` (`O(log N)` Zero-IPC range-jump): draw, drag, recolor, and delete across tiled `M5` & `H1` charts with zero lag. | Switch **Market / Limit / Stop** drafts, drag Entry & SL lines with `0px` live `Risk %` sizing, arm on-line **`🕒` expiry**, and collapse into the live Floating P&L strip. |
+
+| 9-Group Bento Settings, Daily Loss Guard & 12 UI Languages | 1-Click 50% Partial Close, Reverse & 22-Metric Account Dock |
+|---|---|
+| ![9-Group Bento Settings & Risk Guardrails](images/3.0.1/mql5-en/09-bento-settings-riskguard-i18n.gif) | ![1-Click Partial Close, Reverse & 22-Metric Account Dock](images/3.0.1/mql5-en/10-account-dock-partial-close-reverse.gif) |
+| Live-preview **9 Bento groups**, post-commission/swap **Net Break-Even buffer**, **Max Daily Loss % Guardrail**, hotkeys, and **12 UI languages** switched in place. | Execute **1-click 50% partial close** and synchronous **`⇅` position reverse** from on-chart capsules, backed by **22 live Account metrics** and a **30-day realised P&L histogram**. |
+
+| Half-Candle `⊕` OHLC Magnet, Measured Move & Study Presets | Desktop Hub `v4.8.1` (Plugin-Only OTA, Seat SSOT & QR LAN MCP) |
+|---|---|
+| ![Half-Candle OHLC Magnet, Measured Move & Templates](images/3.0.1/mql5-en/11-candle-magnet-measured-move-templates.gif) | ![OrderCanvas Desktop Hub v4.8.1 Control Center](images/3.0.1/hub-v481-desktop-control-center.gif) |
+| Snap SL/TP to exact wick High/Low or body Open/Close via **`⊕`**, anchor **AB=CD Measured Move & Trading Range** geometry, and switch **6 built-in + 8 custom templates**. | Unified **macOS & Windows Desktop Hub `v4.8.1`**: 1-click MT5/MT4 terminal injection, **Plugin-Only OTA** hot-update, pure UTC seat sync, and keyless **Claude / Cursor / Codex MCP**. |
+
+
 ## What's New in `v3.0.1` + Desktop Hub `v4.8.1` (2027-01-01)
 
 - **Zero-IPC `O(log N)` Multi-Chart Drawing Sync & Idle Zero-RPC Engine**: `O(log N)` lexicographical prefix range-jump skips `#`, `autotrade `, `OC_`, `TVST_`, and `TVTM_` ranges in **`< 1 ms`** (`<= 47` reads across `1,500+` objects), paired with `O(1)` zero-RPC `SyncMainView()` caching and staggered `15–35s` idle checks (`0ms` event reactivity).

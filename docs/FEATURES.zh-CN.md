@@ -155,3 +155,21 @@ OrderCanvas 是适用于 MetaTrader 5（MT5）与 MetaTrader 4（MT4）的图表
 | 平台 | Windows（`OrderCanvas-Installer.exe`）与 macOS（`OrderCanvas Hub.app`）统一桌面中心；策略测试器免授权直接可用 |
 | 语言 | **核心面板、工具栏与设置项支持 12 种界面语言**（简中、繁中、英、日、韩、西、葡、俄、德、法、土、越），提供完整中/英双语实战诊断文案 |
 | 授权 | 绑定交易账户号码（支持首月 30 天免费联网激活体验与 2 个 MT5 & MT4 共享席位），同时保留离线备用激活码校验 |
+
+
+## `v3.0.1` 全功能实机 GIF 对照总表（11 张真实 MT5 英文工作流 + 桌面中心 `v4.8.1`）
+
+| 编号 | 核心功能域 | 源码真值模块 | 对应实机动图路径 |
+|---|---|---|---|
+| `01` | 红绿盈亏比 `0px` 拖线自动算仓（5 种定仓模式） | `TVTicketController.mqh` | `../images/3.0.1/mql5-en/01-risk-sizing-drag-stop.gif` |
+| `02` | 多单合并真净保本、分批平仓胶囊与单笔 `🛡` 护盾 | `TVTradeControllers.mqh` | `../images/3.0.1/mql5-en/02-break-even-staged-exits.gif` |
+| `03` | 单图原地历史 K 线回放（`✂` 剪刀截断 · 9 档倍速 · 虚拟账本） | `TVReplayDomain.mqh` | `../images/3.0.1/mql5-en/03-in-chart-replay-virtual-trade.gif` |
+| `04` | 历史单击跳 K 线、毫秒级在途 MAE 风险针与 `2x` 高清成绩单 | `TVTradingDock.mqh` | `../images/3.0.1/mql5-en/04-history-locate-analytics-mae.gif` |
+| `05` | 开源 `MPL-2.0` 价格行为工作台（`B1–B81`、`H1/L2`、`US 23/5`） | `TVStudySuite.mq5` | `../images/3.0.1/mql5-en/05-pa-studies-templates-workbench.gif` |
+| `06` | 内置 AI 复盘（手操/EA 隔离、期望值 `E` 四卡与 `2x` 脱敏海报） | `TVAiReviewDomain.mqh` | `../images/3.0.1/mql5-en/06-ai-review-locate-share-poster.gif` |
+| `07` | 零 IPC `O(log N)` 同品种主副图 34 类画图工具实时双向同步 | `TVChartDrawingSync.mqh` | `../images/3.0.1/mql5-en/07-multichart-drawing-sync.gif` |
+| `08` | 四单型挂单拖线预挂、`🕒` 线上有效期与收起态实时浮盈顶栏 | `TVOrderExpiry.mqh` | `../images/3.0.1/mql5-en/08-pending-order-drag-and-compact-bar.gif` |
+| `09` | 9 分组 Bento 实时预览设置、日亏损熔断锁与 12 国界面语言切换 | `TVSettingsSchema.mqh` | `../images/3.0.1/mql5-en/09-bento-settings-riskguard-i18n.gif` |
+| `10` | 一键 `50%` 分批平仓、`⇅` 同步反手与 22 项指标 `Account` 看板 | `TVDockModel.mqh` | `../images/3.0.1/mql5-en/10-account-dock-partial-close-reverse.gif` |
+| `11` | 半 K 线 `⊕` 定向磁吸、Measured Move 等距投射与多指标模板切换 | `TVCandleSnap.mqh` | `../images/3.0.1/mql5-en/11-candle-magnet-measured-move-templates.gif` |
+| `Hub` | 双端统一桌面中心 `v4.8.1`（一键注入、独立插件热更与扫码 MCP） | `OrderCanvasHub.swift` | `../images/3.0.1/hub-v481-desktop-control-center.gif` |

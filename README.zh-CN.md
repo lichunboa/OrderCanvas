@@ -100,6 +100,24 @@ Windows 运行 **`OrderCanvas-Installer.exe`**、macOS 打开 **`OrderCanvas Hub
 
 ![OrderCanvas v3.0.1 内置 9 组实时预览 Bento 设置中心与价格行为指标工作台](images/3.0.1/07-desktop-hub-v481.png)
 
+### 8. `v3.0.1` 全功能实机高清动图矩阵（副图画线秒级同步、挂单拖线与收起态浮盈栏、9 组风控设置、22 指标账户看板与桌面中心 `v4.8.1`）
+
+| 同品种主副图画图工具实时双向同步（`M5 <-> H1`） | 挂单拖线预挂、线上有效期与收起态实时浮盈栏 |
+|---|---|
+| ![多图画图工具零延迟同步](images/3.0.1/mql5-en/07-multichart-drawing-sync.gif) | ![挂单拖线算仓与收起态浮盈栏](images/3.0.1/mql5-en/08-pending-order-drag-and-compact-bar.gif) |
+| **34 类原生画图对象**基于 `O(log N)` 零 IPC 区间跳跃引擎双向同步（`< 1 ms`）：在 `M5` 与 `H1` 双图间画通道/矩形/斐波那契/价格签、拖移、变色加粗与删除秒级同步。 | 一键切换 **市价 / 限价 / 止损** 预挂草稿，拖动入场与止损线实时重算 `Risk %` 手数与 `0px` 盈亏比阴影，设置 **`🕒` 挂单有效期**，并支持收起为紧凑实时浮盈顶栏。 |
+
+| 9 分组 Bento 实时预览设置、日亏损熔断锁与 12 语种切换 | 一键 50% 分批平仓、同步反手与 22 指标账户看板 |
+|---|---|
+| ![9 分组 Bento 设置与风控护栏](images/3.0.1/mql5-en/09-bento-settings-riskguard-i18n.gif) | ![分批平仓、一键反手与 22 指标账户看板](images/3.0.1/mql5-en/10-account-dock-partial-close-reverse.gif) |
+| 完整覆盖 **9 大 Bento 设置分组**点击即预览、含手续费隔夜息净保本缓冲、**每日最大亏损 % 熔断锁（Daily Loss Guardrail）**、极速热键与 **12 种界面语言**原地无缝切换。 | 图表持仓胶囊直按 **`50%` 分批平仓**与 **`⇅` 同步反手**（`BUY 0.02 -> SELL 0.02`），底部 **`Account`** 页签实时呈现 **5 大卡片 22 项账户核心指标**与近 30 日已实现净盈亏柱状图。 |
+
+| 半 K 线 `⊕` 定向磁吸、Measured Move 等距投射与多模板切换 | 双端统一桌面中心 `Hub v4.8.1`（独立插件热更 & 扫码 MCP） |
+|---|---|
+| ![K 线磁吸、Measured Move 与多模板切换](images/3.0.1/mql5-en/11-candle-magnet-measured-move-templates.gif) | ![桌面中心 Hub v4.8.1 控制中心](images/3.0.1/hub-v481-desktop-control-center.gif) |
+| 止损胶囊内联 **`⊕` 准星**精准吸附 K 线影线高低点或实体开收价，严格锚定 **AB=CD Measured Move 等距目标、交易区间与高潮通道**，并一键切换 **6 套内置 + 8 套自定义指标模板**。 | **macOS & Windows 桌面中心 `v4.8.1`**：自动探测全机 MT5/MT4 一键注入、**Plugin-Only OTA** 独立插件热更、三站纯 UTC 会员席位管理与局域网扫码直连 **Claude / Cursor / Codex MCP**。 |
+
+
 ## `v3.0.1` + 桌面中心 `v4.8.1` 正式版更新亮点（2027-01-01）
 
 - **多图零 IPC `O(log N)` 区间跳跃画线同步与闲置零 RPC 引擎**：`O(log N)` 字典序前缀跳跃一步跨过 `#`、`autotrade `、`OC_`、`TVST_`、`TVTM_` 等千级对象区间（`1,500+` 对象单帧 `< 1 ms`、`<= 47` 次读取），配合主副图 `SyncMainView()` `O(1)` 零 RPC 缓存与 `15–35s` 闲置错峰（事件响应 `0ms`）。

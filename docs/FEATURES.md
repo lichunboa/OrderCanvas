@@ -155,3 +155,21 @@ OrderCanvas is a chart-trading panel (an EA, "Utilities" category) for MetaTrade
 | Platforms | Windows (`OrderCanvas-Installer.exe`) and macOS (`OrderCanvas Hub.app`, Wine / CrossOver 4K); runs in Strategy Tester without a license |
 | Language | **12 UI languages across core panel, toolbar, and settings controls (with full English & Chinese tactical prose)** (`ZH-CN`, `ZH-TW`, `EN`, `JA`, `KO`, `ES`, `PT`, `RU`, `DE`, `FR`, `TR`, `VI`) |
 | Licence | Account-bound online activation (30-day First-Month Free trial, 2 shared MT5 & MT4 seats) plus offline fallback key verification |
+
+
+## Full `v3.0.1` Visual Showcase Matrix (11 Real MT5 Workflows + Desktop Hub `v4.8.1`)
+
+| # | Capability Domain | Source Module | Animated Showcase |
+|---|---|---|---|
+| `01` | Visual R:R Drag-Line Sizing (`Risk %` / `Cash` / `0px` Zones) | `TVTicketController.mqh` | `../images/3.0.1/mql5-en/01-risk-sizing-drag-stop.gif` |
+| `02` | Consolidated Net Break-Even, Staged Partial Exits & `🛡` Shield | `TVTradeControllers.mqh` | `../images/3.0.1/mql5-en/02-break-even-staged-exits.gif` |
+| `03` | Single-Chart Historical Bar Replay (`✂` Cut · 9 Speeds · Virtual Ledger) | `TVReplayDomain.mqh` | `../images/3.0.1/mql5-en/03-in-chart-replay-virtual-trade.gif` |
+| `04` | Click-to-Locate History, Scale-In MAE Risk Needles & `2x` Report Card | `TVTradingDock.mqh` | `../images/3.0.1/mql5-en/04-history-locate-analytics-mae.gif` |
+| `05` | `MPL-2.0` Price Action Workbench (`B1–B81`, `H1/L2`, `US 23/5`) & Hotkeys | `TVStudySuite.mq5` | `../images/3.0.1/mql5-en/05-pa-studies-templates-workbench.gif` |
+| `06` | Built-In AI Review (Manual-vs-EA Isolation, `Expectancy E` & `2x` Poster) | `TVAiReviewDomain.mqh` | `../images/3.0.1/mql5-en/06-ai-review-locate-share-poster.gif` |
+| `07` | Zero-IPC `O(log N)` Multi-Chart Same-Symbol Drawing Sync (34 Object Types) | `TVChartDrawingSync.mqh` | `../images/3.0.1/mql5-en/07-multichart-drawing-sync.gif` |
+| `08` | 4-Mode Pending Order Drag-Line, `🕒` Expiry & Collapsed Floating P&L Bar | `TVOrderExpiry.mqh` | `../images/3.0.1/mql5-en/08-pending-order-drag-and-compact-bar.gif` |
+| `09` | 9-Group Live-Preview Bento Settings, Daily Loss Guardrail & 12 UI Languages | `TVSettingsSchema.mqh` | `../images/3.0.1/mql5-en/09-bento-settings-riskguard-i18n.gif` |
+| `10` | 1-Click 50% Partial Close, Position Reverse `⇅` & 22-Metric Account Dock | `TVDockModel.mqh` | `../images/3.0.1/mql5-en/10-account-dock-partial-close-reverse.gif` |
+| `11` | Half-Candle `⊕` OHLC Magnet, Bar-Anchored Measured Move & Study Presets | `TVCandleSnap.mqh` | `../images/3.0.1/mql5-en/11-candle-magnet-measured-move-templates.gif` |
+| `Hub` | Desktop Hub `v4.8.1` (1-Click MT5/MT4 Inject, Plugin-Only OTA & QR MCP) | `OrderCanvasHub.swift` | `../images/3.0.1/hub-v481-desktop-control-center.gif` |
