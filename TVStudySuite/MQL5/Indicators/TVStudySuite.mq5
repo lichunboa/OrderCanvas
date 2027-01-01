@@ -2,7 +2,7 @@
 // Unified native workbench. Original module attribution: Indicators/THIRD_PARTY.md.
 #property strict
 #property copyright "Price Action Workbench; MPL-2.0 source acknowledgements in THIRD_PARTY.md"
-#property version "3.00" // = OrderCanvas OC_VERSION 3.0.0
+#property version "3.01" // = OrderCanvas OC_VERSION 3.0.1
 #property indicator_chart_window
 #property indicator_buffers 6
 #property indicator_plots 5
@@ -49,6 +49,23 @@ bool StudyBackgroundChanged();
 ulong g_workbenchStartedTick=0,g_workbenchLastHousekeepMs=0,g_workbenchLastOrphanCheckMs=0;
 bool  g_workbenchEmbedded=false;
 bool  g_workbenchSelfDetaching=false;
+bool  g_suiteLastBcActive=true;
+bool  g_suiteBcForceFull=false;
+
+int SuiteBarCountPeriodSlot()
+{
+ const int sec=PeriodSeconds(_Period);
+ return sec<300?0:(sec<900?1:(sec<1800?2:(sec<3600?3:(sec<14400?4:(sec<86400?5:6)))));
+}
+bool SuiteBarCountActive()
+{
+ if(!EnableBarCount)return false;
+ if(WorkbenchInstance<=0)return true;
+ const string key="TVST.BcTfMask."+IntegerToString(ChartID());
+ if(!GlobalVariableCheck(key))return SuiteBarCountPeriodSlot()==1;
+ const int mask=(int)MathRound(GlobalVariableGet(key));
+ return ((mask>>SuiteBarCountPeriodSlot())&1)!=0;
+}
 
 // W53-4 O(1) Incremental Series Checkpoint & Shadow-Buffer Resume:
 // MT5 passes prevCalculated == 0 whenever background .hc history chunks merge on _Symbol (e.g. every 2.5..3.3s after
@@ -86,9 +103,10 @@ int SuiteCheckpointBarIndex(const int slot,const int stableEnd)
 bool SuiteCanResumeSpuriousFullRecalc(const int n,const datetime &time[],const double &open[],
                                       const double &high[],const double &low[],const double &close[])
 {
- if(g_suiteSavedN<16 || n<g_suiteSavedN || (n-g_suiteSavedN)>32)return false;
+ if(g_suiteSavedN<16 || n<g_suiteSavedN || (n-g_suiteSavedN)>512)return false;
+ const bool bcActive=SuiteBarCountActive();
  if(EnablePriceAction && (ArraySize(PA_states)<g_suiteSavedN || ArraySize(g_suiteShadowPaCalc)<g_suiteSavedN))return false;
- if(EnableBarCount && (ArraySize(BC_counting)<g_suiteSavedN || ArraySize(g_suiteShadowBcCount)<g_suiteSavedN))return false;
+ if(bcActive && (ArraySize(BC_counting)<g_suiteSavedN || ArraySize(g_suiteShadowBcCount)<g_suiteSavedN))return false;
  if(EnableEntrySignals && (ArraySize(SE_states)<g_suiteSavedN || ArraySize(g_suiteShadowSeEma)<g_suiteSavedN))return false;
  const int stableEnd=g_suiteSavedN-2;
  for(int s=0;s<TV_SUITE_CHECKPOINTS;s++)
@@ -111,7 +129,7 @@ void SuiteRestorePlotBuffersIfWiped(const int resumeN)
   ArrayCopy(PA_mtf,g_suiteShadowPaMtf,0,0,resumeN);
   ArrayCopy(PA_emaCalc,g_suiteShadowPaCalc,0,0,resumeN);
  }
- if(EnableBarCount && (BC_count[0]!=g_suiteShadowBcCount[0] || BC_count[tail]!=g_suiteShadowBcCount[tail]))
+ if(SuiteBarCountActive() && (BC_count[0]!=g_suiteShadowBcCount[0] || BC_count[tail]!=g_suiteShadowBcCount[tail]))
   ArrayCopy(BC_count,g_suiteShadowBcCount,0,0,resumeN);
  if(EnableEntrySignals && (SE_ema[0]!=g_suiteShadowSeEma[0] || SE_ema[tail]!=g_suiteShadowSeEma[tail] ||
     SE_signals[tail]!=g_suiteShadowSeSig[tail]))
@@ -124,9 +142,10 @@ void SuiteSaveIncrementalState(const int n,const int effPrev,const datetime &tim
                                const double &high[],const double &low[],const double &close[])
 {
  if(n<16){g_suiteSavedN=0;return;}
+ const bool bcActive=SuiteBarCountActive();
  const bool fullCopy=(effPrev<=0 || effPrev>n ||
                       (EnablePriceAction && ArraySize(g_suiteShadowPaCalc)<g_suiteSavedN) ||
-                      (EnableBarCount && ArraySize(g_suiteShadowBcCount)<g_suiteSavedN) ||
+                      (bcActive && ArraySize(g_suiteShadowBcCount)<g_suiteSavedN) ||
                       (EnableEntrySignals && ArraySize(g_suiteShadowSeEma)<g_suiteSavedN));
  const int start=fullCopy?0:MathMax(0,effPrev-1);
  const int count=n-start;
@@ -136,7 +155,7 @@ void SuiteSaveIncrementalState(const int n,const int effPrev,const datetime &tim
   if(fullCopy){ArrayCopy(g_suiteShadowPaEma,PA_ema,0,0,n);ArrayCopy(g_suiteShadowPaMtf,PA_mtf,0,0,n);ArrayCopy(g_suiteShadowPaCalc,PA_emaCalc,0,0,n);}
   else for(int i=start;i<start+count;i++){g_suiteShadowPaEma[i]=PA_ema[i];g_suiteShadowPaMtf[i]=PA_mtf[i];g_suiteShadowPaCalc[i]=PA_emaCalc[i];}
  }
- if(EnableBarCount)
+ if(bcActive)
  {
   if(ArraySize(g_suiteShadowBcCount)!=n)ArrayResize(g_suiteShadowBcCount,n,256);
   if(fullCopy)ArrayCopy(g_suiteShadowBcCount,BC_count,0,0,n);
@@ -201,13 +220,50 @@ int OnInit()
  g_workbenchLastOrphanCheckMs=g_workbenchStartedTick;
  g_workbenchEmbedded=(StringFind(MQLInfoString(MQL_PROGRAM_PATH),"::")>=0);
  g_workbenchSelfDetaching=false;
+ g_suiteLastBcActive=SuiteBarCountActive();
+ g_suiteBcForceFull=false;
  SuiteResetIncrementalState();
  WorkbenchLoadExtension();
  int a=PA_Init(),b=BC_Init(),c=SE_Init();
  if(a!=INIT_SUCCEEDED || b!=INIT_SUCCEEDED || c!=INIT_SUCCEEDED)
  {PrintFormat("[WORKBENCH_INIT_FAILED] symbol=%s period=%s PA=%d BC=%d SE=%d error=%d",_Symbol,EnumToString(_Period),a,b,c,GetLastError());return INIT_FAILED;}
+ const string cidStr=IntegerToString(ChartID());
  const string prefixes[]={PA_prefix,BC_prefix,SE_prefix};const string roots[]={"TVST_PAIO_","TVST_BC_","TVST_SE_"};
- for(int i=0;i<3;i++)GlobalVariableSet("TVST.Workbench.Active."+IntegerToString(ChartID())+"."+IntegerToString(i),(double)StringToInteger(StringSubstr(prefixes[i],StringLen(roots[i]))));
+ long newIds[3]={0,0,0};
+ bool retiredPrev=false;
+ for(int i=0;i<3;i++)
+ {
+  newIds[i]=(long)StringToInteger(StringSubstr(prefixes[i],StringLen(roots[i])));
+  const string actKey="TVST.Workbench.Active."+cidStr+"."+IntegerToString(i);
+  if(GlobalVariableCheck(actKey))
+  {
+   const long prevAct=(long)GlobalVariableGet(actKey);
+   if(prevAct>0 && prevAct!=newIds[i])
+   {
+    ObjectsDeleteAll(0,roots[i]+IntegerToString(prevAct)+"_");
+    GlobalVariableSet("TVST.Workbench.Prev."+cidStr+"."+IntegerToString(i),(double)prevAct);
+    retiredPrev=true;
+   }
+  }
+  const string prevKey="TVST.Workbench.Prev."+cidStr+"."+IntegerToString(i);
+  if(GlobalVariableCheck(prevKey))
+  {
+   const long prevSaved=(long)GlobalVariableGet(prevKey);
+   if(prevSaved>0 && prevSaved!=newIds[i])
+   {
+    ObjectsDeleteAll(0,roots[i]+IntegerToString(prevSaved)+"_");
+    GlobalVariableSet(prevKey,0.0);
+    retiredPrev=true;
+   }
+  }
+  GlobalVariableSet(actKey,(double)newIds[i]);
+ }
+ long minNewId=newIds[0];if(newIds[1]<minNewId)minNewId=newIds[1];if(newIds[2]<minNewId)minNewId=newIds[2];
+ if(retiredPrev && minNewId>0)
+ {
+  GlobalVariableSet("TVST.Workbench.Retired."+cidStr,(double)minNewId);
+  GlobalVariableSet("TVST.Workbench.SweptOnce."+cidStr,1.0);
+ }
  IndicatorSetString(INDICATOR_SHORTNAME,TV_WORKBENCH_NAME);
  StudyBackgroundChanged();   // seed studyChartBg so the first timer tick never fires a false theme-change reload
  if(!EventSetMillisecondTimer(250))EventSetTimer(1); // fast orphan detach (<=250ms) + 1s study housekeeping
@@ -238,9 +294,36 @@ void OnTimer()
  const ulong now=GetTickCount64();
  if(now-g_workbenchLastHousekeepMs<950)return;
  g_workbenchLastHousekeepMs=now;
+ const bool bcNow=SuiteBarCountActive();
+ if(bcNow!=g_suiteLastBcActive)
+ {
+  g_suiteLastBcActive=bcNow;
+  if(!bcNow){BC_Deinit(REASON_REMOVE);ObjectsDeleteAll(0,BC_prefix);ArrayResize(g_suiteShadowBcCount,0);ChartRedraw();}
+  else{g_suiteBcForceFull=true;ChartRedraw();}
+ }
  StudyToastTick();PublishStudyLayers();if(StudyBackgroundChanged()){StudyRecolorBlendedBoxes();studyForceFull=true;ChartRedraw();}
 }
-void OnDeinit(const int reason){EventKillTimer();StudyToastClear();SuiteResetIncrementalState();PrintFormat("[STUDY_CACHE] commands=%I64u skipped=%I64u resumes=%I64u",studyCacheCommands,studyCacheSkips,g_suiteIncrementalResumes);PA_Deinit(reason);BC_Deinit(reason);SE_Deinit(reason);StudyReset();const long paId=StringToInteger(StringSubstr(PA_prefix,StringLen("TVST_PAIO_"))),seId=StringToInteger(StringSubstr(SE_prefix,StringLen("TVST_SE_")));const string markKey="TVST.Workbench.Retired."+IntegerToString(ChartID());const long prevMark=GlobalVariableCheck(markKey)?(long)GlobalVariableGet(markKey):-1;if(paId>0 && seId>=paId && (prevMark<0 || prevMark==paId))GlobalVariableSet(markKey,(double)(seId+1));}
+void OnDeinit(const int reason)
+{
+ EventKillTimer();StudyToastClear();SuiteResetIncrementalState();
+ PrintFormat("[STUDY_CACHE] commands=%I64u skipped=%I64u resumes=%I64u",studyCacheCommands,studyCacheSkips,g_suiteIncrementalResumes);
+ const string cidStr=IntegerToString(ChartID());
+ const string savedPa=PA_prefix,savedBc=BC_prefix,savedSe=SE_prefix;
+ PA_Deinit(reason);BC_Deinit(reason);SE_Deinit(reason);StudyReset();
+ if(savedPa!="")ObjectsDeleteAll(0,savedPa);
+ if(savedBc!="")ObjectsDeleteAll(0,savedBc);
+ if(savedSe!="")ObjectsDeleteAll(0,savedSe);
+ const long paId=StringToInteger(StringSubstr(savedPa,StringLen("TVST_PAIO_")));
+ const long bcId=StringToInteger(StringSubstr(savedBc,StringLen("TVST_BC_")));
+ const long seId=StringToInteger(StringSubstr(savedSe,StringLen("TVST_SE_")));
+ if(paId>0)GlobalVariableSet("TVST.Workbench.Prev."+cidStr+".0",(double)paId);
+ if(bcId>0)GlobalVariableSet("TVST.Workbench.Prev."+cidStr+".1",(double)bcId);
+ if(seId>0)GlobalVariableSet("TVST.Workbench.Prev."+cidStr+".2",(double)seId);
+ const string markKey="TVST.Workbench.Retired."+cidStr;
+ const long prevMark=GlobalVariableCheck(markKey)?(long)GlobalVariableGet(markKey):-1;
+ if(paId>0 && seId>=paId && (prevMark<0 || prevMark<=seId))
+  GlobalVariableSet(markKey,(double)(seId+1));
+}
 void EmptyModuleBuffer(double &buffer[],const int n,const int prev)
 {for(int i=prev>0 && prev<=n?MathMax(0,prev-1):0;i<n;i++)buffer[i]=EMPTY_VALUE;}
 int OnCalculate(const int n,const int prevCalculated,const datetime &time[],const double &open[],const double &high[],const double &low[],const double &close[],const long &tick_volume[],const long &volume[],const int &spread[])
@@ -273,7 +356,15 @@ int OnCalculate(const int n,const int prevCalculated,const datetime &time[],cons
  if(EnablePriceAction){if(PA_Calculate(n,prev,time,open,high,low,close,tick_volume,volume,spread)==0){studyForceReset=false;return 0;}}
  else{EmptyModuleBuffer(PA_ema,n,prev);EmptyModuleBuffer(PA_mtf,n,prev);EmptyModuleBuffer(PA_emaCalc,n,prev);}
  if(prev==0)PrintFormat("[WORKBENCH_CALC] price_action_us=%I64u",GetMicrosecondCount()-startUs);
- if(EnableBarCount)BC_Calculate(n,prev,time,open,high,low,close,tick_volume,volume,spread);else EmptyModuleBuffer(BC_count,n,prev);
+ const bool bcActive=SuiteBarCountActive();
+ if(bcActive!=g_suiteLastBcActive)
+ {
+  g_suiteLastBcActive=bcActive;
+  if(!bcActive){BC_Deinit(REASON_REMOVE);ObjectsDeleteAll(0,BC_prefix);ArrayResize(g_suiteShadowBcCount,0);}
+  else g_suiteBcForceFull=true;
+ }
+ if(bcActive){BC_Calculate(n,g_suiteBcForceFull?0:prev,time,open,high,low,close,tick_volume,volume,spread);g_suiteBcForceFull=false;}
+ else EmptyModuleBuffer(BC_count,n,prev);
  if(prev==0)PrintFormat("[WORKBENCH_CALC] bar_count_us=%I64u",GetMicrosecondCount()-startUs);
  if(EnableEntrySignals)SE_Calculate(n,prev,time,open,high,low,close,tick_volume,volume,spread);
  else{EmptyModuleBuffer(SE_ema,n,prev);EmptyModuleBuffer(SE_signals,n,prev);}

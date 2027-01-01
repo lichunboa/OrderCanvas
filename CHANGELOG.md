@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.0.1 — 2027-01-01
+- **Multi-Chart Zero-IPC `O(log N)` Drawing Sync & Idle Zero-RPC Engine**:
+  - Replaced linear object scans in `TVDrawingSyncScanLocalSlice` with `O(log N)` lexicographical prefix range-jumps across `#`, `autotrade `, `OC_`, `OCCAL_`, `OCSESS_`, `OrderCanvas.`, `TVP_`, `TVST_`, `TVTM_`, and owned prefixes (`< 1 ms` single-frame scan across `1,500+` EA and study objects), completely eliminating multi-chart `autotrade` IPC freezes.
+  - Added `O(1)` zero-RPC state caching to `SyncMainView()` across main and sub-charts, staggered idle `OnTimer` fallbacks (`15–35s` by `ChartID()`) while keeping `0ms` event-driven reactivity, and cached 5K Retina pan geometry (`g_panGeomCache`) for instant `0-RPC` drag starts.
+- **120ms Compact Real-Time Tabular Trading Dock (`0px` Jitter, `< 0.5ms/tick`)**:
+  - Replaced oversized fixed `minInt=6` (`+888888.88`) header and table reservations with compact digit-fitted monotonic tabular slots (`minInt=1..3`), eliminating the 7-character header whitespace gap (`Floating` -> `0.00` `<= 16px`), locking `0px` cent-tick jitter without re-uploading the dock bitmap (`< 0.5 ms/tick`), and removing permanent HiDPI session auto-latch throttles to restore continuous `120–150 ms` live quote streaming.
+  - Guarded `RefreshDockHistory()` with an `O(1)` `HistoryDealsTotal` / `HistoryOrdersTotal` / `OnTradeTransaction` dirty gate so live quote ticks perform zero redundant deal-history sweeps.
+- **TradingView-Style Compact Top-Right Ticket, Unified 4-Order-Mode Lifecycle & `0px` Panel Drag**:
+  - Unified Market, Limit, Stop, and Stop-Limit draft lifecycles (clean draft graduation upon fill, `Esc` draft dismissal, pending-order ticket takeover isolation, and fixed-price pending seeding without forced relative offsets).
+  - Locked `0px` panel drag synchronization, bound `TOAST_CANVAS` globally on foreground `OBJ_BITMAP_LABEL` layers with 12-locale zero-truncation fit, defaulted fresh chart attaches to `ShowATR14 = false` (clean single-pane attach), and mirrored shared per-symbol calendar feeds across sub-charts with zero extra worker threads.
+- **Expanded AI Review Expectancy `E` Card, 7-Column Symbol Breakdown & Pure UTC License Days-Left**:
+  - Upgraded the **AI Review** tab with a 4th Bento KPI card (**Expectancy `E`** equation breakdown), a 7-column aligned per-symbol performance table, a unified `0px` filter bar, and direct `Settings -> AI Review` execution closure.
+  - Unified `TVLicenseDaysLeft()` and `TVLicenseToday()` onto pure UTC calendar-day arithmetic (`TimeGMT() / 86400`) with automatic UTC midnight badge refresh, matching Web Account Center and Desktop Hub 1:1.
+- **Unified macOS & Windows Desktop Hub (`v4.8.1`) & Plugin-Only OTA**:
+  - Promoted `OrderCanvas Hub.app` (macOS) and `OrderCanvas-Installer.exe` (Windows) to `v4.8.1` alongside `OrderCanvas v3.0.1`: decoupled **Plugin-Only OTA** hot-updates (updating `.ex5` / `.ex4` in seconds without redownloading the full Hub installer), unified three-site membership SSOT without hardcoded internal plan overrides, hardened Windows mutex recovery, added `O(1)` terminal topology watching, and automated NTFS `.old.*` residual cleanup.
+
 ## 3.0.0 — 2026-12-23
 - **Built-in AI Review Workbench & 2x HD Share Poster**:
   - Added a dedicated **AI Review** dock tab with automatic manual-vs-EA attribution isolation (`TVTradeJournalSpool` isolates discretionary trades from external EA magic numbers), structured 3-part diagnosis (*What worked / Costly actions / Next-day discipline*), and per-trade rows that jump straight to the exact execution candle on click.

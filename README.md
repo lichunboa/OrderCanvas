@@ -3,421 +3,169 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark-transparent-6x.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo-light-transparent-6x.png">
-  <img src="assets/brand/logo-light-transparent-6x.png" alt="OrderCanvas for MT5 & MT4" width="320">
+  <img src="assets/brand/logo-light-transparent-6x.png" alt="OrderCanvas — Native Visual Order Execution, R:R Position Sizing & Bar Replay for MT5 & MT4" width="320">
 </picture>
 
-# OrderCanvas — MT5 & MT4 Visual Trading Panel
+# OrderCanvas — Native Visual Order Execution, R:R Position Sizing & Bar Replay for MT5 & MT4
 
-**A visual trading panel and manual trade manager for MetaTrader 5 (MT5) and MetaTrader 4 (MT4).**
+**Visual On-Chart Order Execution, Long/Short R:R Position Sizing, OHLC Candle Magnet & Single-Chart Bar Replay — Natively Inside MetaTrader 5 (MT5) & MetaTrader 4 (MT4) on Windows & macOS**  
+*Zero DLL · Zero Webhook Latency · True Net Break-Even · Built-In AI Trade Review & Keyless Claude / Cursor / Codex MCP*
 
-Plan chart-based orders using draggable Entry, Stop Loss (SL) and Take Profit (TP) draft lines; calculate risk-based lot size from the stop distance; manage break-even and partial closes on position lines; and review trading performance, equity and drawdown in the same chart workspace. Optional one-click execution is separate from the normal order-preview workflow. OrderCanvas also includes an open-source price-action workbench.
-
-[![Release](https://img.shields.io/github/v/release/lichunboa/OrderCanvas?label=release)](https://github.com/lichunboa/OrderCanvas/releases/latest)
+[![Release](https://img.shields.io/github/v/release/lichunboa/OrderCanvas?label=release&color=2563eb)](https://github.com/lichunboa/OrderCanvas/releases/latest)
 ![Platform](https://img.shields.io/badge/MetaTrader-5%20%26%204-1f6feb)
-![OS](https://img.shields.io/badge/Windows%20%7C%20macOS-supported-555)
-![No DLL](https://img.shields.io/badge/DLL-none-2ea44f)
-[![Workbench](https://img.shields.io/badge/workbench-MPL--2.0-orange)](TVStudySuite)
+![Engine](https://img.shields.io/badge/Visual%20Execution-Native%20MQL-10b981)
+![OS](https://img.shields.io/badge/Windows%20%7C%20macOS%20Retina-supported-475569)
+![No DLL](https://img.shields.io/badge/DLL%20%2F%20Webhook-none-2ea44f)
+![MCP](https://img.shields.io/badge/AI%20Review-Claude%20%7C%20Cursor%20%7C%20Codex%20MCP-7c3aed)
+[![Workbench](https://img.shields.io/badge/Price%20Action%20Suite-MPL--2.0-f97316)](TVStudySuite)
 
-**English** · [中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md)
 
-[Official website](https://getordercanvas.com/oc/shop?lang=en) · [YouTube Full Guide](https://youtu.be/rU0l1XlXNdo) · [MQL5 Market](https://www.mql5.com/en/market/product/201771) · [Download](https://github.com/lichunboa/OrderCanvas/releases/latest) · [**User guide**](docs/USER_GUIDE.md) · [AI Review & MCP](docs/AI_REVIEW_SKILLS.md) · [Install guide](docs/INSTALL.md) · [All features](docs/FEATURES.md) · [Changelog](CHANGELOG.md) · [Telegram](https://t.me/OrderCanvasbot)
+[Official Website](https://getordercanvas.com/oc/shop?lang=en) · [Download `v3.0.1`](https://github.com/lichunboa/OrderCanvas/releases/latest) · [YouTube Full Guide](https://youtu.be/rU0l1XlXNdo) · [MQL5 Market (MT5)](https://www.mql5.com/en/market/product/201771) · [MQL5 Market (MT4)](https://www.mql5.com/en/market/product/207681) · [**User Guide**](docs/USER_GUIDE.md) · [AI Review & MCP](docs/AI_REVIEW_SKILLS.md) · [Install Guide](docs/INSTALL.md) · [All Features](docs/FEATURES.md) · [Changelog](CHANGELOG.md) · [Telegram](https://t.me/OrderCanvasbot)
 
 </div>
 
-![OrderCanvas 3.0.0: Drag-Line 0px Risk Sizing, Net Break-Even, Historical Bar Replay, Built-In AI Review Workbench, 2x HD Share Poster & Unified Mac/Win Hub](images/2.2.5/mql5-en/01-risk-sizing-drag-stop.gif)
+![OrderCanvas v3.0.1 — Visual Green/Red R:R Drag-Line Auto Lot Sizing, Compact Top-Right Ticket & 120ms Real-Time Bottom Trading Dock Inside MT5 & MT4](images/3.0.1/01-hero-v301-rr-ticket-dock.png)
 
-## Version 3.0.0 (Built-In AI Review & 2x HD Share Poster, Unified Mac + Win Hub `v4.8.0` LAN MCP, `93x` Faster Higher-TF Drag, Minimalist 9-Group `ⓘ` Settings, 8-Step Guide, 12 Languages & `0.97s` Clean Unload)
+> **Stop juggling TradingView in one window and a clunky MetaTrader F9 dialog (or lagging webhook bridge) in another.**  
+> **OrderCanvas `v3.0.1`** brings the visual **Long / Short R:R Position Tool**, **Drag-to-Size Risk Calculator (`Risk %` / `Fixed Cash`)**, **Half-Candle `⊕` OHLC Magnet**, **Staged Partial-Exit Capsules**, **Commission + Swap Net Break-Even**, **Single-Chart Intraday Bar Replay**, and **AI Price Action Trade Review** directly onto your live **MT5 & MT4** broker chart — compiled in **100% pure native MQL** with **zero DLLs** and **zero bridge delay**.
 
-- **Built-in AI Review workbench & 2x HD Share Poster**: automatically isolates external EA orders to attribute manual trades only (`TVTradeJournalSpool`), generates a structured 3-part diagnosis (*What worked / Costly actions / Next-day discipline*), jumps straight to the exact K-line when clicking any trade row, exports UTF-8 Markdown (`.md`), and renders a 2x HD Obsidian **Share** poster with full **Hide $** privacy masking across both KPI metrics and review prose.
-- **Unified macOS & Windows Desktop Hub (`v4.8.0`) with bidirectional LAN MCP + custom models**: scan QR or copy config to connect **Claude, Cursor, or Codex** keyless over local LAN/stdio MCP—including `publish_ai_review` to write reviews straight back into the MT5/MT4 panel—or configure DeepSeek / OpenAI / Gemini / compatible endpoints with single-click canonical price-action `.md` template export/import (licensed edition also supports optional daily scheduled price-action analysis sync).
-- **Minimalist 9-group Workbench Settings (`ⓘ` hover guides) + 8-step first-run guide + 12 UI languages**: reorganized Settings into 9 focused groups with hover `ⓘ` bubble examples, expanded the interactive onboarding guide to 8 steps, and supported **12 UI languages across core panel, toolbar, and settings controls (with full English & Chinese tactical prose)** (`ZH-CN`, `ZH-TW`, `EN`, `JA`, `KO`, `ES`, `PT`, `RU`, `DE`, `FR`, `TR`, `VI`).
-- **Higher-TF (`D1/W1/MN1`) `93x` drag speedup & core engine polish**: `93x` faster `TVStudySuite` hot path (`10.1ms -> 69.9μs`), zero idle `FlushRender` redraws on macOS Wine, `MN1` new-bar boundary anti-snap-back, `0.97s` zero-residual clean EA unload, `0px` real-time green/red R:R zone tracking while dragging SL/TP or scaling the Y-axis, default leftmost `50%` chart shift on load freeing right-side Y-axis pan space, overnight sleep/reconnect anti-jump guard, and smooth macOS Wine 4K Retina rendering. Full details in the [changelog](CHANGELOG.md).
+## Why Traders Switch to OrderCanvas
 
-## Version 2.2.5 (Staged Exit Capsules & Half-Candle `⊕` Magnet, Millisecond Tick MAE & Equity Risk Needles, Native 2x PNG Share Poster & Hub v4.6.1)
+| Workflow / Capability | Raw MT5 / MT4 | TradingView + Webhook Bridge | **OrderCanvas `v3.0.1` (Native MT5 & MT4)** |
+|---|---|---|---|
+| **Visual Long / Short R:R Position Tool & Auto Lot Sizing** | Manual F9 popup + external lot calculator | Visual R:R box, **does not auto-calculate broker MT5/MT4 lots** | **Green/Red R:R zones on chart (`0px` lag)**; dragging SL recalculates exact broker lots live (`Risk %`, `Fixed Cash`, `% Equity`, `Margin`, `Lots`) |
+| **Execution Path & Bridge Reliability** | Native socket, slow manual entry | `300–1,500 ms` webhook hop, dropped alerts, Pine repainting & CFD feed spread mismatch | **Direct native MT5/MT4 execution (`0 ms` bridge latency, `0` dropped webhooks)** using your broker's real Bid/Ask & Tick Size |
+| **Bridge & Replay Subscription Overhead** | `0 USD` | Separate charting tier + webhook bridge subscription | **Zero bridge fees** · Free in Strategy Tester · 30-Day Free Trial · One-time Lifetime option (`46.9 USD`) |
+| **Half-Candle `⊕` OHLC Magnet** | None | Basic weak magnet | **Inline `⊕` on every SL/TP capsule**: left half snaps **High/Low**, right half snaps **Open/Close** (`Shift` for free price) |
+| **Partial Take-Profit & Per-Trade Trailing** | Manual right-click close | Complex alert scripts | **Drag out `25% / 40% / 50% / 75%` staged capsules** with right-axis tags + per-trade **`🛡` Shield** (`ATR`, `EMA20`, `Fixed-R`, `Step-R`) |
+| **True Post-Cost Net Break-Even** | Mental math (ignores fees & swap) | Unaware of real broker swap/commission | **Consolidated purple Net Break-Even line** factoring round-turn commission + accumulated swap; **1-click green Lock** |
+| **Intraday Historical Bar Replay** | Strategy Tester resets workspace | Intraday M1/M5 Bar Replay locked behind paid tiers | **Single-chart in-place Bar Replay**: `✂` Scissors cut, **9 speeds** (`1 tick` to `5m`), isolated virtual account |
+| **Multi-Chart Drawing Sync (`1,500+` Objects)** | No native cross-chart sync | Paid multi-chart layout tiers | **`O(log N)` Zero-IPC prefix range-jump (`< 1 ms`)** across 8 tiled MT5 layouts — zero freeze even alongside heavy `autotrade` EAs |
+| **Real-Time Bottom Trading Dock** | Clunky Toolbox, no R or MAE | Separate broker panel | **120ms compact tabular dock** (`0px` cent jitter, `< 0.5 ms/tick`), Planned `R`, millisecond-tick **MAE needles**, 1-click K-line locate |
+| **AI Trade Review, MCP & `2x` Share Poster** | Manual Excel / screenshot paste | Third-party trade journal subscription | **Built-in AI Review** (auto Manual-vs-EA isolation, **Expectancy `E` 4-card KPI**, 7-col symbol table), **keyless Claude / Cursor / Codex MCP**, & **`2x` HD Obsidian `Hide $` Poster** |
+| **Prop-Firm Safety, DLLs & macOS Retina** | Safe, poor Retina UI scaling | External bridge IPs flagged by some prop firms | **100% pure MQL5/MQL4 (`0` DLLs)**, `0.97s` zero-residue unload, DPI-native on **Windows & macOS Wine/CrossOver 4K/5K Retina** |
 
-- **Staged percentage TP / SL capsules & directional half-candle `⊕` OHLC magnet**: staged partial exits render as full `PaintChipSkin` capsules with live right-axis markers, 1-click left-half High/Low vs. right-half Open/Close candle snapping (`Shift` bypass), and `25% / 40% / 50% / 75%` + target-cash price solving.
-- **Millisecond-tick & scale-in volume MAE + flat History / Analysis controls**: true in-trade adverse excursion integrated across millisecond ticks and in-flight volume segments, toggleable Equity MAE risk needles, single-layer calendar & symbol filters, and 1-click **Hide $** (`%` and `R` multiples).
-- **Instant in-chart 2x HD PNG Share Poster & Desktop Hub `v4.6.1`**: pure-MQL lossless PNG + QR report poster copied straight to your clipboard, smooth top `▼` chart-shift rail (`10%..50%`), and Desktop Hub `v4.6.1` with per-item Uninstall and 1-QR LAN MCP. Full details in the [changelog](CHANGELOG.md).
+## See OrderCanvas `v3.0.1` in Action
 
-### See it work (v2.2.5)
+### 1. Visual Long/Short R:R Drag-Line Risk Sizing & Compact Top-Right Ticket
+Click **Buy** or **Sell** to project dashed **Entry, Stop Loss, and Take Profit** draft lines on the chart — **nothing is sent to your broker until you confirm** (unless you explicitly toggle *1-Click Trading*). Drag your Stop Loss across candles while green/red R:R shading tracks at **`0px` lag** and lot size updates live for your exact `Risk %` or `Fixed Cash` budget across **Market, Limit, Stop, and Stop-Limit** modes.
 
-**Drag-line fixed-risk lot sizing & 4 order types** — drag Stop Loss to auto-size lots across Market, Limit, Stop, and Stop Limit drafts:
+![Visual R:R Drag-Line Risk Sizing & Unified 4-Mode Order Ticket](images/3.0.1/mql5-en/01-risk-sizing-drag-stop.gif)
 
-![Drag-Line Auto Risk Sizing & 4 Order Types](images/2.2.5/mql5-en/01-risk-sizing-drag-stop.gif)
+### 2. Half-Candle `⊕` OHLC Magnet, Staged Exit Capsules & True Net Break-Even
+Every SL/TP capsule carries an inline **`⊕`** magnet button right beside `×`: touch the **left half** of any candle to snap **High / Low**, or the **right half** to snap **Open / Close** (hold `Shift` to place freely). Stack multiple entries and OrderCanvas automatically plots their **consolidated purple Net Break-Even line** (including round-turn commission and swap); lock `+0.00` net break-even in one click or drag out up to 3 **staged partial-exit capsules (`25% / 40% / 50% / 75%`)** with live right-axis price tags.
 
-**True net break-even (commission + swap) & multi-order protection** — consolidated purple net break-even line and 1-click BE lock across stacked entries:
+<p align="center">
+  <img src="images/3.0.1/02-candle-magnet-staged-be.png" alt="Half-Candle OHLC Magnet, Staged Exits & Net Break-Even" width="49%">
+  <img src="images/3.0.1/mql5-en/02-break-even-staged-exits.gif" alt="Net Break-Even & Staged Exits Animated Loop" width="49%">
+</p>
 
-![True Net Break-Even & Multi-Order Protection](images/2.2.5/mql5-en/02-break-even-staged-exits.gif)
+### 3. `120ms` Real-Time Compact Bottom Trading Dock (`0px` Jitter · `< 0.5ms/tick`)
+Redesigned in `v3.0.1` with **compact digit-fitted monotonic tabular slots** — eliminating legacy 7-character header whitespace gaps (`Floating` to `0.00` stays `<= 16px` tight) while guaranteeing **`0px` column jitter** and **zero full-bitmap re-uploads** during rapid 4K/5K quote ticks. Manage panel, manual/mobile (`Magic 0`), and external EA orders in one place without ever allowing auto-protection rules to touch external EA trades.
 
-**Single-chart historical bar replay & virtual execution** — jump to any historical date in place, step bars across 9 speeds, and trade with virtual risk sizing:
+![OrderCanvas v3.0.1 Compact Real-Time Bottom Trading Dock](images/3.0.1/03-compact-realtime-dock-v301.png)
 
-![Single-Chart Historical Bar Replay & Virtual Execution](images/2.2.5/mql5-en/04-in-chart-replay-mae.gif)
+### 4. Single-Chart Historical Bar Replay (`✂` Scissors Cut · 9 Speeds · Virtual Account)
+Practice price action on `XAUUSD`, `NAS100`, `US500`, `EURUSD`, or `BTCUSD` right inside your active chart. Slice back to any historical bar with the **`✂` Scissors** tool, step or stream across **9 playback speeds** (`1 tick`, `1s`, `1m`, `5m`), and execute virtual orders, staged partial closes, and net break-even locks on an **isolated simulated account** — your real balance is never touched.
 
-**Click-to-locate trade history, MAE risk needles, Hide-$ privacy & 2x HD report card** — click any closed History row to jump directly to its exact K-line on chart, expand Analysis for amber MAE risk needles & Hidden $ privacy mode, and share a 2x HD report card:
+<p align="center">
+  <img src="images/3.0.1/04-in-chart-bar-replay.png" alt="Single-Chart Historical Bar Replay" width="49%">
+  <img src="images/3.0.1/mql5-en/03-in-chart-replay-virtual-trade.gif" alt="In-Chart Bar Replay Virtual Execution GIF" width="49%">
+</p>
 
-![Click-to-Locate Trade History, MAE Risk Needles, Hide-$ Privacy & 2x HD Report Card](images/2.2.5/mql5-en/05-history-locate-analytics-mae.gif)
+### 5. Built-In AI Price Action Review, Keyless MCP & `2x` HD Obsidian Share Poster
+The **AI Review** dock tab automatically isolates external EA deals so only your **manual discretionary trades** are evaluated. Upgraded in `v3.0.1` with a **4th Bento KPI card (`Expectancy E` mathematical equation)** and a **7-column per-symbol breakdown table**, it delivers a 3-part tactical diagnosis (*What Worked Well / Core Losing Actions / Next-Session Discipline*), jumps straight to any trade's exact K-line on click, connects **keyless via LAN/stdio MCP** to **Claude, Cursor, or Codex** (`publish_ai_review` writes straight back to the panel), and exports a **`2x` HD Obsidian Share Poster** with full-text **`Hide $`** privacy redaction (`%` and `R` multiples only) or UTF-8 `.md`.
 
-**1-click Price Action studies, synced 2nd-chart layouts & fast hotkeys** — toggle Clean Candles / EMA20 / H1-L2 / ATR14 in 1 click, launch synchronized multi-timeframe charts, and execute with hotkeys:
+<p align="center">
+  <img src="images/3.0.1/05-ai-review-poster-v301.png" alt="AI Review Expectancy E, 7-Col Symbol Table & 2x Obsidian Share Poster" width="49%">
+  <img src="images/3.0.1/mql5-en/06-ai-review-locate-share-poster.gif" alt="AI Review Click-to-Locate & Hide-$ 2x Share Poster GIF" width="49%">
+</p>
 
-![1-Click Chart Templates, Price Action Studies, Multi-Chart Layouts & Hotkeys](images/2.2.5/mql5-en/07-pa-studies-dual-chart.gif)
+### 6. Open-Source `MPL-2.0` Price Action Workbench & `O(log N)` Zero-IPC Multi-Chart Sync
+Apply the built-in **TVStudySuite** (`MPL-2.0`) Price Action template in one click: **EMA 20**, higher-TF EMA, prior-day High/Low/Close, measuring & exhaustion gaps, `ii / ioi` inside/outside bars, **`09:30 ET` RTH Bar Count (`B1–B81`)**, **`H1 / H2 / L1 / L2`** second-entry signals, and **`US 23/5`** session & native economic calendar markers. Tile up to **8 multi-timeframe charts** with **`O(log N)` lexicographical prefix range-jump drawing sync (`< 1 ms` across `1,500+` `autotrade` & study objects)** and `0-RPC` idle frame caching.
 
-## Version 2.2.4 (100k-Bar Ring-Buffer Viewport Anti-Jump Guard, Order-Line Minimal Mode & Multi-Order 4K Retina Fluency)
+<p align="center">
+  <img src="images/3.0.1/06-pa-workbench-multichart.png" alt="MPL-2.0 Price Action Workbench & O(log N) Multi-Chart Sync" width="49%">
+  <img src="images/3.0.1/mql5-en/05-pa-studies-templates-workbench.gif" alt="Price Action Workbench, 9-Group Live Preview Settings & Hotkeys GIF" width="49%">
+</p>
 
-- **100,000-bar ring-buffer viewport anti-jump fix & readback self-healing guard**: `FollowNewBars` now anchors exclusively to `CHART_END` instead of relative `CHART_CURRENT_POS` shifts, paired with `TVSafeNavigateKeepNearBar` post-navigation readback self-healing across zoom, pan release, native drawing yield, and wheel pan on both MT5 and MT4 so full 100k-bar charts never jump back to `CHART_BEGIN`.
-- **Order-line `Minimal mode` & per-icon hover micro-interactions**: uncollapsed order-line capsules stay clean by default (no `M·` prefix on manual `Magic=0` trades) with an optional `Settings -> Order lines -> Minimal mode` toggle, dedicated icon/text cell widths, and crisp per-action hover highlights + 1-line tooltips.
-- **Multi-order & Mac Wine 4K Retina fluency**: adaptive `CCanvas` / GDI rasterization coalescing for smooth multi-order updates on 4K Retina & low-spec systems, plus strict SemVer anti-downgrade guards in Desktop Hub. Full details in the [changelog](CHANGELOG.md).
+### 7. Unified macOS & Windows Desktop Hub `v4.8.1` (Plugin-Only OTA & QR LAN MCP)
+Install, update, or cleanly uninstall OrderCanvas across every MT5 & MT4 terminal on Windows (`OrderCanvas-Installer.exe`) and macOS Wine/CrossOver (`OrderCanvas Hub.app`) in one click — featuring **Plugin-Only OTA** hot-updates, pure UTC membership seat sync, and 1-scan QR MCP setup for Claude, Cursor, and Codex.
 
-## Version 2.1.9 (On-Line `⊕` SL/TP Capsule Candle Magnet, US `23/5` & RTH `B1–B81` Lock, Ultra-Low-Latency Retina Engine)
+![Unified macOS & Windows OrderCanvas Desktop Hub v4.8.1](images/3.0.1/07-desktop-hub-v481.png)
 
-- **Direct on-line `⊕` OHLC candle magnet on SL / TP capsules & unified `Candle magnet` toggle**: draft, pending, and live SL/TP capsules now include an anti-aliased `⊕` crosshair button right beside `×` (`[ 0.02 | -25.00 USD | ⊕ | × ]`) so you can snap to candle High/Low (left half) or Open/Close (right half) in 1 click without opening a modal (`Shift` for free placement); passive drag-snap and explicit `⊕` snapping are cleanly unified under `Settings -> Order lines -> Candle magnet`.
-- **US `23/5` all-session trading schedule & `09:30 ET` RTH `B1–B81` lock**: upgraded sessions and Price Action bar counting for US `23/5` extended-hours trading (`21:00 ET` Sunday open, Mon–Thu `20:00–21:00 ET` clearing break) with RTH Bar Count (`B1–B78` cash / `B1–B81` futures) anchored strictly to the `09:30 ET` opening bell and selectable `Auto / FX 08-17 / US RTH / US 23/5` modes.
-- **Ultra-low-latency macOS Retina engine (`< 600ms` init), deterministic Z-order & MT4 template**: eliminated macOS Wine Retina `OnTimer` freezes, unified visual Z-order layers across ticket, Settings, `LOTS` input labels, and order lines, added busy-state toast guards, and included a dedicated `OrderCanvas-MT4.tpl` template alongside `OrderCanvas.tpl`. Full details in the [changelog](CHANGELOG.md).
+## What's New in `v3.0.1` + Desktop Hub `v4.8.1` (2027-01-01)
 
-<details><summary>2.1.9 new screenshots · On-line ⊕ SL/TP capsule snap, Candle magnet Settings & US 23/5 RTH B1–B81</summary>
+- **Zero-IPC `O(log N)` Multi-Chart Drawing Sync & Idle Zero-RPC Engine**: `O(log N)` lexicographical prefix range-jump skips `#`, `autotrade `, `OC_`, `TVST_`, and `TVTM_` ranges in **`< 1 ms`** (`<= 47` reads across `1,500+` objects), paired with `O(1)` zero-RPC `SyncMainView()` caching and staggered `15–35s` idle checks (`0ms` event reactivity).
+- **Compact `120ms` Real-Time Tabular Dock (`0px` Jitter)**: digit-fitted monotonic header and column slots eliminate the 7-character header whitespace gap (`Floating -> 0.00 <= 16px`), hold `0px` cent jitter at `< 0.5 ms/tick` without dock bitmap re-uploads, and add an `O(1)` deal-count dirty gate on history refreshes.
+- **Compact Top-Right Ticket, Unified 4-Mode Lifecycle & `0px` Panel Drag**: clean draft graduation on fill, `Esc` dismiss, pending takeover hotkey isolation, `0px` lockstep panel drag, global `TOAST_CANVAS` foreground binding across 12 UI languages, default single-pane attach (`ShowATR14 = false`), and shared subchart calendar feeds.
+- **AI Review Expectancy `E` 4th Card, 7-Column Symbol Table & Pure UTC Days-Left**: expanded Expectancy `E` equation card, 7-column symbol breakdown, unified `0px` filter bar, direct `Settings -> AI Review` run closure, and pure UTC calendar-day license expiry parity (`TimeGMT() / 86400`).
+- **Desktop Hub `v4.8.1` (`macOS` & `Windows`)**: decoupled **Plugin-Only OTA** hot-updates, unified three-site DB entitlement SSOT, Windows mutex self-healing, `O(1)` terminal topology watch, and automatic NTFS `.old.*` cleanup. Full details in [CHANGELOG.md](CHANGELOG.md).
 
-![On-line ⊕ crosshair on SL/TP capsules: candle left half snaps High/Low, right half Open/Close](images/2.1.9/capsule-pick-left.png)
+<details>
+<summary><strong>Previous Release Highlights (v3.0.0, v2.2.5 – v1.13.0) — Click to expand</strong></summary>
 
-![Settings — Order lines: unified Candle magnet toggle with clear examples](images/2.1.9/settings-candle-magnet.png)
-
-![US 23/5 extended session & 09:30 ET RTH B1–B81 Bar Count lock](images/2.1.9/us235-rth-bc.png)
-
-![Focused Stop Loss card synced 1:1 with on-line ⊕ candle snap](images/2.1.9/line-editor.png)
-
-</details>
-
-## Version 2.1.8 (Focused Obsidian Popovers, Per-Position Shield, 1:1 Compact Ticket, 10x Faster Switching & Share Poster)
-
-- **Focused Obsidian popovers, per-position Shield (`🛡`) & vector Crosshair (`⊕`) OHLC snap**: clicking SL, TP, position size or a pending order opens a dedicated rounded card with an anti-aliased `⊕` crosshair icon and gentle OHLC candle snap (`Shift` for free placement), holding steady without bouncing across async broker confirmations; every position line includes a `🛡` shield (`Global Rules | This Trade`) with inline global rule editing, closed-bar EMA trailing and `Step-R` profit locks.
-- **1:1 Compact ticket symmetry, cross-source Magic safety & exact Tick Size alignment**: Collapsed and Expanded tickets share 1:1 quote boxes, font sizes and state logic across all 12 UI languages (including Traditional Chinese); external EA pending orders are shielded from Magic replacement during resize/reverse, all prices align to the symbol's exact `Tick Size`, and continuous self-healing keeps every visible right-side order capsule paired with its full-chart horizontal line.
-- **`10x` faster chart switching, `< 10ms` hotkey lines, Replay `✂` bar cutter & Analysis Share Poster**: timeframe and multi-chart switches complete in `< 400ms`; `B / S` hotkeys project solid true-color order lines in `< 10ms`; Replay adds an interactive `✂` bar cutter and `< 1s` in-place date jumps; History and Analysis track Planned `R` discipline with built-in `Hide $ / Copy / Save report` (PNG poster + HTML/CSV debrief). Full details in the [changelog](CHANGELOG.md).
-
-### See it work (v2.1.8)
-
-**Nothing is sent until you press the button** — pick a side, adjust the R:R draft lines and `🕒` time-in-force on the line, then send:
-
-![Pick Buy Limit, adjust take-profit and stop-loss drafts and expiry, then submit](images/2.1.8/draft-adjust-send.gif)
-
-**Size from the stop & 1:1 Compact toggle** — keep risk fixed at 40 USD as the stop distance changes, and fold into the 1:1 Compact ticket anytime:
-
-![Fixed-risk lot sizing across stop distances and 1:1 Compact ticket toggle](images/2.1.8/risk-sizing-drag-stop.gif)
-
-**Per-position Shield (`🛡`) & Break-even with costs (`🔒`)** — customize or edit global protection inline, or lock in break-even covering commission and swap in one click:
-
-![Per-position Protection shield and one-click break-even lock](images/2.1.8/break-even-with-costs.gif)
-
-**Reference TP / SL & focused `⊕` crosshair snap** — keep a gray reference stop for sizing, seed or promote it in one click, and snap precisely to candle O/H/L/C:
-
-![Gray reference brackets and focused Stop Loss card with crosshair OHLC snap](images/2.1.8/gray-ref-enable.gif)
-
-**Instant live preview & Analysis Share Poster** — preview Light / Dark themes, `2×2` Automation Bento cards, Planned `R` history and privacy-masked (`Hide $`) performance reports:
-
-![Settings live preview tour, clean Light Mode and Analysis Share Poster](images/2.1.8/settings-tour-live-preview.gif)
-
-<details><summary>2.1.8 screenshots · MT5 & MT4, per-position Shield, Crosshair OHLC snap, clean Light Mode & R-discipline Analysis</summary>
-
-![Active R:R draft zones, margin readout, split Auto-Protection pills and All-sources dock](images/2.1.8/overview-workspace.png)
-
-![Per-position Protection shield: Global Rules | This Trade with EMA20 & Step-R trailing](images/2.1.8/chip-protection.png)
-
-![Focused Stop Loss card with vector crosshair Pick on chart and ATR presets](images/2.1.8/line-editor.png)
-
-![Clean Light Mode with 1:1 Compact ticket and blended Price Action gap zones](images/2.1.8/workbench-live-light.png)
-
-![Replay player bar and History tab with Planned R discipline badges](images/2.1.8/history-source-sltp.png)
-
-![Analysis tab with rising equity curve, win/loss ratio and Hide $ / Save report controls](images/2.1.8/analysis.png)
-
-![OrderCanvas 2.1.8 running natively on MetaTrader 4 with active R:R zones and order lines](images/2.1.8/mt4-workspace.png)
+- **`v3.0.0` (2026-12-23)**: Introduced the built-in **AI Review** workbench (automatic manual-vs-EA attribution isolation & 1-click K-line locate), `2x` HD Obsidian **Share** poster with full-text `Hide $` privacy redaction & `.md` export, unified macOS & Windows Desktop Hub `v4.8.0` with bidirectional LAN/stdio MCP (`publish_ai_review`), `93x` faster `D1/W1/MN1` `TVStudySuite` hot path (`10.1ms -> 69.9μs`), 9-group `ⓘ` Bento Settings, 8-step interactive guide, 12 UI languages, and `0.97s` zero-residual clean unload.
+- **`v2.2.5` (2026-12-19)**: Staged partial-exit capsules (`25% / 40% / 50% / 75%`) with live right-axis tags, directional half-candle `⊕` OHLC magnet, millisecond-tick scale-in **MAE** & Equity risk needles, `Hide $` privacy mode, and in-chart `2x` HD Trade Report Card.
+- **`v2.2.4` (2026-12-14)**: Eliminated `100,000`-bar ring-buffer `CHART_BEGIN` viewport jumps via deterministic `CHART_END` anchoring + `TVSafeNavigateKeepNearBar` readback self-healing, added Order-line `Minimal mode`, and accelerated 4K Retina multi-order rendering.
+- **`v2.1.9` (2026-12-07)**: Added inline `⊕` OHLC candle magnet directly on SL/TP capsules, `US 23/5` extended trading schedule with `09:30 ET` RTH `B1–B81` bar-count lock, `< 600ms` macOS Retina cold start, and dedicated `OrderCanvas-MT4.tpl`.
+- **`v2.1.8` (2026-12-02)**: Focused single-purpose Obsidian popovers, per-position `🛡` Protection Shield (`Global Rules | This Trade`), 1:1 Compact ticket symmetry, `< 400ms` timeframe/layout switching, and `< 10ms` `B / S` hotkey line projection.
+- **`v1.16.0 – v1.18.1`**: Unified MT5 (`.ex5`) & MT4 (`.ex4`) dual-platform delivery in a single installer sharing 2 license seats, closed-bar EMA / Step-R trailing, Planned `R` discipline badges, and Order-line `🕒` Time-in-Force.
+- **`v1.13.0 – v1.15.3`**: Single-chart Historical Bar Replay with simulated broker ledger, 2-column Bento Settings with instant live chart preview, 3-state gray reference TP/SL lines, and consolidated multi-position Net Break-Even cost line.
+- See the complete version history in [**CHANGELOG.md**](CHANGELOG.md).
 
 </details>
 
-## Version 1.16.0 (MT5 & MT4 Unified Release)
+## Quick Start (3 Steps · Under 60 Seconds)
 
-- **MetaTrader 4 & MetaTrader 5 in one package**: `OrderCanvas-Installer.exe` and `OrderCanvas.zip` now ship both `OrderCanvas.ex5` and `OrderCanvas.ex4` on Windows and macOS, sharing the same online activation and 2-account license seats.
-- **Smooth wheel zoom, symbol-switch stability & 100-trade speed**: Settings wheel scrolling, K-line horizontal wheel zoom and bottom time-scale vertical wheel zoom work smoothly across Windows and Mac / Wine; rapid symbol switches no longer stall the chart, ~100-trade redraws take just `13–17 ms`, and gray reference TP / SL lines persist across timeframe/symbol switches and restarts. Full details in the [changelog](CHANGELOG.md).
+1. **Download Desktop Hub `v4.8.1`** from [GitHub Releases](https://github.com/lichunboa/OrderCanvas/releases/latest) or the [Official Website](https://getordercanvas.com/oc/shop?lang=en): run **`OrderCanvas-Installer.exe`** on Windows or open **`OrderCanvas Hub.app`** on macOS for automatic MT5 & MT4 detection and 1-click installation (or unzip `OrderCanvas-3.0.1.zip` and run `Install.bat` / `bash Install-Mac.command`).
+2. Refresh **Navigator** in MetaTrader 5 or MetaTrader 4, drag **OrderCanvas** onto any chart, and enable **Algo Trading / AutoTrading** — your existing chart colors stay untouched, and the toolbar *Templates* menu lets you apply Price Action studies anytime.
+3. **Try free immediately**: run every feature in the **Strategy Tester without a key**, or add `https://getordercanvas.com` under *Tools → Options → Expert Advisors → Allow WebRequest* to activate your **30-Day First-Month Free Trial** (2 shared MT5/MT4 seats) in one click.
 
-## Version 1.15.2
+## Open-Source Components + Commercial Product
 
-- **Resizable Bento Settings with instant live preview**: Settings now use an obsidian 2-column Bento Grid with parent-child `Automation` cards, drag-resizable edges/corners and stepless 1 px smooth scrolling. Every switch, Light / Dark theme toggle, 16-color palette / `#HEX` pick, preset or inline `Studies` accordion adjustment **previews live on the chart, ticket, order lines and dock immediately on click** — `OK` saves, `Cancel` cleanly rolls back.
-- **Three-state TP / SL & persistent gray reference lines**: turning off the ticket TP or SL switch keeps a clean gray dashed reference line (`[-2.82 USD | Enable | ×]`) — no broker TP/SL is sent, `Risk %` and `Risk USD` still calculate valid lots from the reference stop distance, and gray reference lines stay attached to filled positions and pending orders so you can drag them or click `Enable` anytime.
-- **Cross-source order management, `···` compact chips & History SL / TP**: manage MT5 mobile, web, desktop (`Magic 0`) and external EA trades right on chart lines and in the order panel (while automated break-even, trailing, partial close and the cost line safely act only on this panel's and manual trades). Multiple trades share a single focus and fold secondary buttons on unfocused lines into `···`; Positions/Orders cells support inline SL/TP editing, and History adds `Source` plus closing `SL` / `TP` hit highlights.
-- **Mirrored ticket side vs. same-price `⇅` reverse & comprehensive User Guide**: ticket `Buy` / `Sell` mirrors pending offsets across Bid/Ask while keeping the order type, whereas on-line `⇅` flips at the exact same price (`Limit <-> Stop`); pressing `L` / `P` on unseeded pending modes seeds the draft at market. See the new illustrated **[User Guide](docs/USER_GUIDE.md)**.
-
-<details><summary>1.15.x screenshots · instant live preview, gray reference exits, multi-source orders & inline studies</summary>
-
-![Instant Light theme live preview across chart, ticket and order dock](images/1.15.3/workbench-live-light.png)
-
-![5 custom theme color roles with 16-color palette and #HEX / RGB live preview](images/1.15.3/workbench-custom-colors.png)
-
-![Live position retaining gray dashed reference SL & TP with one-click Enable](images/1.15.3/gray-ref-brackets.png)
-
-![Stop-Limit draft: separate Trigger + Limit lines and gray reference stop](images/1.15.3/stop-limit-trigger.png)
-
-![Multi-order focus sync, external EA Source tag and auto-compact ··· chips](images/1.15.3/multi-order-sources.png)
-
-![History tab: Source column, closing SL/TP hit highlights and MAE](images/1.15.3/history-source-sltp.png)
-
-![Settings — Automation parent-child Bento cards and presets](images/1.15.3/settings-auto-bento.png)
-
-![Settings — Studies inline accordion configuration](images/1.15.3/settings-studies-inline.png)
-
-![Ticket set to Limit with fixed-risk sizing and the order panel](images/1.15.3/overview-workspace.png)
-
-![Settings — Events & Sessions with selectable copyable WebRequest URLs](images/1.15.3/settings-events-urls.png)
-
-</details>
-
-## Version 1.14.1
-
-**Out at break-even in one click**: the lock on a position line moves the stop to break-even (entry plus commission and swap) — green when it can; before price has got there it puts the take profit at break-even instead. With two or more positions on one side, a **cost line** marks their average break-even and takes them all out there (Shift+X by default). **Order lines**: a clock on a pending order changes its time in force; line width and each button are settings; with one-click on, × removes a take profit or stop loss at once. **Ticket**: every list opens under its own control, as wide as its words, and closes on a second click; switching between Limit, Stop and Stop Limit keeps the line where you placed it. Clicking a row in the order pane takes the chart to that trade. The guide covers the new buttons; Korean now draws with a Hangul font.
-
-Order-line screenshots are from a Demo account; the analytics and history screenshots are from the Owner's live account. Results shown are examples, not performance promises.
-
-<details><summary>Mac Retina screenshots · dark and light themes</summary>
-
-![Position controls and the cost line: lock, 50%, reverse and pending-order expiry](images/1.14.1/mac-order-lines.png)
-
-![Ticket: take-profit units with values](images/1.14.1/mac-ticket-menu.png)
-
-![Pending order: change time in force on the line](images/1.14.1/mac-expiry-menu.png)
-
-![Settings search: cost-line colour and its keyboard shortcut](images/1.14.1/mac-settings-search.png)
-
-![Analysis (live account; account identifier cropped out)](images/1.14.1/mac-analysis.png)
-
-![Light theme: position controls and the cost line](images/1.14.1/mac-light-order-lines.png)
-
-![Light theme: the complete MT5 workspace](images/1.14.1/mac-light-overview.png)
-
-</details>
-
-## Version 1.14.0
-
-**Smoother**: on a PC with several saved license keys the chart no longer stalls for 1.5 s every few minutes (a key of another account was checked online each time); a Mac start is about 2 s faster. **Look**: drop-down menus and the 1-click switch were redrawn. **Languages**: the interface language setting offers 12 languages (Beta beyond Chinese and English). **Windows installer**: names charts that still run another OrderCanvas program, which an install does not update.
-
-## Version 1.13.1
-
-**Replay, refined**: the player is a centred floating bar that shows the replay time; you can pan the chart while it plays; the candle countdown follows replay time. Linked sub-charts of the same symbol show the main chart's range and leave replay with it. **Settings** come in eight groups — Account and Replay are separate — and a rule's options stay visible under its switch so they can be set before it is turned on. Trade actions no longer freeze the chart while the broker answers. The first-run guide gains a replay step; the folded order panel's equity and floating P/L follow the quote; a limit or stop draft you have not touched follows the market.
-
-**Known limitations:** replay fills at bid/ask without slippage or liquidity modelling; periods without broker ticks replay by minute. Long sessions can still slow the interface. Screenshots are from the Owner's Demo account; results shown are examples, not performance promises.
-
-<details><summary>More 1.13.1 screenshots</summary>
-
-![Replay: pick a date](images/1.13.1/en/replay-date.png)
-
-![Replay settings](images/1.13.1/en/settings-replay.png)
-
-![Automation settings](images/1.13.1/en/settings-automation.png)
-
-![Guide: replay step](images/1.13.1/en/guide-replay.png)
-
-</details>
-
-![OrderCanvas 1.13.0 replay](images/1.13.0/replay-trading.png)
-
-## Version 1.13.0
-
-**Replay mode**: pick a date and the current chart plays the broker's history back - by tick, second, minute or 5 minutes - while the ticket and order panel trade a simulated account (starting balance, leverage and commission under Settings → Account & replay). Tick playback uses the broker's real tick history where the broker provides it. Settings now keep each automatic rule's options under its switch, and floating P/L follows the quote.
-
-**Known limitations:** replay fills at bid/ask without slippage or liquidity modelling; periods without broker ticks replay by minute. Long sessions can still slow the interface. Screenshots are from the Owner's Demo account; results shown are examples, not performance promises.
-
-<details><summary>More 1.13.0 screenshots</summary>
-
-![Replay account settings](images/1.13.0/replay-account.png)
-
-![Automation settings](images/1.13.0/settings-automation.png)
-
-</details>
-
-## Choose your path
-
-| I want to... | Start here |
-|---|---|
-| **Trade with OrderCanvas** | [**User guide**](docs/USER_GUIDE.md) · [Features](docs/FEATURES.md) · [Installation](docs/INSTALL.md) · [Releases](https://github.com/lichunboa/OrderCanvas/releases) |
-| **Reuse open MQL5 code** | [Developer guide](docs/DEVELOPERS.md) · [MIT utilities](OpenUtilities/) · [MPL indicator source](TVStudySuite/) |
-| **Contribute or report a bug** | [Repository map](docs/PROJECT_STRUCTURE.md) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/lichunboa/OrderCanvas/issues) · [Discussions](https://github.com/lichunboa/OrderCanvas/discussions) · [Security](SECURITY.md) · [Community channels](docs/COMMUNITY.md) |
-
-**Mixed-license repository:** commercial UI and trade execution remain proprietary. [Open-source policy](docs/OPEN_SOURCE.md).
-
-## Open source + commercial product
-
-**What you can build from source:** [OpenUtilities](OpenUtilities/) (MIT: independent MQL5 helpers for lot sizing, candle countdown, expiry dates, row overlap and pointer/wheel maths) and [TVStudySuite](TVStudySuite/) (MPL-2.0: price-action workbench source with original-author attribution). **What remains commercial:** the OrderCanvas chart-trading panel, order-execution/UI internals, and license verification. Publishing these open components does not open-source the commercial EX5 or its licensing system. [Licensing and attribution details](docs/OPEN_SOURCE.md) · [Contributing](CONTRIBUTING.md).
-
-## Quick start
-
-1. **Download the unified Desktop Hub** from the [official website](https://getordercanvas.com/oc/shop?lang=en) or [GitHub Releases](https://github.com/lichunboa/OrderCanvas/releases/latest): run **`OrderCanvas-Installer.exe`** on Windows or open **`OrderCanvas Hub.app`** on macOS for 1-click MT5 & MT4 detection and installation.
-2. Refresh Navigator (or restart MetaTrader 5 / 4), drag **OrderCanvas** onto a chart, and allow *Algo Trading* — fresh charts open at a comfortable leftmost `50%` shift with open Y-axis pan space, and the toolbar *Templates* menu applies optional price-action studies whenever you want them.
-3. Enable online activation via `https://getordercanvas.com` (first month / 30 days free, 2 shared MT5 & MT4 seats) or paste an offline fallback key — or test every core feature in the **Strategy Tester without a key** first.
-
-## Why OrderCanvas
-
-MetaTrader 5 is a great execution platform, but placing and managing trades by hand is slow: a dialog for every order, lot sizes worked out on a calculator, protection edited through right-click menus. OrderCanvas moves the whole workflow onto the chart.
-
-| Without | With OrderCanvas |
-|---|---|
-| A modal dialog for every order; lot size by hand | Pick a side - draft entry / TP / SL lines appear, **lots are sized from the stop distance** |
-| Right-click → Modify → type prices | **Drag the order line**; pull a new TP / SL out of any order line |
-| Break-even or half close needs mental math | **BE / ½ / Reverse / ×** buttons on the position line |
-| Fat-finger orders | **Preview before sending**; confirmations appear next to the cursor |
-| P&L analysis means exporting a report | **Analytics tab**: KPI strip, equity + drawdown, P&L distribution, win/loss, long vs short, time-of-day and weekday charts |
-| Price-action studies are separate downloads | **Built-in workbench**: gaps, inside/outside bars, previous-day levels, bar count, H1/H2/L1/L2 signals |
-
-Most MT5 trade panels draw draggable lines and size the lot from the stop. OrderCanvas does that too - the differences are in the details that cost money when they go wrong:
-
-- **Nothing is sent until you confirm the preview.** The draft is drawn on the chart first and can be dragged; a click never trades by accident.
-- **Every action is bound to the exact order it was created for** (ticket, account, symbol, magic number). If the book changed, the action is rejected instead of hitting another order.
-- **Analysis lives where you trade** - a dockable order panel with history and a full strategy-report style analytics page, not an exported HTML report.
-
-## Core features
-
-### 1. Draft preview before sending
-Choose Buy or Sell and the order is drawn on the chart first - entry, take-profit and stop-loss as light dashed lines with their quantity, type and expected P&L. Drag any of them, then confirm. Nothing reaches the broker until you do.
-
-<p align="center"><img src="images/chip-draft.png" width="49%"> <img src="images/chip-protection.png" width="49%"></p>
-
-### 2. Draggable order lines and position-line actions
-Every position, pending order, TP and SL is a live line you can drag. Drag a TP/SL handle out of an order line to add protection. The position label carries its own actions:
-
-- **BE** - move the stop to break-even, optionally covering commission, swap and a slippage buffer (configurable in ticks)
-- **½** - partial close by a preset share (25 / 33 / 50 / 67 / 75 %); **drag it out** of the line for a staged level - towards profit a staged take profit, towards loss a staged stop loss (its tag shows the share and P/L; click it to change the share)
-- **Reverse** and **×** close - both confirmed next to the pointer by default
-
-![Order lines](images/orderlines.png)
-
-Dragging a TP, SL or order line applies the new price when you let go (TradingView); a setting turns on a 放弃 / 确认 review instead. Clicking a line's P/L opens its editor right beside the line - SL / TP, quantity, staged levels.
-
-<p align="center"><img src="images/staged-lines.png" width="49%"> <img src="images/line-editor.png" width="40%"></p>
-
-### 3. Professional order ticket
-- Market, Limit, Stop and Stop-Limit orders; expiry GTC / today / specific time (with a calendar)
-- **Five sizing modes**: lots, margin, % of equity, risk in money, risk in % - the lot size follows the stop distance
-- TP / SL as P/L money by default, or in ticks, price, % of price, pips or % of equity; reward:risk shown live
-- Trade value, tick value and required margin from the broker, with the account currency
-- Up to five saved order presets (type, offset, protection, expiry)
-
-<p align="center"><img src="images/ticket-limit.png" width="38%"> <img src="images/oneclick.png" width="38%"></p>
-
-### 4. One-click trading
-Turn on *1-click* in the ticket header: a click on the Sell / Buy quote places the selected order type at once - a market order on the Market tab, a limit / stop order at the ticket's price on the other tabs - and on the Market tab the bottom action becomes *Close all* for this symbol (right-hand screenshot above). With 1-click on, close, cancel, partial close and reverse from the order lines and the order panel act at once, without a confirmation.
-
-### 5. Order panel and trade analytics
-A dock under the chart with **Positions, Orders, History, Account and Analytics**. History shows open/close times, holding time, commission, swap and net P&L; hovering a row highlights its lines on the chart. **Analytics** reads like a strategy report: a KPI strip (net P&L, max drawdown, trades, win rate, profit factor, costs), the equity curve with drawdown and a hover card per trade, then chart cards - profit structure, win / loss, P&L distribution, long vs short, by weekday, holding time and close hour - and the performance, risk and per-symbol tables. Today / 7 days / 30 days / all, this symbol or all symbols; maximise the panel to use the whole chart. Each closed trade also shows its **actual risk** - the largest floating loss while it was open (MAE) - next to the risk planned by its stop.
-
-![History](images/1.12.3/history.png)
-![Analytics](images/1.12.3/analysis.png)
-
-### 6. Price-action workbench (built in, open source)
-OrderCanvas carries **TVStudySuite**, a price-action study workbench drawn natively on the MT5 chart:
-
-- **Moving averages & patterns** - chart EMA and a higher-timeframe EMA, opening / wick / body gaps, OO / II / IOI bars, previous-day high / low / close
-- **Bar count** - numbered bars with session filter and special-number colours
-- **Entry signals** - H1 / H2 / L1 / L2 second-entry labels with optional bar-close alerts
-
-Each module, colour and size is set in *Settings → Studies → module selector*, with Inputs, Style and Visibility sections. The workbench is a MetaTrader 5 translation of three open-source TradingView scripts and is published under **MPL-2.0** - full source, license and notices in [`TVStudySuite/`](TVStudySuite). The complete indicator source ships in the package; compile it to use the workbench as a standalone indicator on another chart.
-
-![Price-action workbench](images/1.12.3/settings-studies.png)
-
-### 7. Risk caps and auto protection (off by default)
-- **Max spread** per symbol and **max risk per trade** (% of equity, from the stop distance): when a cap is exceeded the submit button says why and nothing is sent
-- **Auto break-even**: once a position is +0.5R / +1R / +1.5R / +2R in profit, its stop moves to break-even (fees included). R is the stop distance when the position was opened and is remembered across terminal restarts
-- **Trailing stop**: on each closed bar the stop follows ATR(14) × k, the low / high of the last N bars, or a fixed k × R, and only ever tightens; it can start at entry or after break-even
-- **Auto partial close**: once at +x R, close y % of the position
-- The three switches sit in the ticket under the exits, each showing its rule (BE +1R · Trail ATR×2 · Partial 1R·50%); 「Settings ›」 opens the details
-- They run while MT5 and this chart stay open (it is an EA, not a server-side stop) and act only on this panel's Magic number
-
-<p align="center"><img src="images/ticket-protect.png" width="38%"> <img src="images/1.12.3/settings-automation.png" width="45%"></p>
-
-## Feature checklist
-
-Features traders usually compare when choosing an MT5 trade panel, and where OrderCanvas has them:
-
-| Feature | OrderCanvas |
-|---|---|
-| Lot size from risk % / risk amount / equity % / margin | ✅ ticket, follows the stop distance |
-| Drag entry / SL / TP lines; pull new SL / TP out of an order line | ✅ |
-| Preview before sending | ✅ draft lines, nothing is sent before you confirm |
-| One-click break-even (fees, swap, slippage buffer) | ✅ position line `BE` |
-| Auto break-even at a profit multiple | ✅ +0.5R to +2R |
-| Trailing stop | ✅ ATR, swing low / high or fixed R; closed bars, tighten only |
-| Partial close / staged TP & SL | ✅ 25-100 %, drag ½ out for up to 3 staged TPs and 3 staged SLs; auto partial close at x R |
-| One-click trading, close symbol / close all | ✅ |
-| Hotkeys, single-key buy / sell, click-to-place orders and stops at the mouse | ✅ typed bindings, follow-the-pointer mode |
-| Max spread / max risk per trade | ✅ |
-| Pending orders with expiry, order presets | ✅ GTC / day / date (`🕒` on line), 5 presets |
-| Trade history, MAE needles, AI Review & 2x HD Share Poster | ✅ manual/EA isolation, 1-click candle jump, full Hide-$ masking & `.md` export |
-| Bidirectional LAN MCP (`Claude / Cursor / Codex`) & BYO LLM templates | ✅ unified Mac + Win Desktop Hub (`v4.8.0`) + canonical `.md` template import/export |
-| 9-group `ⓘ` Settings, 8-step guide, 12 UI languages & `0.97s` clean unload | ✅ live preview on click, zero leftover chart objects on removal |
-| Hedging, netting and exchange accounts (MT5 & MT4) | ✅ |
-| Pure native MQL (zero DLL), works in the Strategy Tester | ✅ |
-
-## More
-
-- **Staged take profit / stop loss** - drag ½ out of a position line (profit side = TP, losing side = SL), up to three of each per position, the tag showing the share and its P/L, each closing its share automatically; shown on sub charts too and kept across terminal restarts
-- **Hotkeys** - type any key or combination (B, Shift+S, Ctrl+Shift+X, F2): buy / sell at market, close, break-even, partial close, collapse; **follow the pointer** - Shift+B / Shift+S place a Buy / Sell where you click (Limit or Stop by position), Shift+L / Shift+P move the stop loss / take profit with the mouse; Shift+T cycles the order type. A left click places, a right click cancels; only a refused action shows a note. The toolbar switch turns them on / off (off by default)
-- **Price box** at the right end of each order line: click to type a price, drag to move the line
-- **Second charts and layouts** - the toolbar's second-chart button opens real MT5 charts of this symbol in any timeframe and tiles them in 8 layouts (for example two small charts on the left, the trading chart large on the right); each sub chart shows only its symbol and timeframe, shades the span the trading chart shows and draws compact order lines. *One chart* closes the sub charts, *Back to MT5* keeps them in MT5's window (Alt+R tiles)
-- **Templates** - six presets (price action, clean, trend EMAs, Bollinger + RSI, MACD, volume) with TradingView-style 2 px indicators, or your own templates; type a name and press Enter to save one
-- **Live spread** next to the toolbar (can be switched off) and an **8-step interactive first-run guide** with a small task per step (including Replay, AI Review, and Share Poster)
-- **Symbol search** grouped by category and exchange, favourites, keyboard navigation
-- **Chart workflow** - wheel zoom, drag to pan, `0px` real-time R:R zone tracking while dragging or scaling Y-axis, default leftmost `50%` chart shift on attach, overnight sleep anti-jump guard, candle countdown, light / dark / auto theme, and `0.97s` zero-residual clean unload
-- **Interface** in **12 UI languages across core panel, toolbar, and settings controls (with full English & Chinese tactical prose)** (`ZH-CN`, `ZH-TW`, `EN`, `JA`, `KO`, `ES`, `PT`, `RU`, `DE`, `FR`, `TR`, `VI`)
-- **Accounts** - hedging, netting and exchange accounts (netting partial closes use an opposite deal)
-
-<p align="center"><img src="images/symbols.png" width="60%"></p>
-
-## Under the hood
-
-OrderCanvas is written in pure MQL5 - no DLLs, no external services, no network access.
-
-- **Broker-authoritative state.** Chart lines are rebuilt from the terminal's positions and orders after every trade transaction; the panel never keeps a shadow copy that could drift from what the broker holds.
-- **Exact identity for every action.** A modify, close or reverse is bound to the ticket, account, symbol and magic number it was created for; a click that arrives after the book has changed is rejected instead of acting on another order.
-- **Safe cross-source boundaries.** External and manual trades carry a clear `Source` tag and can be managed manually on chart lines and in the dock, while automated break-even, trailing stops, auto partial closes and the cost line never mutate another EA's orders.
-- **Fast rendering.** The ticket is drawn on a Canvas with dirty-region scheduling; order-line labels are rounded Canvas skins over native click targets. Earlier focused measurements are scenario-specific; long-session performance remains an open item, as described above.
-- **DPI-aware.** Text and layout scale with the screen DPI and the interface font is chosen per platform (Microsoft YaHei UI on Windows, PingFang on macOS), so the panel looks the same on a 96-DPI Windows desktop and a Retina Mac.
-- **Safety defaults.** Live accounts show a one-time risk confirmation; close and reverse confirm by default.
-- **Tested.** Unit and contract tests for the domain logic, plus Strategy Tester runs on Windows and macOS across gold, FX, indices and crypto with every tick model - including visual mode.
-
-## Download
-
-**[⬇ Download the latest release (OrderCanvas.zip)](https://github.com/lichunboa/OrderCanvas/releases/latest)** · [All versions](https://github.com/lichunboa/OrderCanvas/releases)
-
-The package contains the program, the recommended chart template, the embedded TVStudySuite workbench and its complete MPL-2.0 source and a one-click Windows installer. It runs in the Strategy Tester without a key; on a live or demo chart it needs a license key (free 7-day trial available). Every earlier version stays available under [Releases](https://github.com/lichunboa/OrderCanvas/releases).
-
-## Install
-
-Run **`OrderCanvas-Installer.exe`** on Windows or open **`OrderCanvas Hub.app`** on macOS to auto-detect your MT5 & MT4 terminals for 1-click install, updates, clean per-item uninstall, and QR LAN MCP setup (manual `MQL5/Experts` & `MQL4/Experts` copy is also supported). Refresh Navigator, drag **OrderCanvas** onto a chart, enable *Algo Trading*, and activate online (30-day First-Month Free trial) or paste an offline fallback key.
-Full Windows / macOS / manual setup & LAN MCP instructions: [docs/INSTALL.md](docs/INSTALL.md) · [docs/AI_REVIEW_SKILLS.md](docs/AI_REVIEW_SKILLS.md).
-
-## License & pricing
-
-| Plan | Price (USD) | Accounts (MT5 & MT4 Shared) |
+| Repository Path | License | What It Provides |
 |---|---|---|
-| First-Month Free Trial | 0 USD · 30 days | Keyless online activation |
-| Monthly | 2.9 USD / mo | 2 shared seats |
-| Quarterly / Semi-Annual | 7.9 USD / 14.9 USD | 2 shared seats |
-| Yearly | 29 USD / yr | 2 shared seats |
-| Lifetime | 46.9 USD (one-time) | 2 shared seats, including updates |
+| [`OpenUtilities/`](OpenUtilities/) | **MIT** | Standalone MQL5 utility headers: risk-based lot sizing, candle countdowns, expiry calendar math, capsule collision layout, and DPI/wheel geometry |
+| [`TVStudySuite/`](TVStudySuite/) | **MPL-2.0** | Full source code of the **Price Action Workbench** indicator (`EMA20`, higher-TF EMA, gaps, `ii/ioi`, prior-day H/L/C, RTH `B1–B81` bar count, `H1/H2/L1/L2` signals) — also shipped inside every release zip |
+| **OrderCanvas Panel (`OrderCanvas.ex5` / `.ex4`)** | **Commercial** | Visual order ticket, draggable R:R execution engine, staged exits, Bar Replay virtual broker, AI Review UI, and Desktop Hub ([open-source boundary policy](docs/OPEN_SOURCE.md)) |
 
-Manage licenses and self-service account rebinding at the [official website](https://getordercanvas.com/oc/shop?lang=en) or Telegram [@OrderCanvasbot](https://t.me/OrderCanvasbot). Supports Card, Apple Pay, Google Pay, PayPal, WeChat Pay, and low-fee multi-chain USDT (`BSC / Arbitrum / Polygon / TRC20`) with a 14-day refund guarantee. Every core chart feature also runs in the **Strategy Tester without a key**.
+Need documentation or want to contribute?
+- **Traders**: [User Guide](docs/USER_GUIDE.md) · [All Features](docs/FEATURES.md) · [Install & macOS Setup](docs/INSTALL.md) · [AI Review & MCP Guide](docs/AI_REVIEW_SKILLS.md)
+- **Developers & Contributors**: [Developer Guide](docs/DEVELOPERS.md) · [Project Structure](docs/PROJECT_STRUCTURE.md) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/lichunboa/OrderCanvas/issues) · [Security](SECURITY.md)
+
+## Plans & Licensing (MT5 & MT4 Shared Seats)
+
+| Plan | Price (USD) | Included Seats & Access |
+|---|---|---|
+| **Strategy Tester Evaluation** | **0 USD** | Unlimited visual backtesting in MT5 / MT4 Strategy Tester without a key |
+| **First-Month Free Trial** | **0 USD · 30 Days** | Full live & demo chart features via 1-click online activation (2 shared MT5 & MT4 seats) |
+| **Monthly** | **2.9 USD / mo** | 2 shared MT5 & MT4 trading account seats, self-service rebinding |
+| **Quarterly / Semi-Annual** | **7.9 USD / 14.9 USD** | 2 shared MT5 & MT4 trading account seats + all updates |
+| **Yearly** | **29 USD / yr** | 2 shared MT5 & MT4 trading account seats + all updates |
+| **Lifetime** | **46.9 USD (one-time)** | 2 shared MT5 & MT4 seats permanently, including future `v3.x+` updates |
+
+Manage seats and instant self-service account rebinding at [getordercanvas.com](https://getordercanvas.com/oc/shop?lang=en) or Telegram [@OrderCanvasbot](https://t.me/OrderCanvasbot) (Card, Apple Pay, Google Pay, PayPal, WeChat Pay, and low-fee `BSC / Arbitrum / Polygon / TRC20` USDT; 14-day refund guarantee). A standalone network-free edition is also available on the [MQL5 Market (MT5)](https://www.mql5.com/en/market/product/201771) and [MQL5 Market (MT4)](https://www.mql5.com/en/market/product/207681).
 
 ## FAQ
 
-**Does it work on macOS?** Yes — MetaTrader 5 & 4 on macOS (Wine / CrossOver, including 4K Retina displays) and Windows are supported via the unified `OrderCanvas Hub.app` and `OrderCanvas-Installer.exe`.
+**Is OrderCanvas safe for Prop Firm challenges (FTMO, FundedNext, The5ers, etc.)?**  
+Yes. OrderCanvas is a **100% pure MQL5 / MQL4 manual execution assistant** with **zero DLLs** and **zero third-party cloud bridge IPs**. Every order is placed directly from your own MetaTrader terminal, and automated break-even / trailing stops never touch external EA magic numbers.
 
-**Will it touch my other EAs or manual trades?** Automated break-even, trailing stops, auto partial closes and the cost line never alter another EA's trades, and the **AI Review** workbench automatically isolates external EAs so only your manual trades are evaluated.
+**Does it work natively on macOS (Apple Silicon M1/M2/M3/M4)?**  
+Yes. MetaTrader 5 and MetaTrader 4 on macOS (official MetaQuotes Wine package and CrossOver, including 4K/5K Retina displays) are first-class targets supported by `OrderCanvas Hub.app v4.8.1`, PingFang Retina typography, and zero-idle-redraw rendering.
 
-**Hedging or netting?** Both, plus exchange accounts. Partial closes on netting accounts use an opposite deal.
+**Hedging or Netting accounts? Forex, Gold (`XAUUSD`), Indices, or Crypto?**  
+All of them. OrderCanvas reads contract specifications, tick size, tick value, commission, and margin requirements directly from your broker symbol — supporting hedging, netting (partial closes via opposite deal), and exchange accounts across FX, metals, indices, stocks, and crypto.
 
-**Can I try it first?** Yes — every feature runs in the Strategy Tester without a key, and new users receive a **30-day First-Month Free** full online trial on live or demo accounts.
+**Does it place automated signals on its own?**  
+No. OrderCanvas is a visual execution, risk-management, replay, and review workbench for discretionary traders. Nothing is sent until you confirm (or click in 1-Click / Hotkey mode), and optional protection rules (`Auto BE`, `Trail`, `Staged TP`) only manage trades when you turn them on.
 
-**Does it trade by itself?** No. It is a manual trading and analysis tool: no signals, no automated entries. Staged take-profits and break-even run only when you set them.
+## Risk Notice
 
-**Do keys survive updates?** Yes. Keys are bound to your MT5 account number, not to a version; install a new release over the old one.
+Trading foreign exchange, precious metals, indices, and CFDs on margin carries a high level of risk and may not be suitable for all investors. OrderCanvas is a chart execution and analysis tool; it provides no trading signals and no investment advice. Always verify settings on a Demo account first.
 
-## Risk notice
+OrderCanvas is an independent software product and is not affiliated with, sponsored by, or endorsed by MetaQuotes Ltd. or TradingView, Inc. "TradingView" and "MetaTrader" are trademarks of their respective owners, referenced strictly to describe UX workflow compatibility and platform support.
 
-Trading foreign exchange, metals and CFDs on margin carries a high level of risk and may not be suitable for all investors. OrderCanvas is a trading tool; it provides no signals and no investment advice. Practise on a demo account first.
-
-OrderCanvas is an independent product and is not affiliated with or endorsed by MetaQuotes or TradingView.
-
-© 2026 OrderCanvas. All rights reserved. See [LICENSE](LICENSE). The TVStudySuite workbench is licensed separately under MPL-2.0 ([TVStudySuite/](TVStudySuite)).
+© 2026–2027 OrderCanvas. All rights reserved. See [LICENSE](LICENSE). The `TVStudySuite` Price Action workbench is licensed separately under MPL-2.0 ([`TVStudySuite/`](TVStudySuite)) and `OpenUtilities` under MIT ([`OpenUtilities/`](OpenUtilities)).

@@ -376,7 +376,7 @@ void StudyEndSweep(const string studyNamespace)
 {
  if(!studyInSweep)return;
  studyInSweep=false;
- bool removed=false;
+ bool removed=false,visChanged=false;
  for(int i=ArraySize(studyKeys)-1;i>=0;i--)
  {
   if(StringFind(studyKeys[i],studyNamespace)!=0)continue;
@@ -387,10 +387,11 @@ void StudyEndSweep(const string studyNamespace)
    removed=true;
    continue;
   }
-  studyPaint[i].desiredVisible=!studyPaint[i].sweepHidden;
+  const bool nextVis=!studyPaint[i].sweepHidden;
+  if(studyPaint[i].desiredVisible!=nextVis){studyPaint[i].desiredVisible=nextVis;visChanged=true;}
  }
  if(removed){StudyReindex();StudyPublishLiveCountNow();}
- studySpecsDirty=true;
+ if(removed || visChanged)studySpecsDirty=true;
 }
 
 void StudySyncMaterializedObject(const int i);
@@ -568,12 +569,15 @@ bool StudyCreateMaterializedObject(const int index)
   ObjectSetInteger(0,key,OBJPROP_SELECTABLE,false);
   ObjectSetInteger(0,key,OBJPROP_HIDDEN,true);
   ObjectSetInteger(0,key,OBJPROP_BACK,false);
-  ObjectSetInteger(0,key,OBJPROP_ANCHOR,role<2?ANCHOR_UPPER:ANCHOR_LOWER);
+  const ENUM_ANCHOR_POINT bmpAnc=(role<2?ANCHOR_UPPER:ANCHOR_LOWER);
+  ObjectSetInteger(0,key,OBJPROP_ANCHOR,bmpAnc);
   const string hints[]={"H1 · 入场信号","H2 · 入场信号","L1 · 入场信号","L2 · 入场信号"};
   ObjectSetString(0,key,OBJPROP_TOOLTIP,hints[role]);
   studyCacheCommands+=8;
   studyPaint[index].created=true;
   studyPaint[index].time[0]=a;studyPaint[index].price[0]=p0;studyPaint[index].pointMask=1;
+  studyPaint[index].integers[2]=bmpAnc;studyPaint[index].integers[4]=OBJ_ALL_PERIODS;
+  studyPaint[index].intMask|=(uint)((1<<2)|(1<<4));
   studyMaterializedCount++;
   return true;
  }
@@ -584,6 +588,7 @@ bool StudyCreateMaterializedObject(const int index)
  studyPaint[index].created=true;
  studyPaint[index].time[0]=a;studyPaint[index].price[0]=p0;studyPaint[index].pointMask=1;
  if(type!=OBJ_TEXT){studyPaint[index].time[1]=b;studyPaint[index].price[1]=p1;studyPaint[index].pointMask=3;}
+ studyPaint[index].integers[4]=OBJ_ALL_PERIODS;studyPaint[index].intMask|=(uint)(1<<4);
  ObjectSetInteger(0,key,OBJPROP_SELECTABLE,false);
  ObjectSetInteger(0,key,OBJPROP_HIDDEN,true);
  ObjectSetInteger(0,key,OBJPROP_BACK,type!=OBJ_TEXT);
